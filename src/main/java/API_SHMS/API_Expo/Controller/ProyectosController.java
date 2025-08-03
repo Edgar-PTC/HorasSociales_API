@@ -1,10 +1,13 @@
 package API_SHMS.API_Expo.Controller;
 
+import API_SHMS.API_Expo.Entities.ProyectosEntity;
 import API_SHMS.API_Expo.Models.DTO.ProyectosDTO;
 import API_SHMS.API_Expo.Services.ProyectosService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
+import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -12,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiProyectos")
@@ -21,15 +25,35 @@ public class ProyectosController {
     private ProyectosService service;
 
     @GetMapping("/getProyectos")
-    public List<ProyectosDTO> traerProyectos(){
-        return service.getAllProyectos();
+    public ResponseEntity<Page<ProyectosDTO>> traerProyectos(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size
+    ){
+        if (size <= 0 || size >= 50){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "El tamaño de la pagina debe estar entre 0 y 50"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<ProyectosDTO> proyectos = service.getAllProyectos(page, size);
+
+        if (proyectos == null){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "Error al obtener los proyectos"
+            ));
+        }
+        return ResponseEntity.ok(proyectos);
     }
 
+    @GetMapping("getIDProyectos/{id}")
+    public ProyectosDTO buscarProyecto(@PathVariable UUID id) { return service.getIDProyecto(id); }
+
     @PostMapping("/postProyecto")
-    public ResponseEntity<?> nuevoProyecto(@Valid @RequestBody ProyectosDTO json, HttpServletRequest request){
-        try{
+    public ResponseEntity<?> nuevoProyecto(@Valid @RequestBody ProyectosDTO json, HttpServletRequest request) {
+        try {
             ProyectosDTO respuesta = service.insertProyecto(json);
-            if (respuesta == null){
+            if (respuesta == null) {
                 return ResponseEntity.badRequest().body(Map.of(
                         "status", "Insercion fallida",
                         "errorType", "VALIDATION_ERROR",
@@ -40,10 +64,35 @@ public class ProyectosController {
                     "status", "success",
                     "data", respuesta
             ));
-        } catch (Exception e){
+        } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
                     "status", "error",
                     "message", "error no controlado al registrar nuevo proyecto",
+                    "detail", e.toString(),
+                    "stackTrace", Arrays.toString(e.getStackTrace())
+            ));
+        }
+    }
+
+    @PutMapping("/putProyectos/{id}")
+    public ResponseEntity<?> actualizarProyecto (@PathVariable UUID id, @Valid @RequestBody ProyectosDTO json, HttpServletRequest request) {
+        try{
+            ProyectosDTO respuesta = service.ActualizarProyecto(id, json);
+            if (respuesta == null){
+                return ResponseEntity.badRequest().body(Map.of(
+                        "status", "error",
+                        "errorType", "ValidationError",
+                        "message", "No se pudo actualizar el proyecto"
+                ));
+            }
+            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+                    "status", "success",
+                    "data", respuesta
+            ));
+        } catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
+                    "status", "error",
+                    "message", "Hubo un error al actualizar el proyecto",
                     "detail", e.toString(),
                     "stackTrace", Arrays.toString(e.getStackTrace())
             ));
