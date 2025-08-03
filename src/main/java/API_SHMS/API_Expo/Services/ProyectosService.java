@@ -94,4 +94,10 @@ public class ProyectosService {
         ProyectosEntity proyectosUpadte = repo.save(entityData);
         return ConvertirProyectosADTO(proyectosUpadte);
     }
+
+    public ProyectosDTO deleteProyecto(UUID id) {
+        ProyectosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionProyectoNoEncontrado("Proyecto no encontrado"));
+        repo.deleteById(id);
+        return ConvertirProyectosADTO(entity);
+    }
 }

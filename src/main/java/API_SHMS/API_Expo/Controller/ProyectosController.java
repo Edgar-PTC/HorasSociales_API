@@ -49,7 +49,7 @@ public class ProyectosController {
     @GetMapping("getIDProyectos/{id}")
     public ProyectosDTO buscarProyecto(@PathVariable UUID id) { return service.getIDProyecto(id); }
 
-    @PostMapping("/postProyecto")
+    @PostMapping("/postProyectos")
     public ResponseEntity<?> nuevoProyecto(@Valid @RequestBody ProyectosDTO json, HttpServletRequest request) {
         try {
             ProyectosDTO respuesta = service.insertProyecto(json);
@@ -95,6 +95,31 @@ public class ProyectosController {
                     "message", "Hubo un error al actualizar el proyecto",
                     "detail", e.toString(),
                     "stackTrace", Arrays.toString(e.getStackTrace())
+            ));
+        }
+    }
+
+    @DeleteMapping("/deleteProyectos/{id}")
+    public ResponseEntity<?> eliminarProyecto(@PathVariable UUID id, HttpServletRequest request){
+        try{
+            ProyectosDTO respuesta = service.deleteProyecto(id);
+            if (respuesta == null){
+                return ResponseEntity.badRequest().body(Map.of(
+                        "status", "error",
+                        "errorType", "Validation Error",
+                        "message", "No se pudo eliminar el proyecto"
+                ));
+            }
+            return ResponseEntity.ok(Map.of(
+               "status", "success",
+               "data", respuesta
+            ));
+        }catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
+               "status", "error",
+               "message", "Hubo un error al intentar eliminar un proyecto",
+               "detail", e.toString(),
+               "stackTrace", Arrays.toString(e.getStackTrace())
             ));
         }
     }
