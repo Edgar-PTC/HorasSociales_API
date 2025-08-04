@@ -1,22 +1,25 @@
 package API_SHMS.API_Expo.Entities;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
+@Table(name = "tbEspecialidades")
 @Data
-@Table(name = "TBESPECIALIDADES")
 public class EspecialidadEntity {
     @Id
-    @Column(name = "ID_ESPECIALIDAD")
-    private Integer idEspecialidad;
+    @Column(name = "ID_Especialidad")
+    private Integer id;
 
-    @Column(name = "NOMBRE_ESPECIALIDAD", nullable = false, length = 40)
-    private String nombreEspecialidad;
+    @Column(name = "Nombre_Especialidad", nullable = false, length = 40)
+    private String nombre;
 
-    @Column(name = "GRUPO_TECNICO_ESPECIALIDAD", nullable = false)
-    private Integer grupoTecnicoEspecialidad;
+    @Column(name = "Grupo_Tecnico_Especialidad", nullable = false)
+    private Integer grupoTecnico;
 
-    @Column(name = "ORIENTADOR_ESPECIALIDAD", nullable = false, length = 30, unique = true)
-    private String orientadorEspecialidad;
+    @Column(name = "Orientador_Especialidad", nullable = false, unique = true, length = 30)
+    private String orientador;
 }

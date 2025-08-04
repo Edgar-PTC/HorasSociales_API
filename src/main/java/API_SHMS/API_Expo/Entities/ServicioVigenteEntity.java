@@ -1,24 +1,26 @@
 package API_SHMS.API_Expo.Entities;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Data;
-
 import java.util.UUID;
 
 @Entity
+@Table(name = "tbServicios_Vigentes")
 @Data
-@Table(name = "TBSERVICIOS_VIGENTES")
 public class ServicioVigenteEntity {
     @Id
-    @Column(name = "ID_SERVICIO_VIGENTE", columnDefinition = "RAW(16)")
-    private UUID idServicioVigente;
+    @Column(name = "ID_Servicio_Vigente")
+    private UUID id;
 
-    @Column(name = "ID_PROYECTO", columnDefinition = "RAW(16)", nullable = false)
-    private UUID idProyecto;
+    @Column(name = "ID_Proyecto", nullable = false)
+    private UUID proyectoId;
 
-    @Column(name = "ID_ESTUDIANTE", nullable = false)
-    private Integer idEstudiante;
+    @Column(name = "ID_Estudiante", nullable = false)
+    private Integer estudianteId;
 
-    @Column(name = "ESTADO_SERVICIO_VIGENTE", nullable = false)
-    private Integer estadoServicioVigente; // 0=Inactivo, 1=Activo
+    @Column(name = "Estado_Servicio_Vigente", nullable = false)
+    private Integer estado;
 }

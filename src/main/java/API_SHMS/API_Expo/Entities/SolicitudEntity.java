@@ -1,28 +1,30 @@
 package API_SHMS.API_Expo.Entities;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.Data;
-
 import java.time.LocalDate;
 import java.util.UUID;
 
 @Entity
+@Table(name = "tbSolicitudes")
 @Data
-@Table(name = "TBSOLICITUDES")
 public class SolicitudEntity {
     @Id
-    @Column(name = "ID_SOLICITUD", columnDefinition = "RAW(16)")
-    private UUID idSolicitud;
+    @Column(name = "ID_Solicitud")
+    private UUID id;
 
-    @Column(name = "ID_ESTUDIANTE", nullable = false)
-    private Integer idEstudiante;
+    @Column(name = "ID_Estudiante", nullable = false)
+    private Integer estudianteId;
 
-    @Column(name = "ID_PROYECTO", columnDefinition = "RAW(16)", nullable = false)
-    private UUID idProyecto;
+    @Column(name = "ID_Proyecto", nullable = false)
+    private UUID proyectoId;
 
-    @Column(name = "FECHA_SOLICITUD", nullable = false)
+    @Column(name = "Fecha_Solicitud", nullable = false)
     private LocalDate fechaSolicitud;
 
-    @Column(name = "APROBACION", nullable = false)
-    private Integer aprobacion; // 0=Rechazado, 1=Aprobado, 2=Pendiente
+    @Column(name = "Aprobacion", nullable = false)
+    private Integer aprobacion;
 }

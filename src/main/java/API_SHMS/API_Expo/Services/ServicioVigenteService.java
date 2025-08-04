@@ -3,6 +3,7 @@ package API_SHMS.API_Expo.Services;
 import API_SHMS.API_Expo.Entities.ServicioVigenteEntity;
 import API_SHMS.API_Expo.Models.DTO.ServicioVigenteDTO;
 import API_SHMS.API_Expo.Repositories.ServicioVigenteRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -12,36 +13,52 @@ import java.util.stream.Collectors;
 
 @Service
 public class ServicioVigenteService {
-    @Autowired
-    private ServicioVigenteRepository repository;
 
-    public List<ServicioVigenteDTO> getAllServiciosVigentes() {
+    private final ServicioVigenteRepository repository;
+    private final ModelMapper modelMapper;
+
+    @Autowired
+    public ServicioVigenteService(ServicioVigenteRepository repository, ModelMapper modelMapper) {
+        this.repository = repository;
+        this.modelMapper = modelMapper;
+    }
+
+    public List<ServicioVigenteDTO> getAll() {
         return repository.findAll().stream()
-                .map(this::convertToDTO)
+                .map(this::toDto)
                 .collect(Collectors.toList());
     }
 
-    public ServicioVigenteDTO createServicioVigente(ServicioVigenteDTO dto) {
-        ServicioVigenteEntity entity = convertToEntity(dto);
-        entity.setIdServicioVigente(UUID.randomUUID());
-        entity = repository.save(entity);
-        return convertToDTO(entity);
+    public ServicioVigenteDTO getById(UUID id) {
+        ServicioVigenteEntity entity = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Servicio Vigente no encontrado"));
+        return toDto(entity);
     }
 
-    private ServicioVigenteDTO convertToDTO(ServicioVigenteEntity entity) {
-        ServicioVigenteDTO dto = new ServicioVigenteDTO();
-        dto.setIdServicioVigente(entity.getIdServicioVigente());
-        dto.setIdProyecto(entity.getIdProyecto());
-        dto.setIdEstudiante(entity.getIdEstudiante());
-        dto.setEstadoServicioVigente(entity.getEstadoServicioVigente());
-        return dto;
+    public ServicioVigenteDTO create(ServicioVigenteDTO dto) {
+        ServicioVigenteEntity entity = toEntity(dto);
+        ServicioVigenteEntity savedEntity = repository.save(entity);
+        return toDto(savedEntity);
     }
 
-    private ServicioVigenteEntity convertToEntity(ServicioVigenteDTO dto) {
-        ServicioVigenteEntity entity = new ServicioVigenteEntity();
-        entity.setIdProyecto(dto.getIdProyecto());
-        entity.setIdEstudiante(dto.getIdEstudiante());
-        entity.setEstadoServicioVigente(dto.getEstadoServicioVigente());
-        return entity;
+    public ServicioVigenteDTO update(UUID id, ServicioVigenteDTO dto) {
+        ServicioVigenteEntity entity = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Servicio Vigente no encontrado"));
+
+        modelMapper.map(dto, entity);
+        ServicioVigenteEntity updatedEntity = repository.save(entity);
+        return toDto(updatedEntity);
+    }
+
+    public void delete(UUID id) {
+        repository.deleteById(id);
+    }
+
+    private ServicioVigenteDTO toDto(ServicioVigenteEntity entity) {
+        return modelMapper.map(entity, ServicioVigenteDTO.class);
+    }
+
+    private ServicioVigenteEntity toEntity(ServicioVigenteDTO dto) {
+        return modelMapper.map(dto, ServicioVigenteEntity.class);
     }
 }

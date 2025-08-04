@@ -3,6 +3,7 @@ package API_SHMS.API_Expo.Services;
 import API_SHMS.API_Expo.Entities.EspecialidadEntity;
 import API_SHMS.API_Expo.Models.DTO.EspecialidadDTO;
 import API_SHMS.API_Expo.Repositories.EspecialidadRepository;
+import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,36 +12,52 @@ import java.util.stream.Collectors;
 
 @Service
 public class EspecialidadService {
-    @Autowired
-    private EspecialidadRepository repository;
 
-    public List<EspecialidadDTO> getAllEspecialidades() {
+    private final EspecialidadRepository repository;
+    private final ModelMapper modelMapper;
+
+    @Autowired
+    public EspecialidadService(EspecialidadRepository repository, ModelMapper modelMapper) {
+        this.repository = repository;
+        this.modelMapper = modelMapper;
+    }
+
+    public List<EspecialidadDTO> getAll() {
         return repository.findAll().stream()
-                .map(this::convertToDTO)
+                .map(this::toDto)
                 .collect(Collectors.toList());
     }
 
-    public EspecialidadDTO createEspecialidad(EspecialidadDTO dto) {
-        EspecialidadEntity entity = convertToEntity(dto);
-        entity = repository.save(entity);
-        return convertToDTO(entity);
+    public EspecialidadDTO getById(Integer id) {
+        EspecialidadEntity entity = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Especialidad no encontrada"));
+        return toDto(entity);
     }
 
-    private EspecialidadDTO convertToDTO(EspecialidadEntity entity) {
-        EspecialidadDTO dto = new EspecialidadDTO();
-        dto.setIdEspecialidad(entity.getIdEspecialidad());
-        dto.setNombreEspecialidad(entity.getNombreEspecialidad());
-        dto.setGrupoTecnicoEspecialidad(entity.getGrupoTecnicoEspecialidad());
-        dto.setOrientadorEspecialidad(entity.getOrientadorEspecialidad());
-        return dto;
+    public EspecialidadDTO create(EspecialidadDTO dto) {
+        EspecialidadEntity entity = toEntity(dto);
+        EspecialidadEntity savedEntity = repository.save(entity);
+        return toDto(savedEntity);
     }
 
-    private EspecialidadEntity convertToEntity(EspecialidadDTO dto) {
-        EspecialidadEntity entity = new EspecialidadEntity();
-        entity.setIdEspecialidad(dto.getIdEspecialidad());
-        entity.setNombreEspecialidad(dto.getNombreEspecialidad());
-        entity.setGrupoTecnicoEspecialidad(dto.getGrupoTecnicoEspecialidad());
-        entity.setOrientadorEspecialidad(dto.getOrientadorEspecialidad());
-        return entity;
+    public EspecialidadDTO update(Integer id, EspecialidadDTO dto) {
+        EspecialidadEntity entity = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Especialidad no encontrada"));
+
+        modelMapper.map(dto, entity);
+        EspecialidadEntity updatedEntity = repository.save(entity);
+        return toDto(updatedEntity);
+    }
+
+    public void delete(Integer id) {
+        repository.deleteById(id);
+    }
+
+    private EspecialidadDTO toDto(EspecialidadEntity entity) {
+        return modelMapper.map(entity, EspecialidadDTO.class);
+    }
+
+    private EspecialidadEntity toEntity(EspecialidadDTO dto) {
+        return modelMapper.map(dto, EspecialidadEntity.class);
     }
 }
