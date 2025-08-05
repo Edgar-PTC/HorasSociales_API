@@ -1,11 +1,9 @@
 package API_SHMS.API_Expo.Controller;
 
-import API_SHMS.API_Expo.Entities.ProyectosEntity;
 import API_SHMS.API_Expo.Models.DTO.ProyectosDTO;
 import API_SHMS.API_Expo.Services.ProyectosService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
-import org.apache.coyote.Response;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
@@ -13,7 +11,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -29,7 +26,7 @@ public class ProyectosController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ){
-        if (size <= 0 || size >= 50){
+        if (size <= 0 || size > 50){
             ResponseEntity.badRequest().body(Map.of(
                     "status", "cancel",
                     "message", "El tamaño de la pagina debe estar entre 0 y 50"
