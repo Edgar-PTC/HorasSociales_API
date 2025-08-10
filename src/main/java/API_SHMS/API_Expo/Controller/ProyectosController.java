@@ -77,7 +77,7 @@ public class ProyectosController {
             ProyectosDTO respuesta = service.ActualizarProyecto(id, json);
             if (respuesta == null){
                 return ResponseEntity.badRequest().body(Map.of(
-                        "status", "error",
+                        "status", "Actualizacion Fallida",
                         "errorType", "ValidationError",
                         "message", "No se pudo actualizar el proyecto"
                 ));
@@ -102,7 +102,7 @@ public class ProyectosController {
             ProyectosDTO respuesta = service.deleteProyecto(id);
             if (respuesta == null){
                 return ResponseEntity.badRequest().body(Map.of(
-                        "status", "error",
+                        "status", "Eliminacion Fallida",
                         "errorType", "Validation Error",
                         "message", "No se pudo eliminar el proyecto"
                 ));

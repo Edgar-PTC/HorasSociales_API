@@ -3,12 +3,10 @@ package API_SHMS.API_Expo.Models.DTO;
 
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import jakarta.validation.constraints.Size;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
+import lombok.*;
 
 import java.util.UUID;
 
@@ -16,7 +14,8 @@ import java.util.UUID;
 public class EstudiantesDTO {
 
     //Atributos
-   private int id;
+   @NotBlank(message = "El codigo del estudiante no puede quedar vacío")
+   private Integer codigo;
 
    @NotBlank(message = "El nombre del estudiante no puede quedar vacío")
    @Size(min = 4, max = 30, message = "El nombre no puede tener menos de 4 letras")
@@ -29,8 +28,9 @@ public class EstudiantesDTO {
    @NotBlank(message = "El año academico del estudiante no puede quedar vacío")
    private String año_academico;
 
+   @NotNull
    @Getter @Setter @Positive(message = "El numero debe ser mayor a 0")
-   private int especialidad;
+   private Integer especialidad;
 
    @NotBlank(message = "La seccion academica no puede quedar en blanco")
    @Size(min = 2, max = 2)

@@ -9,6 +9,6 @@ import org.springframework.stereotype.Repository;
 import java.util.UUID;
 
 @Repository
-public interface EstudiantesRepository extends JpaRepository<EstudiantesEntity, UUID> {
+public interface EstudiantesRepository extends JpaRepository<EstudiantesEntity, Integer> {
     Page<EstudiantesEntity> findAll(Pageable pageable);
 }
