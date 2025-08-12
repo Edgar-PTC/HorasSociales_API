@@ -21,6 +21,8 @@ public class EstudiantesService {
 
     @Autowired
     private EstudiantesRepository repo;
+
+    @Autowired
     private UsuariosRepository repoUsuario;
 
     private EstudiantesEntity ConvertirEstudiantesAEntity(EstudiantesDTO json){
