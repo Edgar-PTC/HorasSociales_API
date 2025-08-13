@@ -1,6 +1,6 @@
 package API_SHMS.API_Expo.Controller;
 
-import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionErrorAlObtener;
+import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionErrorAlObtenerUsuarios;
 import API_SHMS.API_Expo.Models.DTO.UsuariosDTO;
 import API_SHMS.API_Expo.Services.UsuariosService;
 import jakarta.servlet.http.HttpServletRequest;
@@ -36,7 +36,7 @@ public class UsuariosController {
         }
         Page<UsuariosDTO> respuesta = service.conseguirUsuarios(page, size);
         if (respuesta == null){
-            throw new ExceptionErrorAlObtener("Error al obtener un dato");
+            throw new ExceptionErrorAlObtenerUsuarios("Error al obtener un dato");
         }
         return ResponseEntity.ok(respuesta);
     }
@@ -79,7 +79,7 @@ public class UsuariosController {
                 return ResponseEntity.badRequest().body(Map.of(
                         "status", "Actualizacion Fallida",
                         "errorType", "VALIDATION_ERROR",
-                        "message", "Los datos del estudiante no pudieron ser actualizados"
+                        "message", "Los datos del usuario no pudieron ser actualizados"
                 ));
             }
             return ResponseEntity.ok(Map.of(
@@ -89,7 +89,7 @@ public class UsuariosController {
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
                     "status", "error",
-                    "message", "Error no controlado al intentar actualizar la informacion de un estudiante",
+                    "message", "Error no controlado al intentar actualizar la informacion de un usuario",
                     "", e.toString(),
                     "stackTrace", Arrays.toString(e.getStackTrace())
             ));
@@ -114,7 +114,7 @@ public class UsuariosController {
         }catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
                     "status", "error",
-                    "message", "Hubieron errores al intentar eliminar el Estudiante",
+                    "message", "Hubieron errores al intentar eliminar el usuario",
                     "detail", e.toString(),
                     "stackTrace", Arrays.toString(e.getStackTrace())
             ));

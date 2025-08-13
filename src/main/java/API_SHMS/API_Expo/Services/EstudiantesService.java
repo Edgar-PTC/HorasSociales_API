@@ -59,8 +59,8 @@ public class EstudiantesService {
 
     public Page<EstudiantesDTO> traerEstudiantes(int page, int size){
         Pageable pageable = PageRequest.of(page, size);
-        Page<EstudiantesEntity> proyectos = repo.findAll(pageable);
-        return proyectos.map(this::ConvertirEstudiantesADTO);
+        Page<EstudiantesEntity> estudiantes = repo.findAll(pageable);
+        return estudiantes.map(this::ConvertirEstudiantesADTO);
     }
 
     public EstudiantesDTO getIDEstudiante(Integer codigo) {
