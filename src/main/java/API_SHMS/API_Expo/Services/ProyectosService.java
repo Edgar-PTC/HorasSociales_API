@@ -1,14 +1,21 @@
 package API_SHMS.API_Expo.Services;
 
 import API_SHMS.API_Expo.Entities.ProyectosEntity;
+import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionProyectoNoCreado;
+import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionProyectoNoEncontrado;
 import API_SHMS.API_Expo.Models.DTO.ProyectosDTO;
 import API_SHMS.API_Expo.Repositories.ProyectosRepository;
+import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.UUID;
 
+@Slf4j
 @Service
 public class ProyectosService {
 
@@ -29,7 +36,11 @@ public class ProyectosService {
 
     private ProyectosEntity ConvertirProyectosAEntity(ProyectosDTO dto){
         ProyectosEntity entity = new ProyectosEntity();
-        entity.setId(dto.getId());
+        if (dto.getId() != null) {
+            entity.setId(dto.getId());
+        } else {
+            entity.setId(UUID.randomUUID());
+        }
         entity.setNombre(dto.getNombre());
         entity.setConcepto(dto.getConcepto());
         entity.setVigencia(dto.getVigencia());
@@ -39,10 +50,51 @@ public class ProyectosService {
         return entity;
     }
 
-    public List<ProyectosDTO> getAllProyectos() {
-        List<ProyectosEntity> proyectos = repo.findAll();
-        return proyectos.stream()
-                .map(this::ConvertirProyectosADTO)
-                .collect(Collectors.toList());
+    public Page<ProyectosDTO> getAllProyectos(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<ProyectosEntity> proyectos = repo.findAll(pageable);
+        return proyectos.map(this::ConvertirProyectosADTO);
+    }
+
+    public ProyectosDTO getIDProyecto(UUID id) {
+        ProyectosEntity entity = repo.findById(id).orElseThrow(() -> new RuntimeException("Proyecto no encontrado"));
+        return ConvertirProyectosADTO(entity);
+    }
+
+    public ProyectosDTO insertProyecto(@Valid ProyectosDTO json) {
+        //Validar los datos
+        if (json == null || json.getNombre() == null || json.getNombre().isEmpty() || json.getConcepto() == null || json.getConcepto().isEmpty()){
+            throw new IllegalArgumentException("No olvide en llenar los campos indispensables");
+        }
+        try{
+            ProyectosEntity entity = ConvertirProyectosAEntity(json);
+            ProyectosEntity respuesta = repo.save(entity);
+            return ConvertirProyectosADTO(respuesta);
+        } catch (Exception e){
+            log.error("Error al registrar el nuevo proyecto: " + e.getMessage());
+            throw new ExceptionProyectoNoCreado("Error al registrar el nuevo proyecto");
+        }
+    }
+
+    public ProyectosDTO ActualizarProyecto(UUID id, @Valid ProyectosDTO json) {
+        if (json == null){
+            throw new IllegalArgumentException("El proyecto a actualizar no puede estar vacio");
+        }
+        ProyectosEntity entityData = repo.findById(id).orElseThrow(() -> new ExceptionProyectoNoEncontrado("Proyecto no encontrado"));
+        entityData.setNombre(json.getNombre());
+        entityData.setConcepto(json.getConcepto());
+        entityData.setVigencia(json.getVigencia());
+        entityData.setCupos(json.getCupos());
+        entityData.setIcono(json.getIcono());
+        entityData.setImg_muestra(json.getImg_muestra());
+
+        ProyectosEntity proyectosUpadte = repo.save(entityData);
+        return ConvertirProyectosADTO(proyectosUpadte);
+    }
+
+    public ProyectosDTO deleteProyecto(UUID id) {
+        ProyectosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionProyectoNoEncontrado("Proyecto no encontrado"));
+        repo.deleteById(id);
+        return ConvertirProyectosADTO(entity);
     }
 }

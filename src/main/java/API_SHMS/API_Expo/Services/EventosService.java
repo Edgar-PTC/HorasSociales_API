@@ -1,0 +1,121 @@
+package API_SHMS.API_Expo.Services;
+
+import API_SHMS.API_Expo.Entities.EventosEntity;
+import API_SHMS.API_Expo.Exceptions.Eventos.*;
+import API_SHMS.API_Expo.Models.DTO.EventosDTO;
+import API_SHMS.API_Expo.Repositories.EventosRepository;
+import API_SHMS.API_Expo.Repositories.ProyectosRepository;
+import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+
+import java.util.UUID;
+
+@Slf4j
+@Service
+public class EventosService {
+    @Autowired
+    EventosRepository repo;
+
+    @Autowired
+    ProyectosRepository Proyectosrepo;
+
+    private EventosDTO convertirEventosADTO(EventosEntity entity){
+        EventosDTO dto = new EventosDTO();
+        dto.setId(entity.getId());
+        dto.setDescripcion(entity.getDescripcion());
+        dto.setId_coordinador(entity.getId_coordinador());
+        dto.setId_proyecto(entity.getId_proyecto());
+        dto.setFecha_creacion(entity.getFecha_creacion());
+        dto.setFecha_hora_actividad(entity.getFecha_hora_actividad());
+        dto.setLugar(entity.getLugar());
+        dto.setEstado(entity.getEstado());
+        return dto;
+    }
+
+    private EventosEntity convertirEventosAEntity(EventosDTO json){
+        EventosEntity entity = new EventosEntity();
+        if (json.getId() != null) {
+            entity.setId(json.getId());
+        } else {
+            entity.setId(UUID.randomUUID());
+        }
+        entity.setDescripcion(json.getDescripcion());
+        entity.setId_coordinador(json.getId_coordinador());
+        entity.setId_proyecto(json.getId_proyecto());
+        entity.setFecha_creacion(json.getFecha_creacion());
+        entity.setFecha_hora_actividad(json.getFecha_hora_actividad());
+        entity.setLugar(json.getLugar());
+        entity.setEstado(json.getEstado());
+        return entity;
+    }
+
+    private Boolean comprobarProyecyo(UUID idProyecto){
+        return Proyectosrepo.existsById(idProyecto);
+    }
+
+    public Page<EventosDTO> traerEventos(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<EventosEntity> eventos = repo.findAll(pageable);
+        return eventos.map(this::convertirEventosADTO);
+    }
+
+    public EventosDTO buscarUsuario(UUID id) {
+        EventosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionEventoNoEncontrado("No se encontro ningun evento con el id proporcionado"));
+        return convertirEventosADTO(entity);
+    }
+
+    public EventosDTO crearEvento(@Valid EventosDTO json) {
+        if(json == null || json.getEstado() == null){
+            throw new ExceptionEventosCamposNoValidos("Los datos enviados no son validos o hacen falta");
+        }
+        Boolean comprobar = comprobarProyecyo(json.getId_proyecto());
+        if (!(comprobar)){
+            throw new ExceptionEventosProyectoNoEncontrado("El id que se proporciono no pertenece a ningun proyecto existente");
+        }
+        try{
+            EventosEntity entity = convertirEventosAEntity(json);
+            EventosEntity respuesta = repo.save(entity);
+            return convertirEventosADTO(respuesta);
+        }catch (Exception e){
+            log.error("Hubieron problemas para agregar el nuevo Evento" + e.getMessage());
+            throw new ExceptionAgregarEvento("Hubo errores en agregar el nuevo Evento");
+        }
+    }
+
+    public EventosDTO actualizarInfoEventos(UUID id, @Valid EventosDTO json) {
+        if(json == null || json.getEstado() == null){
+            throw new ExceptionEventosCamposNoValidos("Los datos enviados no son validos o hacen falta");
+        }
+        Boolean comprobar = comprobarProyecyo(json.getId_proyecto());
+        if (!(comprobar)){
+            throw new ExceptionEventosProyectoNoEncontrado("El id que se proporciono no pertenece a ningun proyecto existente");
+        }
+        try {
+            EventosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionEventoNoEncontrado("No se encontro ningun evento con el id proporcionado"));
+            entity.setDescripcion(json.getDescripcion());
+            entity.setId_coordinador(json.getId_coordinador());
+            entity.setId_proyecto(json.getId_proyecto());
+            entity.setFecha_creacion(json.getFecha_creacion());
+            entity.setFecha_hora_actividad(json.getFecha_hora_actividad());
+            entity.setLugar(json.getLugar());
+            entity.setEstado(json.getEstado());
+
+            EventosEntity eventoActualizado = repo.save(entity);
+            return convertirEventosADTO(eventoActualizado);
+        } catch (Exception e){
+            log.error("Hubieron problemas para actualizar la informacion de un evento" + e.getMessage());
+            throw new ExceptionActualizarEvento("Hubo errores en actualizar la informacion del Evento");
+        }
+    }
+
+    public EventosDTO eliminarEvento(UUID id) {
+        EventosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionEventoNoEncontrado("No se encontro ningun evento con el id proporcionado"));
+        repo.deleteById(id);
+        return convertirEventosADTO(entity);
+    }
+}
