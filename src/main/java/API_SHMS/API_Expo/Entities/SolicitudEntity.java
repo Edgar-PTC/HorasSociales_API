@@ -26,5 +26,5 @@ public class SolicitudEntity {
     private LocalDate fechaSolicitud;
 
     @Column(name = "Aprobacion", nullable = false)
-    private Integer aprobacion;
+    private Boolean aprobacion;
 }

@@ -22,14 +22,9 @@ import java.util.stream.Collectors;
 @Service
 public class EspecialidadService {
 
-    private final EspecialidadRepository repository;
-    private final ModelMapper modelMapper;
-
     @Autowired
-    public EspecialidadService(EspecialidadRepository repository, ModelMapper modelMapper) {
-        this.repository = repository;
-        this.modelMapper = modelMapper;
-    }
+    private EspecialidadRepository repository;
+
 
     public Page<EspecialidadDTO> getAll(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
@@ -81,10 +76,20 @@ public class EspecialidadService {
     }
 
     private EspecialidadDTO toDto(EspecialidadEntity entity) {
-        return modelMapper.map(entity, EspecialidadDTO.class);
+        EspecialidadDTO json = new EspecialidadDTO();
+        json.setId(entity.getId());
+        json.setNombre(entity.getNombre());
+        json.setGrupoTecnico(entity.getGrupoTecnico());
+        json.setOrientador(entity.getOrientador());
+        return json;
     }
 
     private EspecialidadEntity toEntity(EspecialidadDTO dto) {
-        return modelMapper.map(dto, EspecialidadEntity.class);
+        EspecialidadEntity entity = new EspecialidadEntity();
+        entity.setId(dto.getId());
+        entity.setNombre(dto.getNombre());
+        entity.setGrupoTecnico(dto.getGrupoTecnico());
+        entity.setOrientador(dto.getOrientador());
+        return entity;
     }
 }

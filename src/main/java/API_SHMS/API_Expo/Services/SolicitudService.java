@@ -1,67 +1,129 @@
 package API_SHMS.API_Expo.Services;
 
-
 import API_SHMS.API_Expo.Entities.SolicitudEntity;
+import API_SHMS.API_Expo.Exceptions.Solicitudes.*;
 import API_SHMS.API_Expo.Models.DTO.SolicitudDTO;
+import API_SHMS.API_Expo.Repositories.EstudiantesRepository;
+import API_SHMS.API_Expo.Repositories.ProyectosRepository;
 import API_SHMS.API_Expo.Repositories.SolicitudRepository;
-import org.modelmapper.ModelMapper;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.util.List;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 public class SolicitudService {
 
-    private final SolicitudRepository repository;
-    private final ModelMapper modelMapper;
+    @Autowired
+    private SolicitudRepository repository;
 
     @Autowired
-    public SolicitudService(SolicitudRepository repository, ModelMapper modelMapper) {
-        this.repository = repository;
-        this.modelMapper = modelMapper;
-    }
+    private EstudiantesRepository Estudianterepo;
 
-    public List<SolicitudDTO> getAll() {
-        return repository.findAll().stream()
-                .map(this::toDto)
-                .collect(Collectors.toList());
+    @Autowired
+    private ProyectosRepository Proyectorepo;
+
+    private Boolean comprobarEstudiante(Integer codigo){ return Estudianterepo.existsById(codigo); }
+
+    private Boolean comprobarProyecto(UUID id){ return Proyectorepo.existsById(id); }
+
+    public Page<SolicitudDTO> getAll(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<SolicitudEntity> entity = repository.findAll(pageable);
+        return entity.map(this::toDto);
     }
 
     public SolicitudDTO getById(UUID id) {
-        SolicitudEntity entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Solicitud no encontrada"));
+        SolicitudEntity entity = repository.findById(id).orElseThrow(() -> new ExceptionSolicitudNoEncontrada("No se encontro la Solicitud con el id proporcionado"));
         return toDto(entity);
     }
 
-    public SolicitudDTO create(SolicitudDTO dto) {
-        SolicitudEntity entity = toEntity(dto);
-        entity.setFechaSolicitud(LocalDate.now());
-        SolicitudEntity savedEntity = repository.save(entity);
-        return toDto(savedEntity);
+    public SolicitudDTO create(SolicitudDTO json) {
+        if (json == null || json.getEstudianteId() == null || json.getProyectoId() == null || json.getFechaSolicitud() == null || json.getAprobacion()){
+            throw new ExceptionSolicitudesCamposNoValidos("Los campos enviados no son validos o estan incompletos");
+        }
+        if (!comprobarEstudiante(json.getEstudianteId())){
+            throw new ExceptionSolicitudEstudianteNoValido("El codigo de estudiante enviado no existe");
+        }
+        if (!comprobarProyecto(json.getProyectoId())){
+            throw new ExceptionSolicitudProyectoNoEncontrado("El id de proyecto enviado no coincide con ningun proyecto");
+        }
+        try{
+            SolicitudEntity entity = toEntity(json);
+            SolicitudEntity savedEntity = repository.save(entity);
+            return toDto(savedEntity);
+        } catch (Exception e) {
+            log.error("Hubieron problemas insertando la solicitud" + e.getMessage());
+            throw new ExceptionSolicitudesInsertar("Hubieron problemas intentando insertar la solicitud");
+        }
     }
 
     public SolicitudDTO update(UUID id, SolicitudDTO dto) {
-        SolicitudEntity entity = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Solicitud no encontrada"));
+        if (dto == null || dto.getEstudianteId() == null || dto.getProyectoId() == null || dto.getFechaSolicitud() == null){
+            throw new ExceptionSolicitudesCamposNoValidos("Los campos enviados no son validos o estan incompletos");
+        }
+        if (!comprobarEstudiante(dto.getEstudianteId())){
+            throw new ExceptionSolicitudEstudianteNoValido("El codigo de estudiante enviado no existe");
+        }
+        if (!comprobarProyecto(dto.getProyectoId())){
+            throw new ExceptionSolicitudProyectoNoEncontrado("El id de proyecto enviado no coincide con ningun proyecto");
+        }
+        try{
+            SolicitudEntity entity = repository.findById(id).orElseThrow(() -> new ExceptionSolicitudNoEncontrada("No se encontro la Solicitud con el id proporcionado"));
+            entity.setEstudianteId(dto.getEstudianteId());
+            entity.setProyectoId(dto.getProyectoId());
+            if (dto.getFechaSolicitud() != null){
+                entity.setFechaSolicitud(dto.getFechaSolicitud());
+            }else {
+                entity.setFechaSolicitud(LocalDate.now());
+            }
+            entity.setAprobacion(dto.getAprobacion());
 
-        modelMapper.map(dto, entity);
-        SolicitudEntity updatedEntity = repository.save(entity);
-        return toDto(updatedEntity);
+            SolicitudEntity updatedEntity = repository.save(entity);
+            return toDto(updatedEntity);
+        } catch (Exception e) {
+            log.error("Hubieron problemas intentando actualizar la informacion de la solicitud" + e.getMessage());
+            throw new ExceptionSolicitudesUpdate("Hubieron problemas intentando actualizar la informacion de una solicitud");
+        }
     }
 
-    public void delete(UUID id) {
+    public SolicitudDTO delete(UUID id) {
+        SolicitudEntity entity = repository.findById(id).orElseThrow(() -> new ExceptionSolicitudNoEncontrada("No se encontro la Solicitud con el id proporcionado"));
         repository.deleteById(id);
+        return toDto(entity);
     }
 
     private SolicitudDTO toDto(SolicitudEntity entity) {
-        return modelMapper.map(entity, SolicitudDTO.class);
+        SolicitudDTO json = new SolicitudDTO();
+        json.setId(entity.getId());
+        json.setEstudianteId(entity.getEstudianteId());
+        json.setProyectoId(entity.getProyectoId());
+        json.setFechaSolicitud(entity.getFechaSolicitud());
+        json.setAprobacion(entity.getAprobacion());
+        return json;
     }
 
     private SolicitudEntity toEntity(SolicitudDTO dto) {
-        return modelMapper.map(dto, SolicitudEntity.class);
+        SolicitudEntity entity = new SolicitudEntity();
+        if (dto.getId() != null) {
+            entity.setId(dto.getId());
+        } else {
+            entity.setId(UUID.randomUUID());
+        }
+        entity.setEstudianteId(dto.getEstudianteId());
+        entity.setProyectoId(dto.getProyectoId());
+        if (dto.getFechaSolicitud() != null){
+            entity.setFechaSolicitud(dto.getFechaSolicitud());
+        }else {
+            entity.setFechaSolicitud(LocalDate.now());
+        }
+        entity.setAprobacion(dto.getAprobacion());
+        return entity;
     }
 }

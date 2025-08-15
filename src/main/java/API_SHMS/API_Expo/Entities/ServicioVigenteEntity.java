@@ -22,5 +22,5 @@ public class ServicioVigenteEntity {
     private Integer estudianteId;
 
     @Column(name = "Estado_Servicio_Vigente", nullable = false)
-    private Integer estado;
+    private Boolean estado;
 }

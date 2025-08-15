@@ -1,9 +1,6 @@
 package API_SHMS.API_Expo.Entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
@@ -12,6 +9,8 @@ import lombok.Data;
 public class EspecialidadEntity {
     @Id
     @Column(name = "ID_Especialidad")
+    @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sq_Especialidades")
+    @SequenceGenerator(name = "sq_Especialidades", sequenceName = "sq_Especialidades")
     private Integer id;
 
     @Column(name = "Nombre_Especialidad", nullable = false, length = 40)

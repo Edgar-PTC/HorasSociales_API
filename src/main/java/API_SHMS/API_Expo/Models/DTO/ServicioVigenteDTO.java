@@ -1,12 +1,22 @@
 package API_SHMS.API_Expo.Models.DTO;
 
-import lombok.Data;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
+import org.springframework.boot.context.properties.bind.DefaultValue;
+
 import java.util.UUID;
 
-@Data
+@Getter @Setter @ToString
+@EqualsAndHashCode
 public class ServicioVigenteDTO {
     private UUID id;
+
+    @NotNull(message = "No puede hacer falta el proyecto")
     private UUID proyectoId;
+
+    @NotNull(message = "No puede hacer falta el codigo del estudiante")
     private Integer estudianteId;
-    private Integer estado;
+
+    @NotNull(message = "No puede faltar el estado del servicio del estudiante")
+    private Boolean estado;
 }
