@@ -39,12 +39,12 @@ public class EspecialidadController {
         return ResponseEntity.ok(respuesta);
     }
 
-    @GetMapping("getbyIDEspecialidades/{id}")
+    @GetMapping("/getbyIDEspecialidades/{id}")
     public ResponseEntity<EspecialidadDTO> getById(@PathVariable Integer id) {
         return ResponseEntity.ok(service.getById(id));
     }
 
-    @PostMapping("postEspecialidades")
+    @PostMapping("/postEspecialidades")
     public ResponseEntity<?> createEspecidalidad(@Valid @RequestBody EspecialidadDTO json) {
         try {
             EspecialidadDTO respuesta = service.create(json);
@@ -69,7 +69,7 @@ public class EspecialidadController {
         }
     }
 
-    @PutMapping("putEspecialidades/{id}")
+    @PutMapping("/putEspecialidades/{id}")
     public ResponseEntity<?> update(@PathVariable Integer id, @RequestBody EspecialidadDTO dto) {
         try {
             EspecialidadDTO respuesta = service.update(id, dto);
@@ -94,7 +94,7 @@ public class EspecialidadController {
         }
     }
 
-    @DeleteMapping("deleteEspecialidades/{id}")
+    @DeleteMapping("/deleteEspecialidades/{id}")
     public ResponseEntity<?> delete(@PathVariable Integer id) {
         try{
             EspecialidadDTO respuesta = service.delete(id);

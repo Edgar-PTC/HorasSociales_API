@@ -70,7 +70,7 @@ public class ServicioVigenteController {
         }
     }
 
-    @PutMapping("putServicios/{id}")
+    @PutMapping("/putServicios/{id}")
     public ResponseEntity<?> update(@PathVariable UUID id, @Valid @RequestBody ServicioVigenteDTO dto) {
         try {
             ServicioVigenteDTO respuesta = service.update(id, dto);
@@ -95,7 +95,7 @@ public class ServicioVigenteController {
     }
     }
 
-    @DeleteMapping("deleteServicios/{id}")
+    @DeleteMapping("/deleteServicios/{id}")
     public ResponseEntity<?> delete(@PathVariable UUID id) {
         try {
             ServicioVigenteDTO respuesta = service.delete(id);

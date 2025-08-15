@@ -1,24 +1,25 @@
 package API_SHMS.API_Expo.Entities;
 
 import jakarta.persistence.*;
-import lombok.Data;
+import lombok.*;
 
 @Entity
-@Table(name = "tbEspecialidades")
-@Data
+@Table(name = "TBESPECIALIDADES")
+@Getter @Setter @ToString
+@EqualsAndHashCode
 public class EspecialidadEntity {
     @Id
-    @Column(name = "ID_Especialidad")
+    @Column(name = "ID_ESPECIALIDAD")
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sq_Especialidades")
-    @SequenceGenerator(name = "sq_Especialidades", sequenceName = "sq_Especialidades")
+    @SequenceGenerator(name = "sq_Especialidades", sequenceName = "sq_Especialidades", allocationSize = 1)
     private Integer id;
 
-    @Column(name = "Nombre_Especialidad", nullable = false, length = 40)
+    @Column(name = "NOMBRE_ESPECIALIDAD", nullable = false, length = 40)
     private String nombre;
 
-    @Column(name = "Grupo_Tecnico_Especialidad", nullable = false)
+    @Column(name = "GRUPO_TECNICO_ESPECIALIDAD", nullable = false)
     private Integer grupoTecnico;
 
-    @Column(name = "Orientador_Especialidad", nullable = false, unique = true, length = 30)
+    @Column(name = "ORIENTADOR_ESPECIALIDAD", nullable = false, unique = true, length = 30)
     private String orientador;
 }
