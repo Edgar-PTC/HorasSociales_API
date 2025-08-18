@@ -42,6 +42,15 @@ public class ServicioVigenteController {
         return ResponseEntity.ok(respuesta);
     }
 
+    @GetMapping("/getServicioByNombre/{nombre}")
+    public ResponseEntity<List<ServicioVigenteDTO>> EncontrarPorEstudiante(@PathVariable Integer codigo){
+        List<ServicioVigenteDTO> respuesta = service.getByNombre(codigo);
+        if (respuesta == null){
+            throw new ExceptionErrorAlObtenerServiciosVigentes("No se encontraron los servicios vigentes");
+        }
+        return ResponseEntity.ok(respuesta);
+    }
+
     @GetMapping("/getByIDServicios/{id}")
     public ServicioVigenteDTO getById(@PathVariable UUID id) { return service.getById(id); }
 

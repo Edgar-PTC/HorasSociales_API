@@ -21,10 +21,32 @@ public class ProyectosController {
     @Autowired
     private ProyectosService service;
 
-    @GetMapping("/getProyectos")
-    public ResponseEntity<Page<ProyectosDTO>> traerProyectos(
+    @GetMapping("/getProyectosActivos")
+    public ResponseEntity<Page<ProyectosDTO>> traerProyectosActivos(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "10") int size
+            @RequestParam(defaultValue = "5") int size
+    ){
+        if (size <= 0 || size > 50){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "El tamaño de la pagina debe estar entre 0 y 50"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<ProyectosDTO> proyectos = service.getAllProyectosActivos(page, size);
+
+        if (proyectos == null){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "Error al obtener los proyectos"
+            ));
+        }
+        return ResponseEntity.ok(proyectos);
+    }
+
+    @GetMapping("/getAllProyectos")
+    public ResponseEntity<Page<ProyectosDTO>> traerProyectosCompletos(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size
     ){
         if (size <= 0 || size > 50){
             ResponseEntity.badRequest().body(Map.of(

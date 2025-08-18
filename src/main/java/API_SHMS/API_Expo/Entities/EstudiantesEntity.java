@@ -28,8 +28,9 @@ public class EstudiantesEntity {
     @Column(name = "ANIOACADEMICO_ESTUDIANTE")
     private String año_academico;
 
-    @Column(name = "ESPECIALIDAD_ESTUDIANTE")
-    private Integer especialidad;
+    @ManyToOne
+    @JoinColumn(name = "ESPECIALIDAD_ESTUDIANTE", nullable = false)
+    private EspecialidadEntity especialidad;
 
     @Column(name = "SECCION_ACADEMICA_ESTUDIANTE")
     private String seccion_academica;
@@ -37,8 +38,9 @@ public class EstudiantesEntity {
     @Column(name = "FOTO_ESTUDIANTE")
     private String foto;
 
-    @Column(name = "ID_USUARIO", columnDefinition = "RAW(16)")
-    private UUID usuario;
+    @OneToOne
+    @JoinColumn(name = "ID_USUARIO", columnDefinition = "RAW(16)", nullable = false)
+    private UsuariosEntity usuario;
 
     @Column(name = "ESTADO_ESTUDIANTE")
     private Boolean estado;

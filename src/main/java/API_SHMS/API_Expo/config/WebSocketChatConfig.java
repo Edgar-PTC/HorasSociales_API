@@ -1,4 +1,4 @@
-package API_SHMS.API_Expo.config;
+package API_SHMS.API_Expo.Config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;

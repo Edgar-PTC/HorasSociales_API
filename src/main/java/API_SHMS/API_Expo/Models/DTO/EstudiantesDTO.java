@@ -14,7 +14,6 @@ import java.util.UUID;
 public class EstudiantesDTO {
 
     //Atributos
-   @NotNull(message = "El codigo del estudiante no puede quedar vacío")
    private Integer codigo;
 
    @NotBlank(message = "El nombre del estudiante no puede quedar vacío")
@@ -42,6 +41,12 @@ public class EstudiantesDTO {
    @NotNull(message = "El id del usuario no puede quedar en blanco")
    private UUID usuario;
 
-   @Setter @Getter
+   @Setter @Getter @NotNull(message = "El estado del Estudiante no puede quedar en blanco")
    private Boolean estado;
+
+   private String nombre_Especialidad;
+
+   private String coordinador;
+
+   private String correo_electronico;
 }

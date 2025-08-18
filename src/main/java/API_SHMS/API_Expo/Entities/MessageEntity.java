@@ -1,4 +1,4 @@
-package API_SHMS.API_Expo.Entity;
+package API_SHMS.API_Expo.Entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
@@ -11,14 +11,14 @@ import java.util.UUID;
 @Entity
 @Table(name = "tbMensajes")
 @Data
-public class Message {
+public class MessageEntity {
     @Id
     @GeneratedValue(generator = "UUID")
     @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
     @Column(name = "ID_Mensaje", columnDefinition = "RAW(16)")
     private UUID id;
 
-    @Column(name = "Fecha__Hora_Mensaje", nullable = false)
+    @Column(name = "Fecha_Hora_Mensaje", nullable = false)
     private LocalDateTime timestamp;
 
     @Column(name = "Mensaje", length = 4000)
@@ -29,12 +29,12 @@ public class Message {
 
     @ManyToOne
     @JoinColumn(name = "ID_Remitente", referencedColumnName = "ID_Usuario", nullable = false)
-    private User sender;
+    private UsuariosEntity sender;
 
     @ManyToOne
     @JoinColumn(name = "ID_Destinatario", referencedColumnName = "ID_Usuario", nullable = false)
-    private User recipient;
+    private UsuariosEntity recipient;
 
     @Column(name = "Estado_Mensaje", nullable = false)
-    private Integer status; // 0-unread, 1-read
+    private Integer status;
 }

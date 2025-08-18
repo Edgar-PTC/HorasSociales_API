@@ -3,6 +3,8 @@ package API_SHMS.API_Expo.Entities;
 import jakarta.persistence.*;
 import lombok.*;
 
+import java.util.List;
+
 @Entity
 @Table(name = "TBESPECIALIDADES")
 @Getter @Setter @ToString
@@ -17,9 +19,9 @@ public class EspecialidadEntity {
     @Column(name = "NOMBRE_ESPECIALIDAD", nullable = false, length = 40)
     private String nombre;
 
-    @Column(name = "GRUPO_TECNICO_ESPECIALIDAD", nullable = false)
-    private Integer grupoTecnico;
-
     @Column(name = "ORIENTADOR_ESPECIALIDAD", nullable = false, unique = true, length = 30)
     private String orientador;
+
+    @OneToMany(mappedBy = "especialidad", cascade = CascadeType.ALL)
+    private List<EstudiantesEntity> estudiantes;
 }

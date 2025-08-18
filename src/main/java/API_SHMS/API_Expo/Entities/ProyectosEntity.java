@@ -27,10 +27,10 @@ public class ProyectosEntity {
     private String concepto;
 
     @Column(name = "VIGENCIA_PROYECTO")
-    private int vigencia;
+    private Boolean vigencia;
 
     @Column(name = "CUPOS_PROYECTOS")
-    private int cupos;
+    private Integer cupos;
 
     @Column(name = "ICONO_PROYECTO")
     private String icono;

@@ -11,16 +11,15 @@ import java.util.UUID;
 public class ChatDTO {
     private UUID id;
 
-    @NotNull
+    @NotNull(message = "El id del usuario no puede quedar vacio")
     private UUID usuario1Id;
-    private String usuario1Nombre;
 
-    @NotNull
+    @NotNull(message = "El id del usuario no puede quedar vacio")
     private UUID usuario2Id;
-    private String usuario2Nombre;
 
-    private LocalDateTime fechaCreacion;
+    @NotNull(message = "El estado del chat no puede quedar vacio")
     private Boolean activo;
+
     private List<MessageDTO> mensajes;
 }
 

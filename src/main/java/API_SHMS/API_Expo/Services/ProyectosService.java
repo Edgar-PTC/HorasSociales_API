@@ -56,6 +56,12 @@ public class ProyectosService {
         return proyectos.map(this::ConvertirProyectosADTO);
     }
 
+    public Page<ProyectosDTO> getAllProyectosActivos(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<ProyectosEntity> proyectos = repo.findAllActives(true, pageable);
+        return proyectos.map(this::ConvertirProyectosADTO);
+    }
+
     public ProyectosDTO getIDProyecto(UUID id) {
         ProyectosEntity entity = repo.findById(id).orElseThrow(() -> new RuntimeException("Proyecto no encontrado"));
         return ConvertirProyectosADTO(entity);

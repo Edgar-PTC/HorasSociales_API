@@ -46,6 +46,50 @@ public class EstudiantesController {
         return service.getIDEstudiante(codigo);
     }
 
+    @GetMapping("getByEspecialidadEstudiantes/{especialidad}")
+    public ResponseEntity<Page<EstudiantesDTO>> getByEspecialidad(
+            @PathVariable Integer especialidad,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "3") int size
+    ){
+        if (size <= 0 || size > 50) {
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "La paginacion no puede ser mayor de 50 ni menor que 1"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<EstudiantesDTO> respuesta = service.getEstudiantesByEspecialidad(especialidad, page, size);
+        if (respuesta == null){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "error al obtener los estudiantes"
+            ));
+        }
+        return ResponseEntity.ok(respuesta);
+    }
+
+    @GetMapping("getByNombreEstudiantes/{nombre}")
+    public ResponseEntity<Page<EstudiantesDTO>> getByNombre(
+            @PathVariable String nombre,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "3") int size
+    ){
+        if (size <= 0 || size > 50) {
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "La paginacion no puede ser mayor de 50 ni menor que 1"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<EstudiantesDTO> respuesta = service.getEstudiantesByNombre(nombre, page, size);
+        if (respuesta == null){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "error al obtener los estudiantes"
+            ));
+        }
+        return ResponseEntity.ok(respuesta);
+    }
+
     @PostMapping("/postEstudiante")
     public ResponseEntity<?> agregarEstudiante(@Valid @RequestBody EstudiantesDTO json, HttpServletRequest request){
         try{

@@ -18,9 +18,6 @@ public class EspecialidadDTO {
     @NotBlank(message = "El nombre de la especialidad no puede quedar vacío")
     private String nombre;
 
-    @Positive @Getter @Setter
-    private Integer grupoTecnico;
-
     @NotBlank(message = "El orientador de la especialidad no puede quedar vacío")
     private String orientador;
 }

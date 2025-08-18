@@ -1,9 +1,6 @@
 package API_SHMS.API_Expo.Entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,11 +22,11 @@ public class EventosEntity {
 
     @Column(name = "DESCRIPCION")
     private String descripcion;
-
-    @Column(name = "ID_COORDINADOR")
+    
+    @Column(name = "ID_COORDINADOR", columnDefinition = "RAW(16)", nullable = false)
     private UUID id_coordinador;
 
-    @Column(name = "ID_PROYECTO")
+    @Column(name = "ID_PROYECTO", columnDefinition = "RAW(16)", nullable = false)
     private UUID id_proyecto;
 
     @Column(name = "FECHA_CREACION")

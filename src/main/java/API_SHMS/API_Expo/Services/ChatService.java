@@ -1,12 +1,11 @@
 package API_SHMS.API_Expo.Services;
 
-
-import API_SHMS.API_Expo.Entity.Chat;
-import API_SHMS.API_Expo.Exceptions.ChatException;
+import API_SHMS.API_Expo.Entities.ChatEntity;
+import API_SHMS.API_Expo.Exceptions.Chats.ChatException;
 import API_SHMS.API_Expo.Models.DTO.ChatDTO;
 import API_SHMS.API_Expo.Models.DTO.CreateChatRequest;
 import API_SHMS.API_Expo.Models.DTO.UpdateChatRequest;
-import API_SHMS.API_Expo.Repository.ChatRepository;
+import API_SHMS.API_Expo.Repositories.ChatRepository;
 import lombok.RequiredArgsConstructor;
 import org.apache.catalina.User;
 import org.springframework.stereotype.Service;
@@ -33,7 +32,7 @@ public class ChatService {
 
         // Verificar si ya existe un chat entre estos usuarios
         chatRepository.findChatBetweenUsers(usuario1Id, request.getUsuario2Id())
-                .ifPresent(chat -> {
+                .ifPresent(chatEntity -> {
                     throw new ChatException("Ya existe un chat entre estos usuarios");
                 });
 
@@ -43,22 +42,22 @@ public class ChatService {
         User usuario2 = (User) userRepository.findById(request.getUsuario2Id())
                 .orElseThrow(() -> new ChatException("Usuario 2 no encontrado"));
 
-        Chat chat = new Chat();
-        chat.setUser1(usuario1);
-        chat.setUser2(usuario2);
-        chat.setFechaCreacion(LocalDateTime.now());
-        chat.setActivo(true);
+        ChatEntity chatEntity = new ChatEntity();
+        chatEntity.setUser1(usuario1);
+        chatEntity.setUser2(usuario2);
+        chatEntity.setFechaCreacion(LocalDateTime.now());
+        chatEntity.setActivo(true);
 
-        Chat savedChat = chatRepository.save(chat);
-        return convertToDTO(savedChat);
+        ChatEntity savedChatEntity = chatRepository.save(chatEntity);
+        return convertToDTO(savedChatEntity);
     }
 
     // READ
     @Transactional(readOnly = true)
     public ChatDTO getChatById(UUID chatId) {
-        Chat chat = chatRepository.findById(chatId)
+        ChatEntity chatEntity = chatRepository.findById(chatId)
                 .orElseThrow(() -> new ChatException("Chat no encontrado"));
-        return convertToDTO(chat);
+        return convertToDTO(chatEntity);
     }
 
     @Transactional(readOnly = true)
@@ -84,36 +83,36 @@ public class ChatService {
     // UPDATE
     @Transactional
     public ChatDTO updateChat(UUID chatId, UpdateChatRequest request) {
-        Chat chat = chatRepository.findById(chatId)
+        ChatEntity chatEntity = chatRepository.findById(chatId)
                 .orElseThrow(() -> new ChatException("Chat no encontrado"));
 
         if (request.getActivo() != null) {
-            chat.setActivo(request.getActivo());
+            chatEntity.setActivo(request.getActivo());
         }
 
-        Chat updatedChat = chatRepository.save(chat);
-        return convertToDTO(updatedChat);
+        ChatEntity updatedChatEntity = chatRepository.save(chatEntity);
+        return convertToDTO(updatedChatEntity);
     }
 
     // DELETE (soft delete)
     @Transactional
     public void deactivateChat(UUID chatId) {
-        Chat chat = chatRepository.findById(chatId)
+        ChatEntity chatEntity = chatRepository.findById(chatId)
                 .orElseThrow(() -> new ChatException("Chat no encontrado"));
-        chat.setActivo(false);
-        chatRepository.save(chat);
+        chatEntity.setActivo(false);
+        chatRepository.save(chatEntity);
     }
 
     // UTIL
-    private ChatDTO convertToDTO(Chat chat) {
+    private ChatDTO convertToDTO(ChatEntity chatEntity) {
         ChatDTO dto = new ChatDTO();
-        dto.setId(chat.getId());
-        dto.setUsuario1Id(UUID.fromString(chat.getUser1().getName()));
-        dto.setUsuario1Nombre(chat.getUser1().getName());
-        dto.setUsuario2Id(UUID.fromString(chat.getUser2().getName()));
-        dto.setUsuario2Nombre(chat.getUser2().getName());
-        dto.setFechaCreacion(chat.getFechaCreacion());
-        dto.setActivo(chat.getActivo());
+        dto.setId(chatEntity.getId());
+        dto.setUsuario1Id(UUID.fromString(chatEntity.getUser1().getName()));
+        dto.setUsuario1Nombre(chatEntity.getUser1().getName());
+        dto.setUsuario2Id(UUID.fromString(chatEntity.getUser2().getName()));
+        dto.setUsuario2Nombre(chatEntity.getUser2().getName());
+        dto.setFechaCreacion(chatEntity.getFechaCreacion());
+        dto.setActivo(chatEntity.getActivo());
         return dto;
     }
 }

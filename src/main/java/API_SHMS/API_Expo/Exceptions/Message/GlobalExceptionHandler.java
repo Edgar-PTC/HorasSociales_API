@@ -1,4 +1,4 @@
-package API_SHMS.API_Expo.Exceptions;
+package API_SHMS.API_Expo.Exceptions.Message;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

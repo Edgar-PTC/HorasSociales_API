@@ -1,11 +1,11 @@
 package API_SHMS.API_Expo.Services;
 
-import API_SHMS.API_Expo.Entity.Message;
-import API_SHMS.API_Expo.Exceptions.ResourceNotFoundException;
+import API_SHMS.API_Expo.Entities.MessageEntity;
+import API_SHMS.API_Expo.Exceptions.Message.ResourceNotFoundException;
 import API_SHMS.API_Expo.Models.DTO.MessageDTO;
 import API_SHMS.API_Expo.Models.DTO.SendMessageRequest;
 import API_SHMS.API_Expo.Models.DTO.UpdateMessageRequest;
-import API_SHMS.API_Expo.Repository.MessageRepository;
+import API_SHMS.API_Expo.Repositories.MessageRepository;
 import lombok.RequiredArgsConstructor;
 import org.apache.catalina.User;
 import org.springframework.stereotype.Service;
@@ -31,24 +31,24 @@ public class MessageService {
         User recipient = (User) userRepository.findById(request.getRecipientId())
                 .orElseThrow(() -> new ResourceNotFoundException("Usuario destinatario no encontrado"));
 
-        Message message = new Message();
-        message.setContent(request.getContent());
-        message.setImageUrl(request.getImageUrl());
-        message.setSender(sender);
-        message.setRecipient(recipient);
-        message.setTimestamp(LocalDateTime.now());
-        message.setStatus(0); // unread
+        MessageEntity messageEntity = new MessageEntity();
+        messageEntity.setContent(request.getContent());
+        messageEntity.setImageUrl(request.getImageUrl());
+        messageEntity.setSender(sender);
+        messageEntity.setRecipient(recipient);
+        messageEntity.setTimestamp(LocalDateTime.now());
+        messageEntity.setStatus(0); // unread
 
-        Message savedMessage = messageRepository.save(message);
-        return convertToDTO(savedMessage);
+        MessageEntity savedMessageEntity = messageRepository.save(messageEntity);
+        return convertToDTO(savedMessageEntity);
     }
 
     // READ
     @Transactional(readOnly = true)
     public MessageDTO getMessageById(UUID messageId) {
-        Message message = messageRepository.findById(messageId)
+        MessageEntity messageEntity = messageRepository.findById(messageId)
                 .orElseThrow(() -> new ResourceNotFoundException("Mensaje no encontrado"));
-        return convertToDTO(message);
+        return convertToDTO(messageEntity);
     }
 
     @Transactional(readOnly = true)
@@ -75,30 +75,30 @@ public class MessageService {
     // UPDATE
     @Transactional
     public MessageDTO updateMessage(UUID messageId, UpdateMessageRequest request) {
-        Message message = messageRepository.findById(messageId)
+        MessageEntity messageEntity = messageRepository.findById(messageId)
                 .orElseThrow(() -> new ResourceNotFoundException("Mensaje no encontrado"));
 
         if (request.getContent() != null) {
-            message.setContent(request.getContent());
+            messageEntity.setContent(request.getContent());
         }
         if (request.getClass() != null) {
-            message.setImageUrl(String.valueOf(request.getClass()));
+            messageEntity.setImageUrl(String.valueOf(request.getClass()));
         }
         if (request.getClass() != null) {
-            message.setStatus(request.getClass().getModifiers());
+            messageEntity.setStatus(request.getClass().getModifiers());
         }
 
-        Message updatedMessage = messageRepository.save(message);
-        return convertToDTO(updatedMessage);
+        MessageEntity updatedMessageEntity = messageRepository.save(messageEntity);
+        return convertToDTO(updatedMessageEntity);
     }
 
     @Transactional
     public void markMessagesAsRead(UUID recipientId, UUID senderId) {
-        List<Message> unreadMessages = messageRepository.findUnreadMessages(recipientId);
-        unreadMessages.stream()
+        List<MessageEntity> unreadMessageEntities = messageRepository.findUnreadMessages(recipientId);
+        unreadMessageEntities.stream()
                 .filter(m -> m.getSender().getName().equals(senderId))
                 .forEach(m -> m.setStatus(1));
-        messageRepository.saveAll(unreadMessages);
+        messageRepository.saveAll(unreadMessageEntities);
     }
 
     // DELETE
@@ -111,15 +111,15 @@ public class MessageService {
     }
 
     // UTIL
-    private MessageDTO convertToDTO(Message message) {
+    private MessageDTO convertToDTO(MessageEntity messageEntity) {
         MessageDTO dto = new MessageDTO();
-        dto.setId(message.getId());
-        dto.setTimestamp(message.getTimestamp());
-        dto.setContent(message.getContent());
-        dto.setImageUrl(message.getImageUrl());
-        dto.setSenderId(UUID.fromString(message.getSender().getName()));
-        dto.setRecipientId(UUID.fromString(message.getRecipient().getName()));
-        dto.setStatus(message.getStatus());
+        dto.setId(messageEntity.getId());
+        dto.setTimestamp(messageEntity.getTimestamp());
+        dto.setContent(messageEntity.getContent());
+        dto.setImageUrl(messageEntity.getImageUrl());
+        dto.setSenderId(UUID.fromString(messageEntity.getSender().getName()));
+        dto.setRecipientId(UUID.fromString(messageEntity.getRecipient().getName()));
+        dto.setStatus(messageEntity.getStatus());
         return dto;
     }
 }

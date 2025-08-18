@@ -58,7 +58,6 @@ public class EspecialidadService {
         try{
             EspecialidadEntity entity = repository.findById(id).orElseThrow(() -> new ExceptionEspecialidadesNoEncontrado("Especialidad no encontrada"));
             entity.setNombre(dto.getNombre());
-            entity.setGrupoTecnico(dto.getGrupoTecnico());
             entity.setOrientador(dto.getOrientador());
 
             EspecialidadEntity updatedEntity = repository.save(entity);
@@ -79,7 +78,6 @@ public class EspecialidadService {
         EspecialidadDTO json = new EspecialidadDTO();
         json.setId(entity.getId());
         json.setNombre(entity.getNombre());
-        json.setGrupoTecnico(entity.getGrupoTecnico());
         json.setOrientador(entity.getOrientador());
         return json;
     }
@@ -88,7 +86,6 @@ public class EspecialidadService {
         EspecialidadEntity entity = new EspecialidadEntity();
         entity.setId(dto.getId());
         entity.setNombre(dto.getNombre());
-        entity.setGrupoTecnico(dto.getGrupoTecnico());
         entity.setOrientador(dto.getOrientador());
         return entity;
     }

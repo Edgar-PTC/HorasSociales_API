@@ -1,6 +1,7 @@
 package API_SHMS.API_Expo.Models.DTO;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -24,13 +25,13 @@ public class ProyectosDTO {
     @NotBlank(message = "El concepto del proyecto es obligatorio")
     private String concepto;
 
-    //Validacion para que el numero de vigencia del proyecto no sea menor de 0
-    @Getter @Setter @Positive(message = "El numero debe ser positivo")
-    private int vigencia;
+    //Validacion para que la vigencia no este vacia
+    @Getter @Setter @NotNull(message = "la vigencia no puede quedar vacia")
+    private Boolean vigencia;
 
     //Validacion para que el numero de cupos del proyecto no sea menor de 0
     @Getter @Setter @Positive(message = "El numero debe ser positivo")
-    private int cupos;
+    private Integer cupos;
 
     private String icono;
 
