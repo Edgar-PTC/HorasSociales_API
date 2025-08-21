@@ -26,4 +26,6 @@ public class UsuariosDTO {
     @NotNull
     @Positive @Getter @Setter
     private Integer id_rol;
+
+    private String rol_nombre;
 }

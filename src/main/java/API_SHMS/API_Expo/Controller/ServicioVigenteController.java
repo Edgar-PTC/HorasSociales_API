@@ -1,6 +1,5 @@
 package API_SHMS.API_Expo.Controller;
 
-
 import API_SHMS.API_Expo.Exceptions.ServiciosVigentes.ExceptionErrorAlObtenerServiciosVigentes;
 import API_SHMS.API_Expo.Models.DTO.ServicioVigenteDTO;
 import API_SHMS.API_Expo.Services.ServicioVigenteService;
@@ -36,6 +35,26 @@ public class ServicioVigenteController {
             return ResponseEntity.ok(null);
         }
         Page<ServicioVigenteDTO> respuesta = service.getAll(page, size);
+        if (respuesta == null){
+            throw new ExceptionErrorAlObtenerServiciosVigentes("No se encontraron los servicios vigentes");
+        }
+        return ResponseEntity.ok(respuesta);
+    }
+
+    @GetMapping("/getServicioByProyecto/{proyecto}")
+    public ResponseEntity<Page<ServicioVigenteDTO>> EncontrarPorProyectos(
+            @PathVariable UUID idProyecto,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size
+    ){
+        if (size <= 0  || size > 50){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "La paginacion no puede ser mayor de 50 ni menor que 1"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<ServicioVigenteDTO> respuesta = service.getByProyecto(idProyecto, page, size);
         if (respuesta == null){
             throw new ExceptionErrorAlObtenerServiciosVigentes("No se encontraron los servicios vigentes");
         }

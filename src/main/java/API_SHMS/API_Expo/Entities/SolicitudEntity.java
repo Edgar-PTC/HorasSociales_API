@@ -1,9 +1,6 @@
 package API_SHMS.API_Expo.Entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
@@ -18,11 +15,13 @@ public class SolicitudEntity {
     @Column(name = "ID_SOLICITUD")
     private UUID id;
 
-    @Column(name = "ID_ESTUDIANTE", nullable = false)
-    private Integer estudianteId;
+    @ManyToOne
+    @JoinColumn(name = "ID_ESTUDIANTE", nullable = false)
+    private EstudiantesEntity estudiante;
 
-    @Column(name = "ID_PROYECTO", nullable = false)
-    private UUID proyectoId;
+    @ManyToOne
+    @JoinColumn(name = "ID_PROYECTO", nullable = false)
+    private ProyectosEntity proyecto;
 
     @Column(name = "FECHA_SOLICITUD", nullable = false)
     private LocalDate fechaSolicitud;

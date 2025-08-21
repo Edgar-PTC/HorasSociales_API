@@ -1,6 +1,10 @@
 package API_SHMS.API_Expo.Services;
 
+import API_SHMS.API_Expo.Entities.EstudiantesEntity;
+import API_SHMS.API_Expo.Entities.ProyectosEntity;
 import API_SHMS.API_Expo.Entities.SolicitudEntity;
+import API_SHMS.API_Expo.Exceptions.Estudiantes.ExceptionEstudianteNoEncontrado;
+import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionProyectoNoEncontrado;
 import API_SHMS.API_Expo.Exceptions.Solicitudes.*;
 import API_SHMS.API_Expo.Models.DTO.SolicitudDTO;
 import API_SHMS.API_Expo.Repositories.EstudiantesRepository;
@@ -33,14 +37,42 @@ public class SolicitudService {
 
     private Boolean comprobarProyecto(UUID id){ return Proyectorepo.existsById(id); }
 
+    private EstudiantesEntity buscarEstudiante(Integer codigo){
+        return Estudianterepo.findById(codigo).orElseThrow(() -> new ExceptionEstudianteNoEncontrado("No se encontro el estudiante con el id proporcionado"));
+    }
+
+    private ProyectosEntity buscarProyecto(UUID id){
+        return Proyectorepo.findById(id).orElseThrow(() -> new ExceptionProyectoNoEncontrado("No se encontro el proyecto con el id proporcionado"));
+    }
+
     public Page<SolicitudDTO> getAll(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<SolicitudEntity> entity = repository.findAll(pageable);
         return entity.map(this::toDto);
     }
 
+    public Page<SolicitudDTO> getAllAprovados(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<SolicitudEntity> entity = repository.findAllAproved(pageable);
+        return entity.map(this::toDto);
+    }
+
+    public Page<SolicitudDTO> getAllPendientes(int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<SolicitudEntity> entity = repository.findAllPendient(pageable);
+        return entity.map(this::toDto);
+    }
+
     public SolicitudDTO getById(UUID id) {
         SolicitudEntity entity = repository.findById(id).orElseThrow(() -> new ExceptionSolicitudNoEncontrada("No se encontro la Solicitud con el id proporcionado"));
+        return toDto(entity);
+    }
+
+    public SolicitudDTO getByEstudiante(Integer codigo) {
+        if (!comprobarEstudiante(codigo)){
+            throw new ExceptionSolicitudEstudianteNoValido("El codigo de estudiante enviado no existe");
+        }
+        SolicitudEntity entity = repository.findByNombre(codigo);
         return toDto(entity);
     }
 
@@ -76,8 +108,8 @@ public class SolicitudService {
         }
         try{
             SolicitudEntity entity = repository.findById(id).orElseThrow(() -> new ExceptionSolicitudNoEncontrada("No se encontro la Solicitud con el id proporcionado"));
-            entity.setEstudianteId(dto.getEstudianteId());
-            entity.setProyectoId(dto.getProyectoId());
+            entity.setEstudiante(buscarEstudiante(dto.getEstudianteId()));
+            entity.setProyecto(buscarProyecto(dto.getProyectoId()));
             if (dto.getFechaSolicitud() != null){
                 entity.setFechaSolicitud(dto.getFechaSolicitud());
             }else {
@@ -102,8 +134,12 @@ public class SolicitudService {
     private SolicitudDTO toDto(SolicitudEntity entity) {
         SolicitudDTO json = new SolicitudDTO();
         json.setId(entity.getId());
-        json.setEstudianteId(entity.getEstudianteId());
-        json.setProyectoId(entity.getProyectoId());
+        json.setEstudianteId(entity.getEstudiante().getCodigo());
+        json.setNombreEstudiante(entity.getEstudiante().getNombre());
+        json.setApellidoEstudiante(entity.getEstudiante().getApellido());
+        json.setEspecialidadEstudiante(entity.getEstudiante().getEspecialidad().getNombre());
+        json.setProyectoId(entity.getProyecto().getId());
+        json.setProyectoNombre(entity.getProyecto().getNombre());
         json.setFechaSolicitud(entity.getFechaSolicitud());
         json.setAprobacion(entity.getAprobacion());
         return json;
@@ -116,8 +152,8 @@ public class SolicitudService {
         } else {
             entity.setId(UUID.randomUUID());
         }
-        entity.setEstudianteId(dto.getEstudianteId());
-        entity.setProyectoId(dto.getProyectoId());
+        entity.setEstudiante(buscarEstudiante(dto.getEstudianteId()));
+        entity.setProyecto(buscarProyecto(dto.getProyectoId()));
         if (dto.getFechaSolicitud() != null){
             entity.setFechaSolicitud(dto.getFechaSolicitud());
         }else {

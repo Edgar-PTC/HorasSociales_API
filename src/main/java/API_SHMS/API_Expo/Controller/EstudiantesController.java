@@ -46,7 +46,7 @@ public class EstudiantesController {
         return service.getIDEstudiante(codigo);
     }
 
-    @GetMapping("getByEspecialidadEstudiantes/{especialidad}")
+    @GetMapping("/getByEspecialidadEstudiantes/{especialidad}")
     public ResponseEntity<Page<EstudiantesDTO>> getByEspecialidad(
             @PathVariable Integer especialidad,
             @RequestParam(defaultValue = "0") int page,
@@ -68,7 +68,7 @@ public class EstudiantesController {
         return ResponseEntity.ok(respuesta);
     }
 
-    @GetMapping("getByNombreEstudiantes/{nombre}")
+    @GetMapping("/getByNombreEstudiantes/{nombre}")
     public ResponseEntity<Page<EstudiantesDTO>> getByNombre(
             @PathVariable String nombre,
             @RequestParam(defaultValue = "0") int page,

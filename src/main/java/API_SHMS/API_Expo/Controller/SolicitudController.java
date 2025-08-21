@@ -42,8 +42,49 @@ public class SolicitudController {
         return ResponseEntity.ok(respuesta);
     }
 
+    @GetMapping("/getSolicitudesAproved")
+    public ResponseEntity<Page<SolicitudDTO>> getAllAproved(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size
+    ) {
+        if (size <= 0  || size > 50){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "La paginacion no puede ser mayor de 50 ni menor que 1"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<SolicitudDTO> respuesta = service.getAllAprovados(page, size);
+        if (respuesta == null){
+            throw new ExceptionErrorAlObtenerSolicitudes("No se pudieron obtener las solicitudes");
+        }
+        return ResponseEntity.ok(respuesta);
+    }
+
+    @GetMapping("/getSolicitudesPendient")
+    public ResponseEntity<Page<SolicitudDTO>> getAllPendient(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size
+    ) {
+        if (size <= 0  || size > 50){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "La paginacion no puede ser mayor de 50 ni menor que 1"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<SolicitudDTO> respuesta = service.getAllPendientes(page, size);
+        if (respuesta == null){
+            throw new ExceptionErrorAlObtenerSolicitudes("No se pudieron obtener las solicitudes");
+        }
+        return ResponseEntity.ok(respuesta);
+    }
+
     @GetMapping("/getbyIdSolicitudes/{id}")
     public SolicitudDTO getById(@PathVariable UUID id) { return service.getById(id); }
+
+    @GetMapping("/getbyEstudiante/{codigo}")
+    public SolicitudDTO getById(@PathVariable Integer codigo) { return service.getByEstudiante(codigo); }
 
     @PostMapping("/postSolicitud")
     public ResponseEntity<?> create(@RequestBody SolicitudDTO dto) {

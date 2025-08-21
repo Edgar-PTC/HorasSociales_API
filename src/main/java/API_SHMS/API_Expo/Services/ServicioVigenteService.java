@@ -4,6 +4,7 @@ import API_SHMS.API_Expo.Entities.EstudiantesEntity;
 import API_SHMS.API_Expo.Entities.ProyectosEntity;
 import API_SHMS.API_Expo.Entities.ServicioVigenteEntity;
 import API_SHMS.API_Expo.Exceptions.Estudiantes.ExceptionEstudianteNoEncontrado;
+import API_SHMS.API_Expo.Exceptions.ServiciosVigentes.ExceptionFiltracionFallidaServicios;
 import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionProyectoNoEncontrado;
 import API_SHMS.API_Expo.Exceptions.ServiciosVigentes.*;
 import API_SHMS.API_Expo.Models.DTO.ServicioVigenteDTO;
@@ -61,6 +62,17 @@ public class ServicioVigenteService {
         return entity.stream()
                 .map(this::toDto)
                 .collect(Collectors.toList());
+    }
+    public Page<ServicioVigenteDTO> getByProyecto(UUID idProyecto, int page, int size) {
+        if (buscarProyecto(idProyecto) == null){
+            throw new ExceptionProyectoNoEncontrado("No se encontro el proyecto con el id proporcionado");
+        }
+        Pageable pageable = PageRequest.of(page, size);
+        Page<ServicioVigenteEntity> respuesta = repository.findByProyecto(true, idProyecto, pageable);
+        if (respuesta == null){
+            throw new ExceptionFiltracionFallidaServicios("No se encontraron los servicios con el id del proyecto proporcionado");
+        }
+        return respuesta.map(this::toDto);
     }
 
     public ServicioVigenteDTO create(ServicioVigenteDTO dto) {

@@ -65,7 +65,7 @@ public class ProyectosController {
         return ResponseEntity.ok(proyectos);
     }
 
-    @GetMapping("getIDProyectos/{id}")
+    @GetMapping("/getIDProyectos/{id}")
     public ProyectosDTO buscarProyecto(@PathVariable UUID id) { return service.getIDProyecto(id); }
 
     @PostMapping("/postProyectos")

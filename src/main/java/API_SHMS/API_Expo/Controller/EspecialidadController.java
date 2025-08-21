@@ -70,7 +70,7 @@ public class EspecialidadController {
     }
 
     @PutMapping("/putEspecialidades/{id}")
-    public ResponseEntity<?> update(@PathVariable Integer id, @RequestBody EspecialidadDTO dto) {
+    public ResponseEntity<?> updateEspecialidad(@PathVariable Integer id, @RequestBody EspecialidadDTO dto) {
         try {
             EspecialidadDTO respuesta = service.update(id, dto);
             if (respuesta == null){
@@ -95,7 +95,7 @@ public class EspecialidadController {
     }
 
     @DeleteMapping("/deleteEspecialidades/{id}")
-    public ResponseEntity<?> delete(@PathVariable Integer id) {
+    public ResponseEntity<?> deleteEspecialidades(@PathVariable Integer id) {
         try{
             EspecialidadDTO respuesta = service.delete(id);
             if (respuesta == null){
