@@ -47,7 +47,7 @@ public class CloudinaryController {
         }
     }
 
-    @PostMapping("/uploadImage")
+    @PostMapping("/uploadImageToFolder")
     public ResponseEntity<?> uploadImageToFolder(
             @RequestParam("image")MultipartFile file,
             @RequestParam String folder

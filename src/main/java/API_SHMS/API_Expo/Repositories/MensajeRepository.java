@@ -14,7 +14,7 @@ public interface MensajeRepository extends JpaRepository<MensajeEntity, UUID> {
     @Query("SELECT m FROM MensajeEntity m WHERE m.chat.idChat = :chatId ORDER BY m.fechaHoraMensaje DESC")
     List<MensajeEntity> findUltimosMensajesByChat(@Param("chatId") UUID chatId);
 
-    @Query("SELECT m FROM MensajeEntity m WHERE m.remitente.idUsuario = :usuarioId OR m.destinatario.idUsuario = :usuarioId")
+    @Query("SELECT m FROM MensajeEntity m WHERE m.remitente.id = :usuarioId OR m.destinatario.id = :usuarioId")
     List<MensajeEntity> findByUsuarioId(@Param("usuarioId") UUID usuarioId);
 
     List<MensajeEntity> findByEstadoMensaje(Integer estado);
