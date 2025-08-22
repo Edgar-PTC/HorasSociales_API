@@ -1,25 +1,26 @@
 package API_SHMS.API_Expo.Utils;
 
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class ApiResponse<T> {
     private boolean success;
     private String message;
     private T data;
 
+    public ApiResponse(boolean success, String message, T data) {
+        this.success = success;
+        this.message = message;
+        this.data = data;
+    }
+
     public static <T> ApiResponse<T> success(T data) {
-        ApiResponse<T> response = new ApiResponse<>();
-        response.setSuccess(true);
-        response.setMessage("Operación exitosa");
-        response.setData(data);
-        return response;
+        return new ApiResponse<>(true, "Operación exitosa", data);
     }
 
     public static <T> ApiResponse<T> error(String message) {
-        ApiResponse<T> response = new ApiResponse<>();
-        response.setSuccess(false);
-        response.setMessage(message);
-        return response;
+        return new ApiResponse<>(false, message, null);
     }
 }

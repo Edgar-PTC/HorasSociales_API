@@ -1,79 +1,59 @@
 package API_SHMS.API_Expo.Controller;
 
 import API_SHMS.API_Expo.Models.DTO.ChatDTO;
-import API_SHMS.API_Expo.Models.DTO.CreateChatRequest;
-import API_SHMS.API_Expo.Models.DTO.UpdateChatRequest;
-import API_SHMS.API_Expo.Services.ChatService;
-import lombok.RequiredArgsConstructor;
+import API_SHMS.API_Expo.Services.Chat.ChatService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
-
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/chats")
-@RequiredArgsConstructor
 public class ChatController {
-    private final ChatService chatService;
 
-    // POST - Crear nuevo chat
-    @PostMapping
-    public ResponseEntity<ChatDTO> createChat(
-            @RequestBody CreateChatRequest request,
-            @AuthenticationPrincipal UserDetails userDetails) {
-        UUID usuario1Id = UUID.fromString(userDetails.getUsername());
-        return ResponseEntity.ok(chatService.createChat(request, usuario1Id));
-    }
+    @Autowired
+    private ChatService chatService;
 
-    // GET - Obtener chat por ID
-    @GetMapping("/{chatId}")
-    public ResponseEntity<ChatDTO> getChat(@PathVariable UUID chatId) {
-        return ResponseEntity.ok(chatService.getChatById(chatId));
-    }
-
-    // GET - Obtener chats activos del usuario
-    @GetMapping("/activos")
-    public ResponseEntity<List<ChatDTO>> getActiveChats(
-            @AuthenticationPrincipal UserDetails userDetails) {
-        UUID userId = UUID.fromString(userDetails.getUsername());
-        return ResponseEntity.ok(chatService.getActiveChatsByUser(userId));
-    }
-
-    // GET - Obtener todos los chats del usuario (incluyendo inactivos)
     @GetMapping
-    public ResponseEntity<List<ChatDTO>> getAllChats(
-            @AuthenticationPrincipal UserDetails userDetails) {
-        UUID userId = UUID.fromString(userDetails.getUsername());
-        return ResponseEntity.ok(chatService.getAllChatsByUser(userId));
+    public ResponseEntity<List<ChatDTO>> getAllChats() {
+        List<ChatDTO> chats = chatService.getAllChats();
+        return ResponseEntity.ok(chats);
     }
 
-    // GET - Buscar chat entre dos usuarios específicos
-    @GetMapping("/buscar/{usuario2Id}")
-    public ResponseEntity<ChatDTO> getChatBetweenUsers(
-            @PathVariable UUID usuario2Id,
-            @AuthenticationPrincipal UserDetails userDetails) {
-        UUID usuario1Id = UUID.fromString(userDetails.getUsername());
-        Optional<ChatDTO> chat = chatService.getChatBetweenUsers(usuario1Id, usuario2Id);
-        return chat.map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
+    @GetMapping("/{id}")
+    public ResponseEntity<ChatDTO> getChatById(@PathVariable UUID id) {
+        ChatDTO chat = chatService.getChatById(id);
+        return ResponseEntity.ok(chat);
     }
 
-    // PUT - Actualizar chat (ej. cambiar estado activo/inactivo)
-    @PutMapping("/{chatId}")
-    public ResponseEntity<ChatDTO> updateChat(
-            @PathVariable UUID chatId,
-            @RequestBody UpdateChatRequest request) {
-        return ResponseEntity.ok(chatService.updateChat(chatId, request));
+    @PostMapping
+    public ResponseEntity<ChatDTO> createChat(@RequestBody ChatDTO chatDTO) {
+        ChatDTO createdChat = chatService.createChat(chatDTO);
+        return ResponseEntity.ok(createdChat);
     }
 
-    // DELETE - Desactivar chat (soft delete)
-    @DeleteMapping("/{chatId}")
-    public ResponseEntity<Void> deactivateChat(@PathVariable UUID chatId) {
-        chatService.deactivateChat(chatId);
+    @PutMapping("/{id}")
+    public ResponseEntity<ChatDTO> updateChat(@PathVariable UUID id, @RequestBody ChatDTO chatDTO) {
+        ChatDTO updatedChat = chatService.updateChat(id, chatDTO);
+        return ResponseEntity.ok(updatedChat);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteChat(@PathVariable UUID id) {
+        chatService.deleteChat(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/usuario/{usuarioId}")
+    public ResponseEntity<List<ChatDTO>> getChatsByUsuario(@PathVariable UUID usuarioId) {
+        List<ChatDTO> chats = chatService.getChatsByUsuario(usuarioId);
+        return ResponseEntity.ok(chats);
+    }
+
+    @GetMapping("/usuarios/{usuario1}/{usuario2}")
+    public ResponseEntity<ChatDTO> getChatByUsuarios(@PathVariable UUID usuario1, @PathVariable UUID usuario2) {
+        ChatDTO chat = chatService.getChatByUsuarios(usuario1, usuario2);
+        return ResponseEntity.ok(chat);
     }
 }
