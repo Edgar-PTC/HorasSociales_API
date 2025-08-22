@@ -1,4 +1,4 @@
-package Exceptions;
+package API_SHMS.API_Expo.Exceptions.Calendario;
 
 public class ExceptionCalendarioNoEncontrado extends RuntimeException {
     public ExceptionCalendarioNoEncontrado(String id) {

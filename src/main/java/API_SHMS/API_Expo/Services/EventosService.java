@@ -1,6 +1,7 @@
 package API_SHMS.API_Expo.Services;
 
 import API_SHMS.API_Expo.Entities.EventosEntity;
+import API_SHMS.API_Expo.Entities.ProyectosEntity;
 import API_SHMS.API_Expo.Exceptions.Eventos.*;
 import API_SHMS.API_Expo.Models.DTO.EventosDTO;
 import API_SHMS.API_Expo.Repositories.EventosRepository;
@@ -29,11 +30,12 @@ public class EventosService {
         dto.setId(entity.getId());
         dto.setDescripcion(entity.getDescripcion());
         dto.setId_coordinador(entity.getId_coordinador());
-        dto.setId_proyecto(entity.getId_proyecto());
+        dto.setId_proyecto(entity.getProyecto().getId());
         dto.setFecha_creacion(entity.getFecha_creacion());
         dto.setFecha_hora_actividad(entity.getFecha_hora_actividad());
         dto.setLugar(entity.getLugar());
         dto.setEstado(entity.getEstado());
+        dto.setHoras_ganadas(entity.getHoras_ganadas());
         return dto;
     }
 
@@ -46,16 +48,21 @@ public class EventosService {
         }
         entity.setDescripcion(json.getDescripcion());
         entity.setId_coordinador(json.getId_coordinador());
-        entity.setId_proyecto(json.getId_proyecto());
+        entity.setProyecto(buscarProyecto(json.getId_proyecto()));
         entity.setFecha_creacion(json.getFecha_creacion());
         entity.setFecha_hora_actividad(json.getFecha_hora_actividad());
         entity.setLugar(json.getLugar());
         entity.setEstado(json.getEstado());
+        entity.setHoras_ganadas(json.getHoras_ganadas());
         return entity;
     }
 
     private Boolean comprobarProyecyo(UUID idProyecto){
         return Proyectosrepo.existsById(idProyecto);
+    }
+
+    private ProyectosEntity buscarProyecto(UUID idProyecto){
+        return Proyectosrepo.findById(idProyecto).orElseThrow(() -> new ExceptionEventosProyectoNoEncontrado("No se encontro el proyecto con el id enviado"));
     }
 
     public Page<EventosDTO> traerEventos(int page, int size) {
@@ -64,7 +71,13 @@ public class EventosService {
         return eventos.map(this::convertirEventosADTO);
     }
 
-    public EventosDTO buscarUsuario(UUID id) {
+    public Page<EventosDTO> traerEventosporProyecto(UUID id, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<EventosEntity> eventos = repo.findByProyecto(id, pageable);
+        return eventos.map(this::convertirEventosADTO);
+    }
+
+    public EventosDTO buscarPorId(UUID id) {
         EventosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionEventoNoEncontrado("No se encontro ningun evento con el id proporcionado"));
         return convertirEventosADTO(entity);
     }
@@ -99,11 +112,12 @@ public class EventosService {
             EventosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionEventoNoEncontrado("No se encontro ningun evento con el id proporcionado"));
             entity.setDescripcion(json.getDescripcion());
             entity.setId_coordinador(json.getId_coordinador());
-            entity.setId_proyecto(json.getId_proyecto());
+            entity.setProyecto(buscarProyecto(json.getId_proyecto()));
             entity.setFecha_creacion(json.getFecha_creacion());
             entity.setFecha_hora_actividad(json.getFecha_hora_actividad());
             entity.setLugar(json.getLugar());
             entity.setEstado(json.getEstado());
+            entity.setHoras_ganadas(json.getHoras_ganadas());
 
             EventosEntity eventoActualizado = repo.save(entity);
             return convertirEventosADTO(eventoActualizado);

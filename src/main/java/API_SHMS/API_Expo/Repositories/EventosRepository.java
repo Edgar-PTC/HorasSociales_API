@@ -4,6 +4,8 @@ import API_SHMS.API_Expo.Entities.EventosEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.UUID;
@@ -11,4 +13,7 @@ import java.util.UUID;
 @Repository
 public interface EventosRepository extends JpaRepository<EventosEntity, UUID> {
     Page<EventosEntity> findAll(Pageable pageable);
+
+    @Query("SELECT e FROM EventosEntity e WHERE e.proyecto.id = :idProyecto")
+    Page<EventosEntity> findByProyecto(@Param("idProyecto") UUID idProyecto, Pageable pageable);
 }

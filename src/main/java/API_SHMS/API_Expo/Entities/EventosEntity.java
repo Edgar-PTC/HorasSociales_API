@@ -26,8 +26,9 @@ public class EventosEntity {
     @Column(name = "ID_COORDINADOR", columnDefinition = "RAW(16)", nullable = false)
     private UUID id_coordinador;
 
-    @Column(name = "ID_PROYECTO", columnDefinition = "RAW(16)", nullable = false)
-    private UUID id_proyecto;
+    @ManyToOne
+    @JoinColumn(name = "ID_PROYECTO", columnDefinition = "RAW(16)", nullable = false)
+    private ProyectosEntity proyecto;
 
     @Column(name = "FECHA_CREACION")
     private LocalDate fecha_creacion;
@@ -40,4 +41,7 @@ public class EventosEntity {
 
     @Column(name = "ESTADO_PROYECTO")
     private Boolean estado;
+
+    @Column(name = "HORAS_GANADAS")
+    private Integer horas_ganadas;
 }

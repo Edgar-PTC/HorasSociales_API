@@ -27,6 +27,8 @@ public class EventosDTO {
     @NotNull(message = "El id del proyecto al que pertenece el evento no puede faltar")
     private UUID id_proyecto;
 
+    private String nombre_evento;
+
     @NotNull(message = "No puede quedar en blanco la fecha en la que se creo el evento")
     @PastOrPresent(message = "La fecha de creacion debe ser de hoy o de un momento en el pasado")
     @JsonFormat(pattern = "yyyy-MM-dd")
@@ -41,6 +43,9 @@ public class EventosDTO {
     @Size(max = 100, message = "El lugar no puede tener mas de 100 caracteres")
     private String lugar;
 
-    @Setter @Getter
+    @Setter @Getter @NotNull(message = "El estado del evento no puede quedar vacio")
     private Boolean estado;
+
+    @NotNull(message = "No pueden faltar las horas que se consigan en este evento")
+    private Integer horas_ganadas;
 }

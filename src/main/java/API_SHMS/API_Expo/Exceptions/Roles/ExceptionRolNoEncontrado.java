@@ -1,4 +1,4 @@
-package Exceptions;
+package API_SHMS.API_Expo.Exceptions.Roles;
 
 public class ExceptionRolNoEncontrado extends RuntimeException {
     public ExceptionRolNoEncontrado(String message) {

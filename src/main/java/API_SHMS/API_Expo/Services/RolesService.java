@@ -1,8 +1,8 @@
 package API_SHMS.API_Expo.Services;
 
 import API_SHMS.API_Expo.Entities.RolesEntity;
-import Exceptions.ExceptionRolNoCreado;
-import Exceptions.ExceptionRolNoEncontrado;
+import API_SHMS.API_Expo.Exceptions.Roles.ExceptionRolNoCreado;
+import API_SHMS.API_Expo.Exceptions.Roles.ExceptionRolNoEncontrado;
 import API_SHMS.API_Expo.Models.DTO.RolesDTO;
 import API_SHMS.API_Expo.Repositories.RolesRepository;
 import org.springframework.beans.factory.annotation.Autowired;

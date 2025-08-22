@@ -1,4 +1,4 @@
-package Exceptions;
+package API_SHMS.API_Expo.Exceptions.Roles;
 
 public class ExceptionRolNoCreado extends RuntimeException {
     private static final long serialVersionUID = 1L;

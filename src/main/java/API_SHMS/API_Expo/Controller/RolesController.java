@@ -9,33 +9,33 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/roles")
+@RequestMapping("/apiRoles")
 public class RolesController {
 
     @Autowired
     private RolesService rolesService;
 
-    @GetMapping
+    @GetMapping("/getAll")
     public List<RolesEntity> listarRoles() {
         return rolesService.listarRoles();
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("getById/{id}")
     public RolesEntity obtenerRol(@PathVariable Integer id) {
         return rolesService.obtenerRolPorId(id);
     }
 
-    @PostMapping
+    @PostMapping("/postRoles")
     public RolesEntity crearRol(@RequestBody RolesDTO dto) {
         return rolesService.crearRol(dto);
     }
 
-    @PutMapping("/{id}")
+    @PutMapping("putRoles/{id}")
     public RolesEntity actualizarRol(@PathVariable Integer id, @RequestBody RolesDTO dto) {
         return rolesService.actualizarRol(id, dto);
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("deleteRoles/{id}")
     public void eliminarRol(@PathVariable Integer id) {
         rolesService.eliminarRol(id);
     }

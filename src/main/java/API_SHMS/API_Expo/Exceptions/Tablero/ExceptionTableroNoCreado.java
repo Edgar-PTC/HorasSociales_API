@@ -1,4 +1,4 @@
-package Exceptions;
+package API_SHMS.API_Expo.Exceptions.Tablero;
 
 public class ExceptionTableroNoCreado extends RuntimeException {
     public ExceptionTableroNoCreado(String mensaje) {
