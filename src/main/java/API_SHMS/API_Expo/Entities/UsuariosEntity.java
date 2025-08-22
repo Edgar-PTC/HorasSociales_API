@@ -4,6 +4,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,4 +31,12 @@ public class UsuariosEntity {
 
     @Column(name = "ID_ROL")
     private Integer id_rol;
+
+    public @NotNull(message = "El destinatario no puede quedar en blanco") UUID getIdUsuario() {
+        return null;
+    }
+
+    public String getCorreoElectronico() {
+        return null;
+    }
 }

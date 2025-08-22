@@ -1,33 +1,41 @@
 package API_SHMS.API_Expo.Entities;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import org.apache.catalina.User;
-import org.hibernate.annotations.GenericGenerator;
+import jakarta.validation.constraints.NotNull;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
-import java.time.LocalDateTime;
-import java.util.List;
 import java.util.UUID;
+import java.util.List;
 
 @Entity
-@Table(name = "TBCHATS") // Asumo que crearás esta tabla
-@Data
+@Table(name = "tbChats")
+@Getter
+@Setter
+@ToString
+@EqualsAndHashCode
 public class ChatEntity {
+
     @Id
-    @GeneratedValue(generator = "UUID")
-    @GenericGenerator(name = "UUID", strategy = "org.hibernate.id.UUIDGenerator")
-    @Column(name = "ID_CHAT", columnDefinition = "RAW(16)")
-    private UUID id;
+    @Column(name = "ID_Chat", columnDefinition = "RAW(16)")
+    private UUID idChat;
 
-    @Column(name = "USUARIO_1", nullable = false, columnDefinition = "RAW(16)")
-    private UUID user1;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "Usuario_1", referencedColumnName = "ID_Usuario", nullable = false)
+    @NotNull(message = "El primer usuario no puede quedar en blanco")
+    private UsuariosEntity usuario1;
 
-    @Column(name = "USUARIO_2", nullable = false, columnDefinition = "RAW(16)")
-    private UUID user2;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "Usuario_2", referencedColumnName = "ID_Usuario", nullable = false)
+    @NotNull(message = "El segundo usuario no puede quedar en blanco")
+    private UsuariosEntity usuario2;
+
+    @Column(name = "Estado_Chat", nullable = false)
+    @NotNull(message = "El estado del chat no puede quedar en blanco")
+    private Integer estadoChat;
 
     @OneToMany(mappedBy = "chat", cascade = CascadeType.ALL)
-    private List<MessageEntity> mensajes;
-
-    @Column(name = "ESTADO_CHAT", nullable = false)
-    private Boolean activo;
+    private List<MensajeEntity> mensajes;
 }

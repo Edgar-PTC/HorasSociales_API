@@ -1,25 +1,30 @@
 package API_SHMS.API_Expo.Models.DTO;
 
 import jakarta.validation.constraints.NotNull;
-import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
-import java.time.LocalDateTime;
-import java.util.List;
 import java.util.UUID;
 
-@Data
+@Getter
+@Setter
+@EqualsAndHashCode
+@ToString
 public class ChatDTO {
-    private UUID id;
 
-    @NotNull(message = "El id del usuario no puede quedar vacio")
-    private UUID usuario1Id;
+    private UUID idChat;
 
-    @NotNull(message = "El id del usuario no puede quedar vacio")
-    private UUID usuario2Id;
+    @NotNull(message = "El primer usuario no puede quedar en blanco")
+    private UUID usuario1;
 
-    @NotNull(message = "El estado del chat no puede quedar vacio")
-    private Boolean activo;
+    @NotNull(message = "El segundo usuario no puede quedar en blanco")
+    private UUID usuario2;
 
-    private List<MessageDTO> mensajes;
+    @NotNull(message = "El estado del chat no puede quedar en blanco")
+    private Integer estadoChat;
+
+    private String nombreUsuario1;
+    private String nombreUsuario2;
 }
-
