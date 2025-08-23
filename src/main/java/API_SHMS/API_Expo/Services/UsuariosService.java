@@ -1,11 +1,14 @@
 package API_SHMS.API_Expo.Services;
 
+import API_SHMS.API_Expo.Entities.RolesEntity;
 import API_SHMS.API_Expo.Entities.UsuariosEntity;
+import API_SHMS.API_Expo.Exceptions.Roles.ExceptionRolNoEncontrado;
 import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionActualizarUsuario;
 import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionAgregarUsuarios;
 import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionUsuarioNoEncontrado;
 import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionUsuariosCamposNoValidos;
 import API_SHMS.API_Expo.Models.DTO.UsuariosDTO;
+import API_SHMS.API_Expo.Repositories.RolesRepository;
 import API_SHMS.API_Expo.Repositories.UsuariosRepository;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -15,7 +18,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -23,6 +28,13 @@ public class UsuariosService {
 
     @Autowired
     private UsuariosRepository repo;
+
+    @Autowired
+    private RolesRepository rolRepo;
+
+    private RolesEntity obtenerRol(Integer id){
+        return rolRepo.findById(id).orElseThrow(() -> new ExceptionRolNoEncontrado("No se encontro el rol con el id enviado"));
+    }
 
     private UsuariosEntity convertirUsuariosAEntity(UsuariosDTO dto){
         UsuariosEntity entity = new UsuariosEntity();
@@ -33,7 +45,7 @@ public class UsuariosService {
         }
         entity.setCorreo(dto.getCorreo());
         entity.setContrasenia(dto.getContrasenia());
-        entity.setId_rol(dto.getId_rol());
+        entity.setRol(obtenerRol(dto.getId_rol()));
         return entity;
     }
 
@@ -42,7 +54,8 @@ public class UsuariosService {
         json.setId(entity.getId());
         json.setCorreo(entity.getCorreo());
         json.setContrasenia(entity.getContrasenia());
-        json.setId_rol(entity.getId_rol());
+        json.setId_rol(entity.getRol().getIdRol());
+        json.setRol_nombre(entity.getRol().getNombreRol());
         return json;
     }
 
@@ -50,6 +63,27 @@ public class UsuariosService {
         Pageable pageable = PageRequest.of(page, size);
         Page<UsuariosEntity> usuarios = repo.findAll(pageable);
         return usuarios.map(this::convertirUsuariosADTO);
+    }
+
+    public List<UsuariosDTO> LogInEstudiantes(String correo){
+        List<UsuariosEntity> entity = repo.LogInEstudiantes(correo);
+        return entity.stream()
+                .map(this::convertirUsuariosADTO)
+                .collect(Collectors.toList());
+    }
+
+    public List<UsuariosDTO> LogInCoordis(String correo){
+        List<UsuariosEntity> entity = repo.LogInCoordinadores(correo);
+        return entity.stream()
+                .map(this::convertirUsuariosADTO)
+                .collect(Collectors.toList());
+    }
+
+    public List<UsuariosDTO> LogInAdmins(String correo){
+        List<UsuariosEntity> entity = repo.LogInAdmins(correo);
+        return entity.stream()
+                .map(this::convertirUsuariosADTO)
+                .collect(Collectors.toList());
     }
 
     public UsuariosDTO buscarUsuariobyId(UUID id) {
@@ -79,7 +113,7 @@ public class UsuariosService {
             UsuariosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionUsuarioNoEncontrado("No se encontro el usuario con el ID proporcionado"));
             entity.setCorreo(json.getCorreo());
             entity.setContrasenia(json.getContrasenia());
-            entity.setId_rol(json.getId_rol());
+            entity.setRol(obtenerRol(json.getId_rol()));
 
             UsuariosEntity UsuarioUpdate = repo.save(entity);
             return convertirUsuariosADTO(UsuarioUpdate);

@@ -25,7 +25,6 @@ public class EspecialidadService {
     @Autowired
     private EspecialidadRepository repository;
 
-
     public Page<EspecialidadDTO> getAll(int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<EspecialidadEntity> traer = repository.findAll(pageable);
@@ -35,6 +34,13 @@ public class EspecialidadService {
     public EspecialidadDTO getById(Integer id) {
         EspecialidadEntity entity = repository.findById(id).orElseThrow(() -> new ExceptionEspecialidadesNoEncontrado("Especialidad no encontrada"));
         return toDto(entity);
+    }
+
+    public List<EspecialidadDTO> cargarEspecilidades(){
+        List<EspecialidadEntity> entity = repository.findAll();
+        return entity.stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
     }
 
     public EspecialidadDTO create(EspecialidadDTO dto) {

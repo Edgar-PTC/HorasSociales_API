@@ -2,6 +2,7 @@ package API_SHMS.API_Expo.Controller;
 
 import API_SHMS.API_Expo.Exceptions.Especialidades.ExceptionErrorAlObtenerEspecialidades;
 import API_SHMS.API_Expo.Models.DTO.EspecialidadDTO;
+import API_SHMS.API_Expo.Models.DTO.UsuariosDTO;
 import API_SHMS.API_Expo.Services.EspecialidadService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -11,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -37,6 +39,11 @@ public class EspecialidadController {
             throw new ExceptionErrorAlObtenerEspecialidades("No se pudieron obtener las especialidades");
         }
         return ResponseEntity.ok(respuesta);
+    }
+
+    @GetMapping("/cargarEspecialidades")
+    private List<EspecialidadDTO> cargarEspecialidades(){
+        return service.cargarEspecilidades();
     }
 
     @GetMapping("/getbyIDEspecialidades/{id}")

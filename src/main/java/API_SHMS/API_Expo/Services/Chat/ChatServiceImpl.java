@@ -119,11 +119,11 @@ public class ChatServiceImpl implements ChatService {
     private ChatDTO convertToDTO(ChatEntity chat) {
         ChatDTO dto = new ChatDTO();
         dto.setIdChat(chat.getIdChat());
-        dto.setUsuario1(chat.getUsuario1().getIdUsuario());
-        dto.setUsuario2(chat.getUsuario2().getIdUsuario());
+        dto.setUsuario1(chat.getUsuario1().getId());
+        dto.setUsuario2(chat.getUsuario2().getId());
         dto.setEstadoChat(chat.getEstadoChat());
-        dto.setNombreUsuario1(chat.getUsuario1().getCorreoElectronico());
-        dto.setNombreUsuario2(chat.getUsuario2().getCorreoElectronico());
+        dto.setNombreUsuario1(chat.getUsuario1().getCorreo());
+        dto.setNombreUsuario2(chat.getUsuario2().getCorreo());
         return dto;
     }
 }

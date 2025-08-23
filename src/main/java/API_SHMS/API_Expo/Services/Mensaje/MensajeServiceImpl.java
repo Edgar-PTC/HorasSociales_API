@@ -132,12 +132,12 @@ public class MensajeServiceImpl implements MensajeService {
         dto.setIdMensaje(mensaje.getIdMensaje());
         dto.setFechaHoraMensaje(mensaje.getFechaHoraMensaje());
         dto.setMensaje(mensaje.getMensaje());
-        dto.setRemitente(mensaje.getRemitente().getIdUsuario());
-        dto.setDestinatario(mensaje.getDestinatario().getIdUsuario());
+        dto.setRemitente(mensaje.getRemitente().getId());
+        dto.setDestinatario(mensaje.getDestinatario().getId());
         dto.setEstadoMensaje(mensaje.getEstadoMensaje());
         dto.setChat(mensaje.getChat().getIdChat());
-        dto.setNombreRemitente(mensaje.getRemitente().getCorreoElectronico());
-        dto.setNombreDestinatario(mensaje.getDestinatario().getCorreoElectronico());
+        dto.setNombreRemitente(mensaje.getRemitente().getCorreo());
+        dto.setNombreDestinatario(mensaje.getDestinatario().getCorreo());
         return dto;
     }
 }

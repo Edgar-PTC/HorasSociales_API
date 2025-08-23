@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -45,6 +46,15 @@ public class UsuariosController {
     private UsuariosDTO buscarUsuario(@PathVariable UUID id){
         return service.buscarUsuariobyId(id);
     }
+
+    @GetMapping("/LogInCoordinadores/{correo}")
+    private List<UsuariosDTO> LoginCoordinadores(@PathVariable String correo) { return service.LogInCoordis(correo); }
+
+    @GetMapping("/LogInAdministradores/{correo}")
+    private List<UsuariosDTO> LoginAdministradores(@PathVariable String correo) { return service.LogInAdmins(correo); }
+
+    @GetMapping("/LogInEstudiantes/{correo}")
+    private List<UsuariosDTO> LoginEstudiantes(@PathVariable String correo) { return service.LogInEstudiantes(correo); }
 
     @PostMapping("/postUsuario")
     private ResponseEntity<?> agregarUsuario(@Valid @RequestBody UsuariosDTO json){

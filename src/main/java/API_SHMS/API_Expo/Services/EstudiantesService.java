@@ -66,6 +66,7 @@ public class EstudiantesService {
         dto.setFoto(entity.getFoto());
         dto.setUsuario(entity.getUsuario().getId());
         dto.setCorreo_electronico(entity.getUsuario().getCorreo());
+        dto.setContrasenia(entity.getUsuario().getContrasenia());
         dto.setEstado(entity.getEstado());
         return dto;
     }
@@ -87,9 +88,6 @@ public class EstudiantesService {
         }
         Pageable pageable = PageRequest.of(page, size);
         Page<EstudiantesEntity> respuesta = repo.findByEspecialidad(Especialidad, pageable);
-        if(respuesta == null){
-            throw new ExceptionFiltracionFallida("No se encontraron los estudiantes con el id de especialidad proporcionado");
-        }
         return respuesta.map(this::ConvertirEstudiantesADTO);
     }
 
@@ -99,9 +97,6 @@ public class EstudiantesService {
         }
         Pageable pageable = PageRequest.of(page, size);
         Page<EstudiantesEntity> respuesta = repo.findByNombre(nombre, pageable);
-        if(respuesta == null){
-            throw new ExceptionFiltracionFallida("No se encontraron los estudiantes con el id de especialidad proporcionado");
-        }
         return respuesta.map(this::ConvertirEstudiantesADTO);
     }
 

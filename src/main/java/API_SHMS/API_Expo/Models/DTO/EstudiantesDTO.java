@@ -49,4 +49,6 @@ public class EstudiantesDTO {
    private String coordinador;
 
    private String correo_electronico;
+
+   private String contrasenia;
 }

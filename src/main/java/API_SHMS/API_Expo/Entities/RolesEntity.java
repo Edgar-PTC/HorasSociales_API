@@ -5,15 +5,15 @@ import lombok.Getter;
 import lombok.Setter;
 
 @Entity
-@Table(name = "tbRoles")
+@Table(name = "TBROLES")
 @Getter
 @Setter
 public class RolesEntity {
 
     @Id
-    @Column(name = "ID_Rol")
+    @Column(name = "ID_ROL")
     private Integer idRol;
 
-    @Column(name = "Nombre_Rol", nullable = false, unique = true)
+    @Column(name = "NOMBRE_ROL", nullable = false, unique = true)
     private String nombreRol;
 }
