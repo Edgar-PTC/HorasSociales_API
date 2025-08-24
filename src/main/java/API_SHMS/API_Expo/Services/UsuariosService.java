@@ -79,13 +79,6 @@ public class UsuariosService {
                 .collect(Collectors.toList());
     }
 
-    public List<UsuariosDTO> LogInAdmins(String correo){
-        List<UsuariosEntity> entity = repo.LogInAdmins(correo);
-        return entity.stream()
-                .map(this::convertirUsuariosADTO)
-                .collect(Collectors.toList());
-    }
-
     public UsuariosDTO buscarUsuariobyId(UUID id) {
         UsuariosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionUsuarioNoEncontrado("No se encontro el usuario con el ID proporcionado"));
         return convertirUsuariosADTO(entity);

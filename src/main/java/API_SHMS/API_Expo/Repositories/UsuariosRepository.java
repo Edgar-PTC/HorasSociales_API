@@ -20,7 +20,5 @@ public interface UsuariosRepository extends JpaRepository<UsuariosEntity, UUID> 
 
     @Query("SELECT u FROM UsuariosEntity u WHERE u.correo = :Correo AND u.rol.idRol = 2")
     List<UsuariosEntity> LogInCoordinadores(@Param("Correo") String Correo);
-
-    @Query("SELECT u FROM UsuariosEntity u WHERE u.correo = :Correo AND u.rol.idRol = 1")
-    List<UsuariosEntity> LogInAdmins(@Param("Correo") String Correo);
+    
 }

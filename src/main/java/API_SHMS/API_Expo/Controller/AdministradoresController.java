@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
+import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -38,7 +39,7 @@ public class AdministradoresController {
         Page<AdministradoresDTO> respuesta = service.traerTodosAdministradores(page, size);
         if (respuesta == null){
             ResponseEntity.badRequest().body(Map.of(
-                    "status", "error al obtener los estudiantes"
+                    "status", "error al obtener los administradores"
             ));
         }
         return ResponseEntity.ok(respuesta);
@@ -59,7 +60,7 @@ public class AdministradoresController {
         Page<AdministradoresDTO> respuesta = service.traerTodosAdministradoresActivos(page, size);
         if (respuesta == null){
             ResponseEntity.badRequest().body(Map.of(
-                    "status", "error al obtener los estudiantes"
+                    "status", "error al obtener los administradores"
             ));
         }
         return ResponseEntity.ok(respuesta);
@@ -80,14 +81,14 @@ public class AdministradoresController {
         Page<AdministradoresDTO> respuesta = service.traerCoordinadores(page, size);
         if (respuesta == null){
             ResponseEntity.badRequest().body(Map.of(
-                    "status", "error al obtener los estudiantes"
+                    "status", "error al obtener los administradores"
             ));
         }
         return ResponseEntity.ok(respuesta);
     }
 
     @GetMapping("/getByNombre/{nombre}")
-    public ResponseEntity<Page<AdministradoresDTO>> findAllAdministradores(
+    public ResponseEntity<Page<AdministradoresDTO>> findAllByNombre(
             @PathVariable String nombre,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "5") int size
@@ -102,11 +103,36 @@ public class AdministradoresController {
         Page<AdministradoresDTO> respuesta = service.buscarAdminPorNombre(nombre, page, size);
         if (respuesta == null) {
             ResponseEntity.badRequest().body(Map.of(
-                    "status", "error al obtener los estudiantes"
+                    "status", "error al obtener los administradores"
             ));
         }
         return ResponseEntity.ok(respuesta);
     }
+
+    @GetMapping("/getByProyecto/{id}")
+    public ResponseEntity<Page<AdministradoresDTO>> findAllByProyecto(
+            @PathVariable UUID id,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size
+    ) {
+        if (size <= 0 || size > 50) {
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "La paginacion no puede ser mayor de 50 ni menor que 1"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<AdministradoresDTO> respuesta = service.buscarAdminPorProyecto(id, page, size);
+        if (respuesta == null) {
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "error al obtener los administradores"
+            ));
+        }
+        return ResponseEntity.ok(respuesta);
+    }
+
+    @GetMapping("/LogInAdministradores/{correo}")
+    private AdministradoresDTO LoginAdministradores(@PathVariable String correo) { return service.LogInAdmins(correo); }
 
     @GetMapping("/getById/{id}")
     public AdministradoresDTO buscarAdministrador(@PathVariable UUID id){

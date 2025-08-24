@@ -51,9 +51,6 @@ public class UsuariosController {
     @GetMapping("/LogInCoordinadores/{correo}")
     private List<UsuariosDTO> LoginCoordinadores(@PathVariable String correo) { return service.LogInCoordis(correo); }
 
-    @GetMapping("/LogInAdministradores/{correo}")
-    private List<UsuariosDTO> LoginAdministradores(@PathVariable String correo) { return service.LogInAdmins(correo); }
-
     @GetMapping("/LogInEstudiantes/{correo}")
     private List<UsuariosDTO> LoginEstudiantes(@PathVariable String correo) { return service.LogInEstudiantes(correo); }
 
