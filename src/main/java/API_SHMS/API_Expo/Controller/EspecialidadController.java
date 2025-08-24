@@ -17,6 +17,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/apiEspecialidades")
+@CrossOrigin
 public class EspecialidadController {
 
     @Autowired

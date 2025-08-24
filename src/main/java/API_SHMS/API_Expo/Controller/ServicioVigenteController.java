@@ -17,6 +17,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiServiciosVigentes")
+@CrossOrigin
 public class ServicioVigenteController {
 
     @Autowired
@@ -71,7 +72,7 @@ public class ServicioVigenteController {
     }
 
     @GetMapping("/getByIDServicios/{id}")
-    public ServicioVigenteDTO getById(@PathVariable UUID id) { return service.getById(id); }
+    public ServicioVigenteDTO buscarServicio(@PathVariable UUID id) { return service.getById(id); }
 
     @PostMapping("/postServicios")
     public ResponseEntity<?> createServicio(@Valid @RequestBody ServicioVigenteDTO dto) {
@@ -99,7 +100,7 @@ public class ServicioVigenteController {
     }
 
     @PutMapping("/putServicios/{id}")
-    public ResponseEntity<?> update(@PathVariable UUID id, @Valid @RequestBody ServicioVigenteDTO dto) {
+    public ResponseEntity<?> updateServicio(@PathVariable UUID id, @Valid @RequestBody ServicioVigenteDTO dto) {
         try {
             ServicioVigenteDTO respuesta = service.update(id, dto);
             if (respuesta == null){
@@ -124,7 +125,7 @@ public class ServicioVigenteController {
     }
 
     @DeleteMapping("/deleteServicios/{id}")
-    public ResponseEntity<?> delete(@PathVariable UUID id) {
+    public ResponseEntity<?> deleteServicio(@PathVariable UUID id) {
         try {
             ServicioVigenteDTO respuesta = service.delete(id);
             if (respuesta == null){

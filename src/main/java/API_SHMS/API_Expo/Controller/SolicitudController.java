@@ -18,13 +18,14 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiSolicitudes")
+@CrossOrigin
 public class SolicitudController {
 
     @Autowired
     private SolicitudService service;
 
     @GetMapping("/getSolicitudes")
-    public ResponseEntity<Page<SolicitudDTO>> getAll(
+    public ResponseEntity<Page<SolicitudDTO>> getAllSolicitudes(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "5") int size
     ) {
@@ -81,13 +82,13 @@ public class SolicitudController {
     }
 
     @GetMapping("/getbyIdSolicitudes/{id}")
-    public SolicitudDTO getById(@PathVariable UUID id) { return service.getById(id); }
+    public SolicitudDTO getByIdSolicitud(@PathVariable UUID id) { return service.getById(id); }
 
     @GetMapping("/getbyEstudiante/{codigo}")
-    public SolicitudDTO getById(@PathVariable Integer codigo) { return service.getByEstudiante(codigo); }
+    public SolicitudDTO getByCodigoEstudiante(@PathVariable Integer codigo) { return service.getByEstudiante(codigo); }
 
     @PostMapping("/postSolicitud")
-    public ResponseEntity<?> create(@RequestBody SolicitudDTO dto) {
+    public ResponseEntity<?> createSolicitud(@RequestBody SolicitudDTO dto) {
         try{
             SolicitudDTO respuesta = service.create(dto);
             if (respuesta == null){
@@ -112,7 +113,7 @@ public class SolicitudController {
     }
 
     @PutMapping("/putSolicitud/{id}")
-    public ResponseEntity<?> update(@PathVariable UUID id, @RequestBody SolicitudDTO dto) {
+    public ResponseEntity<?> updateSolicitud(@PathVariable UUID id, @RequestBody SolicitudDTO dto) {
         try {
             SolicitudDTO respuesta = service.update(id, dto);
             if (respuesta == null){
@@ -137,7 +138,7 @@ public class SolicitudController {
     }
 
     @DeleteMapping("/deleteSolicitud/{id}")
-    public ResponseEntity<?> delete(@PathVariable UUID id) {
+    public ResponseEntity<?> deleteSolicitud(@PathVariable UUID id) {
         try {
             SolicitudDTO respuesta = service.delete(id);
             if (respuesta == null){

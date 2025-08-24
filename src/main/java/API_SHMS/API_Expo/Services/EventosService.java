@@ -36,6 +36,7 @@ public class EventosService {
         dto.setLugar(entity.getLugar());
         dto.setEstado(entity.getEstado());
         dto.setHoras_ganadas(entity.getHoras_ganadas());
+        dto.setFecha_hora_limite(entity.getFecha_hora_limite());
         return dto;
     }
 
@@ -54,6 +55,7 @@ public class EventosService {
         entity.setLugar(json.getLugar());
         entity.setEstado(json.getEstado());
         entity.setHoras_ganadas(json.getHoras_ganadas());
+        entity.setFecha_hora_limite(json.getFecha_hora_limite());
         return entity;
     }
 
@@ -118,6 +120,7 @@ public class EventosService {
             entity.setLugar(json.getLugar());
             entity.setEstado(json.getEstado());
             entity.setHoras_ganadas(json.getHoras_ganadas());
+            entity.setFecha_hora_limite(json.getFecha_hora_limite());
 
             EventosEntity eventoActualizado = repo.save(entity);
             return convertirEventosADTO(eventoActualizado);

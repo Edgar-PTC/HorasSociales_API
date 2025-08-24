@@ -15,6 +15,7 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/apiEstudiantes")
+@CrossOrigin
 public class EstudiantesController {
 
     @Autowired

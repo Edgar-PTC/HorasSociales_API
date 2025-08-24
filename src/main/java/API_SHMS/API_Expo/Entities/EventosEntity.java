@@ -44,4 +44,7 @@ public class EventosEntity {
 
     @Column(name = "HORAS_GANADAS")
     private Integer horas_ganadas;
+
+    @Column(name = "FECHA_HORA_LIMITE")
+    private LocalDateTime fecha_hora_limite;
 }

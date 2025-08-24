@@ -10,6 +10,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/chats")
+@CrossOrigin
 public class ChatController {
 
     @Autowired

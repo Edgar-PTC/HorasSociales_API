@@ -48,4 +48,8 @@ public class EventosDTO {
 
     @NotNull(message = "No pueden faltar las horas que se consigan en este evento")
     private Integer horas_ganadas;
+
+    @NotNull(message = "No puede quedar en blanco la fecha limite del evento")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
+    private LocalDateTime fecha_hora_limite;
 }

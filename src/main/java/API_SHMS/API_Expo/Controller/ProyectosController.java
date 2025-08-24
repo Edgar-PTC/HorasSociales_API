@@ -16,6 +16,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiProyectos")
+@CrossOrigin
 public class ProyectosController {
 
     @Autowired

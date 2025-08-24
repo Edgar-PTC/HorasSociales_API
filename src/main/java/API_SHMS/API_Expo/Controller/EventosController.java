@@ -17,6 +17,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiEventos")
+@CrossOrigin
 public class EventosController {
     @Autowired
     EventosService service;

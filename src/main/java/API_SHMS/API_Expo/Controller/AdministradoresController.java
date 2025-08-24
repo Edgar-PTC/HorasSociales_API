@@ -17,6 +17,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiAdministradores")
+@CrossOrigin
 public class AdministradoresController {
 
     @Autowired

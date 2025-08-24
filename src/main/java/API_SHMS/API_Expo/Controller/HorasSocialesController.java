@@ -15,6 +15,7 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiHoras")
+@CrossOrigin
 public class HorasSocialesController {
 
     @Autowired

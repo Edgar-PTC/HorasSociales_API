@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/apiRoles")
+@CrossOrigin
 public class RolesController {
 
     @Autowired
@@ -20,7 +21,7 @@ public class RolesController {
         return rolesService.listarRoles();
     }
 
-    @GetMapping("getById/{id}")
+    @GetMapping("/getById/{id}")
     public RolesEntity obtenerRol(@PathVariable Integer id) {
         return rolesService.obtenerRolPorId(id);
     }
@@ -30,12 +31,12 @@ public class RolesController {
         return rolesService.crearRol(dto);
     }
 
-    @PutMapping("putRoles/{id}")
+    @PutMapping("/putRoles/{id}")
     public RolesEntity actualizarRol(@PathVariable Integer id, @RequestBody RolesDTO dto) {
         return rolesService.actualizarRol(id, dto);
     }
 
-    @DeleteMapping("deleteRoles/{id}")
+    @DeleteMapping("/deleteRoles/{id}")
     public void eliminarRol(@PathVariable Integer id) {
         rolesService.eliminarRol(id);
     }
