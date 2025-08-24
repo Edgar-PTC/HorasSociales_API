@@ -14,11 +14,11 @@ public interface ProrrogasRepository extends JpaRepository<ProrrogasEntity, UUID
     @Override
     Page<ProrrogasEntity> findAll(Pageable pageable);
 
-    @Query("SELECT p FROM ProrrogasEntity p WHERE p.aprobacion = 0")
+    @Query("SELECT p FROM ProrrogasEntity p WHERE p.aprobacion = :estado")
     Page<ProrrogasEntity> findAllPendient(@Param("estado") Boolean estado, Pageable pageable);
 
-    @Query("SELECT p FROM ProrrogasEntity p WHERE p.evento.proyecto.id = :idProyecto AND aprobacion = 1")
-    Page<ProrrogasEntity> findByProyecto(@Param("idProyecto")UUID idProyecto, Pageable pageable);
+    @Query("SELECT p FROM ProrrogasEntity p WHERE p.evento.proyecto.id = :idProyecto AND p.aprobacion = :estado")
+    Page<ProrrogasEntity> findByProyecto(@Param("estado") Boolean estado, @Param("idProyecto")UUID idProyecto, Pageable pageable);
 
 
 }

@@ -3,7 +3,6 @@ package API_SHMS.API_Expo.Services;
 import API_SHMS.API_Expo.Entities.AdministradoresEntity;
 import API_SHMS.API_Expo.Entities.EventosEntity;
 import API_SHMS.API_Expo.Entities.ProrrogasEntity;
-import API_SHMS.API_Expo.Entities.ProyectosEntity;
 import API_SHMS.API_Expo.Exceptions.Administradores.ExceptionAdministradorNoEncontrado;
 import API_SHMS.API_Expo.Exceptions.Eventos.ExceptionEventoNoEncontrado;
 import API_SHMS.API_Expo.Exceptions.Prorrogas.ExceptionProrrogaCamposInvalidos;
@@ -93,7 +92,7 @@ public class ProrrogasService {
 
     public Page<ProrrogasDTO> buscarPorProyecto(UUID id, int page, int size){
         Pageable pageable = PageRequest.of(page, size);
-        Page<ProrrogasEntity> prorrogas = repo.findByProyecto(id, pageable);
+        Page<ProrrogasEntity> prorrogas = repo.findByProyecto(false, id, pageable);
         return prorrogas.map(this::ConvertirADTO);
     }
 
