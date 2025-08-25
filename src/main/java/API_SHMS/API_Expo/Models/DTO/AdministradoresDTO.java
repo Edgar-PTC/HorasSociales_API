@@ -34,7 +34,7 @@ public class AdministradoresDTO {
 
     private String correo_electronico;
 
-    private String constrasenia;
+    private String contrasenia;
 
     private String rol;
 

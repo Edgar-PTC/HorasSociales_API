@@ -61,6 +61,25 @@ public class EventosController {
         return ResponseEntity.ok(respuesta);
     }
 
+    @GetMapping("/getRecients")
+    private ResponseEntity<Page<EventosDTO>> obtenerRecientes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size
+    ){
+        if (size <= 0  || size > 50){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "La paginacion no puede ser mayor de 50 ni menor que 1"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<EventosDTO> respuesta = service.vistaPrevia(page, size);
+        if (respuesta == null){
+            throw new ExceptionErrorAlObtenerEventos("No se pudieron obtener los eventos");
+        }
+        return ResponseEntity.ok(respuesta);
+    }
+
     @GetMapping("/getbyIdEventos/{id}")
     private EventosDTO buscarEvento(@PathVariable UUID id){return service.buscarPorId(id);}
 

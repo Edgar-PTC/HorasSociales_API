@@ -27,7 +27,7 @@ public class EventosDTO {
     @NotNull(message = "El id del proyecto al que pertenece el evento no puede faltar")
     private UUID id_proyecto;
 
-    private String nombre_evento;
+    private String nombre_proyecto;
 
     @NotNull(message = "No puede quedar en blanco la fecha en la que se creo el evento")
     @PastOrPresent(message = "La fecha de creacion debe ser de hoy o de un momento en el pasado")

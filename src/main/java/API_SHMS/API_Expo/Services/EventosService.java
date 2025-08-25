@@ -8,12 +8,15 @@ import API_SHMS.API_Expo.Repositories.EventosRepository;
 import API_SHMS.API_Expo.Repositories.ProyectosRepository;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.hibernate.type.descriptor.java.LocalDateJavaType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Slf4j
@@ -31,6 +34,7 @@ public class EventosService {
         dto.setDescripcion(entity.getDescripcion());
         dto.setId_coordinador(entity.getId_coordinador());
         dto.setId_proyecto(entity.getProyecto().getId());
+        dto.setNombre_proyecto(entity.getProyecto().getNombre());
         dto.setFecha_creacion(entity.getFecha_creacion());
         dto.setFecha_hora_actividad(entity.getFecha_hora_actividad());
         dto.setLugar(entity.getLugar());
@@ -76,6 +80,13 @@ public class EventosService {
     public Page<EventosDTO> traerEventosporProyecto(UUID id, int page, int size) {
         Pageable pageable = PageRequest.of(page, size);
         Page<EventosEntity> eventos = repo.findByProyecto(id, pageable);
+        return eventos.map(this::convertirEventosADTO);
+    }
+
+    public Page<EventosDTO> vistaPrevia(int page, int size){
+        Pageable pageable = PageRequest.of(page, size);
+        LocalDateTime fecha = LocalDateTime.now();
+        Page<EventosEntity> eventos = repo.findRecientes(fecha, pageable);
         return eventos.map(this::convertirEventosADTO);
     }
 

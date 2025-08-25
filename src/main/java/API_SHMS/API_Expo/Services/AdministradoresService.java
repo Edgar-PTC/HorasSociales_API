@@ -51,7 +51,7 @@ public class AdministradoresService {
         json.setFoto_perfil(entity.getFoto_perfil());
         json.setIdUsuario(entity.getUsuario().getId());
         json.setCorreo_electronico(entity.getUsuario().getCorreo());
-        json.setConstrasenia(entity.getUsuario().getContrasenia());
+        json.setContrasenia(entity.getUsuario().getContrasenia());
         json.setRol(entity.getUsuario().getRol().getNombreRol());
         Optional.ofNullable(entity.getProyecto_asignado()).ifPresent(p -> {
             json.setId_proyecto(entity.getProyecto_asignado().getId());
