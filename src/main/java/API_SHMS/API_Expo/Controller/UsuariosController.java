@@ -54,6 +54,9 @@ public class UsuariosController {
     @GetMapping("/LogInEstudiantes/{correo}")
     private List<UsuariosDTO> LoginEstudiantes(@PathVariable String correo) { return service.LogInEstudiantes(correo); }
 
+    @GetMapping("/BuscarElUsuario/{correo}/{contra}")
+    private UsuariosDTO BuscarElUsuario(@PathVariable String correo, @PathVariable String contra){ return service.buscarElUsuario(correo, contra); }
+
     @PostMapping("/postUsuario")
     private ResponseEntity<?> agregarUsuario(@Valid @RequestBody UsuariosDTO json){
         try{

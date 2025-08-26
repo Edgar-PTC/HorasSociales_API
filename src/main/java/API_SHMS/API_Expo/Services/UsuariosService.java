@@ -84,6 +84,11 @@ public class UsuariosService {
         return convertirUsuariosADTO(entity);
     }
 
+    public UsuariosDTO buscarElUsuario(String correo, String contra){
+        UsuariosEntity respuesta = repo.BuscarUsuario(correo, contra);
+        return convertirUsuariosADTO(respuesta);
+    }
+
     public UsuariosDTO crearUsuario(@Valid UsuariosDTO json) {
         if (json == null || (json.getId_rol() != 1 && json.getId_rol() != 2 && json.getId_rol() != 3)){
             throw new ExceptionUsuariosCamposNoValidos("Los datos enviados son invalidos o estan vacíos");
