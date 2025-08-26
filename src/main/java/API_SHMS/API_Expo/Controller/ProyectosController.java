@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -92,6 +93,11 @@ public class ProyectosController {
                     "stackTrace", Arrays.toString(e.getStackTrace())
             ));
         }
+    }
+
+    @GetMapping("/cargarProyectos")
+    private List<ProyectosDTO> cargarProyectos(){
+        return service.traerProyectos();
     }
 
     @PutMapping("/putProyectos/{id}")

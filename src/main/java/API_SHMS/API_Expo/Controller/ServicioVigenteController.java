@@ -62,7 +62,7 @@ public class ServicioVigenteController {
         return ResponseEntity.ok(respuesta);
     }
 
-    @GetMapping("/getServicioByNombre/{nombre}")
+    @GetMapping("/getServicioByNombre/{codigo}")
     public ResponseEntity<List<ServicioVigenteDTO>> EncontrarPorEstudiante(@PathVariable Integer codigo){
         List<ServicioVigenteDTO> respuesta = service.getByNombre(codigo);
         if (respuesta == null){

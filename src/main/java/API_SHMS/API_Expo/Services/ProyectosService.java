@@ -13,7 +13,9 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -60,6 +62,13 @@ public class ProyectosService {
         Pageable pageable = PageRequest.of(page, size);
         Page<ProyectosEntity> proyectos = repo.findAllActives(true, pageable);
         return proyectos.map(this::ConvertirProyectosADTO);
+    }
+
+    public List<ProyectosDTO> traerProyectos(){
+        List<ProyectosEntity> proyectos = repo.findAllActives(true);
+        return proyectos.stream()
+                .map(this::ConvertirProyectosADTO)
+                .collect(Collectors.toList());
     }
 
     public ProyectosDTO getIDProyecto(UUID id) {

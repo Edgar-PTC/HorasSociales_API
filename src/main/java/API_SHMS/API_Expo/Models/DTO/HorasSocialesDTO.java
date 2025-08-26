@@ -15,7 +15,7 @@ public class HorasSocialesDTO {
     private UUID id;
 
     @Min(value = 0, message = "El numero de horas sociales no puede ser menor a 0")
-    @Max(value = 130, message = "El limite de horas sociales no puede superar las 130 horas acumuladas")
+    @Max(value = 150, message = "El limite de horas sociales no puede superar las 130 horas acumuladas")
     private Integer horas;
 
     @DecimalMin(value = "0.00", message = "El porcentaje de horas sociales no puede ser menor a 0")

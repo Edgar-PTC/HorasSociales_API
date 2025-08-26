@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.UUID;
 
 @Repository
@@ -16,4 +17,7 @@ public interface ProyectosRepository extends JpaRepository<ProyectosEntity, UUID
 
     @Query("SELECT p FROM ProyectosEntity p WHERE p.vigencia = :vigencia")
     Page<ProyectosEntity> findAllActives(@Param("vigencia") Boolean vigencia, Pageable pageable);
+
+    @Query("SELECT p FROM ProyectosEntity p WHERE p.vigencia = :vigencia")
+    List<ProyectosEntity> findAllActives(@Param("vigencia") Boolean vigencia);
 }

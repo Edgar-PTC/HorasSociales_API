@@ -16,7 +16,7 @@ public interface ServicioVigenteRepository extends JpaRepository<ServicioVigente
     Page<ServicioVigenteEntity> findAll(Pageable pageable);
 
     @Query("SELECT s FROM ServicioVigenteEntity s WHERE s.estado = :estado AND s.estudiante.codigo = :codigo")
-    List<ServicioVigenteEntity> findByEstudiante(@Param("estado") Boolean estado, @Param("nombre") Integer codigo);
+    List<ServicioVigenteEntity> findByEstudiante(@Param("estado") Boolean estado, @Param("codigo") Integer codigo);
 
     @Query("SELECT s FROM ServicioVigenteEntity s WHERE s.estado = true AND s.proyecto.id = :proyecto")
     Page<ServicioVigenteEntity> findByProyecto(@Param("estado") Boolean estado, @Param("proyecto") UUID proyecto, Pageable pageable);

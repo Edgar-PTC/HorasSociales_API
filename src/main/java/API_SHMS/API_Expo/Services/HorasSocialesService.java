@@ -81,7 +81,7 @@ public class HorasSocialesService {
             }
             HorasSocialesEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionRegistroDeHorasNoEncontrado("No se encontro el registro de horas sociales con el id enviado"));
             entity.setHoras(json.getHoras());
-            double porcentaje = (json.getHoras() * 100.0) / 130.0;
+            double porcentaje = (json.getHoras() * 100.0) / 150.0;
             porcentaje = Math.round(porcentaje * 100) / 100.0;
             entity.setPorcentaje(BigDecimal.valueOf(porcentaje));
             entity.setEstudiante(buscarEstudiante(json.getCodigoEstudiante()));
