@@ -2,12 +2,14 @@ package API_SHMS.API_Expo.Services;
 
 import API_SHMS.API_Expo.Entities.MovimientosEntity;
 import API_SHMS.API_Expo.Entities.UsuariosEntity;
+import API_SHMS.API_Expo.Exceptions.Movimientos.ExceptionAgregarBitacora;
 import API_SHMS.API_Expo.Exceptions.Movimientos.ExceptionBitacoraCamposNoValidos;
 import API_SHMS.API_Expo.Exceptions.Movimientos.ExceptionBitacoraNoEncontrada;
 import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionUsuarioNoEncontrado;
 import API_SHMS.API_Expo.Models.DTO.MovimientosDTO;
 import API_SHMS.API_Expo.Repositories.MovimientosRepository;
 import API_SHMS.API_Expo.Repositories.UsuariosRepository;
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -50,7 +52,11 @@ public class MovimientosService {
 
     private MovimientosEntity convertirAEntity(MovimientosDTO dto){
         MovimientosEntity entity = new MovimientosEntity();
-        entity.setId(dto.getId());
+        if (dto.getId() != null) {
+            entity.setId(dto.getId());
+        } else {
+            entity.setId(UUID.randomUUID());
+        }
         entity.setUsuario(buscarProyecto(dto.getIdusuario()));
         entity.setDescripcion(dto.getDescripcion());
         entity.setFecha_hora_bitacora(LocalDateTime.now());
@@ -71,5 +77,19 @@ public class MovimientosService {
         }
         MovimientosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionBitacoraNoEncontrada("No se encontro ninguna bitacora con el id enviado"));
         return convertirADTO(entity);
+    }
+
+    public MovimientosDTO CrearMovimiento(@Valid MovimientosDTO json) {
+        if (json == null){
+            throw new ExceptionBitacoraCamposNoValidos("El json enviado no es valido");
+        }
+        try{
+            MovimientosEntity entity = convertirAEntity(json);
+            MovimientosEntity save = repo.save(entity);
+            return convertirADTO(save);
+        } catch (Exception e) {
+            log.error("Hubieron problemas para agregar la bitacora" + e.getMessage());
+            throw new ExceptionAgregarBitacora("Hubieron problemas intentando agregar el nuevo movimiento del sistema interno");
+        }
     }
 }
