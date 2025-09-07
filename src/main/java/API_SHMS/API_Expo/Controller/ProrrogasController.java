@@ -17,7 +17,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiProrrogas")
-@CrossOrigin
 public class ProrrogasController {
 
     @Autowired

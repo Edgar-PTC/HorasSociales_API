@@ -15,7 +15,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiHoras")
-@CrossOrigin
 public class HorasSocialesController {
 
     @Autowired
@@ -23,31 +22,6 @@ public class HorasSocialesController {
 
     @GetMapping("/getByCodigo/{codigo}")
     private HorasSocialesDTO buscarHoras(@PathVariable Integer codigo){ return service.buscarHorasdeAlumno(codigo); }
-
-    @PostMapping("/postHoras/{codigo}")
-    private ResponseEntity<?> crearHorasSociales(@PathVariable Integer codigo, HttpServletRequest request){
-        try{
-            HorasSocialesDTO respuesta = service.crearHorasDeAlumno(codigo);
-            if (respuesta == null) {
-                return ResponseEntity.badRequest().body(Map.of(
-                        "status", "Insercion fallida",
-                        "errorType", "VALIDATION_ERROR",
-                        "message", "Los datos no se pudieron insertar"
-                ));
-            }
-            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
-                    "status", "success",
-                    "data", respuesta
-            ));
-        } catch (Exception e) {
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
-                    "status", "error",
-                    "message", "error no controlado al crear un nuevo registro de horas sociales",
-                    "detail", e.toString(),
-                    "stackTrace", Arrays.toString(e.getStackTrace())
-            ));
-        }
-    }
 
     @PutMapping("/putHoras/{id}")
     private ResponseEntity<?> modificarHorasSociales(@PathVariable UUID id, @Valid @RequestBody HorasSocialesDTO json, HttpServletRequest request){

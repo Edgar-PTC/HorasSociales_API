@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -31,5 +32,5 @@ public interface AdministradoresRepository extends JpaRepository<Administradores
     Page<AdministradoresEntity> findByNombre(@Param("nombre") String nombre, Pageable pagesble);
 
     @Query("SELECT a FROM AdministradoresEntity a WHERE a.usuario.correo = :Correo AND a.usuario.rol.idRol = 1 AND a.estado_admin = :estado")
-    AdministradoresEntity LogInAdmins(@Param("Correo") String Correo, @Param("estado") Boolean estado);
+    Optional<AdministradoresEntity> LogInAdmins(@Param("Correo") String Correo, @Param("estado") Boolean estado);
 }

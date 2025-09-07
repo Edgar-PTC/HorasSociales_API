@@ -17,7 +17,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiCalendario")
-@CrossOrigin
 public class CalendarioController {
 
     @Autowired

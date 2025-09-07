@@ -18,7 +18,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiSolicitudes")
-@CrossOrigin
 public class SolicitudController {
 
     @Autowired

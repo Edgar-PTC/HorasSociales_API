@@ -18,7 +18,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiAdministradores")
-@CrossOrigin
 public class AdministradoresController {
 
     @Autowired
@@ -130,9 +129,6 @@ public class AdministradoresController {
         }
         return ResponseEntity.ok(respuesta);
     }
-
-    @GetMapping("/LogInAdministradores/{correo}")
-    private AdministradoresDTO LoginAdministradores(@PathVariable String correo) { return service.LogInAdmins(correo); }
 
     @GetMapping("/getById/{id}")
     public AdministradoresDTO buscarAdministrador(@PathVariable UUID id){

@@ -1,7 +1,11 @@
 package API_SHMS.API_Expo.Controller;
 
 import API_SHMS.API_Expo.Models.DTO.EstudiantesDTO;
+import API_SHMS.API_Expo.Models.DTO.HorasSocialesDTO;
+import API_SHMS.API_Expo.Models.DTO.UsuariosDTO;
 import API_SHMS.API_Expo.Services.EstudiantesService;
+import API_SHMS.API_Expo.Services.HorasSocialesService;
+import API_SHMS.API_Expo.Services.UsuariosService;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,11 +19,16 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/apiEstudiantes")
-@CrossOrigin
 public class EstudiantesController {
 
     @Autowired
     private EstudiantesService service;
+
+    @Autowired
+    private UsuariosService serviceU;
+
+    @Autowired
+    private HorasSocialesService serviceH;
 
     @GetMapping("/getEstudiantes")
     public ResponseEntity<Page<EstudiantesDTO>> traerEstudiantes(
@@ -91,26 +100,36 @@ public class EstudiantesController {
         return ResponseEntity.ok(respuesta);
     }
 
-    @PostMapping("/postEstudiante")
-    public ResponseEntity<?> agregarEstudiante(@Valid @RequestBody EstudiantesDTO json, HttpServletRequest request){
+    @PostMapping("/registerEstudiante")
+    public ResponseEntity<?> registrarEstudiante(@Valid @RequestBody EstudiantesDTO json){
         try{
+            UsuariosDTO jsonU = new UsuariosDTO();
+            jsonU.setCorreo(json.getCorreo_electronico());
+            jsonU.setContrasenia(json.getContrasenia());
+            jsonU.setId_rol(3);
+            UsuariosDTO dtoU = serviceU.crearUsuario(jsonU);
+
+            json.setUsuario(dtoU.getId());
             EstudiantesDTO respuesta = service.crearEstudiante(json);
+
+            HorasSocialesDTO horasSociales  = serviceH.crearHorasDeAlumno(json.getCodigo());
+
             if (respuesta == null){
                 return ResponseEntity.badRequest().body(Map.of(
-                        "status", "Insercion fallida",
+                        "status", "Registro Fallido",
                         "errorType", "VALIDATION_ERROR",
-                        "message", "Los datos no se pudieron insertar"
+                        "message", "Los datos del estudiante no pudieron ser insertados"
                 ));
             }
             return ResponseEntity.ok(Map.of(
                     "status", "success",
                     "data", respuesta
             ));
-        }catch(Exception e){
+        } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
                     "status", "error",
-                    "message", "Error no controlado al intentar agregar un nuevo estudiante",
-                    "detail", e.toString(),
+                    "message", "Error no controlado al intentar Registrar un nuevo estudiante",
+                    "", e.toString(),
                     "stackTrace", Arrays.toString(e.getStackTrace())
             ));
         }

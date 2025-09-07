@@ -1,5 +1,6 @@
 package API_SHMS.API_Expo.Services;
 
+import API_SHMS.API_Expo.Config.Argon2Password;
 import API_SHMS.API_Expo.Entities.RolesEntity;
 import API_SHMS.API_Expo.Entities.UsuariosEntity;
 import API_SHMS.API_Expo.Exceptions.Roles.ExceptionRolNoEncontrado;
@@ -32,6 +33,9 @@ public class UsuariosService {
     @Autowired
     private RolesRepository rolRepo;
 
+    @Autowired
+    private Argon2Password encrypth;
+
     private RolesEntity obtenerRol(Integer id){
         return rolRepo.findById(id).orElseThrow(() -> new ExceptionRolNoEncontrado("No se encontro el rol con el id enviado"));
     }
@@ -44,7 +48,7 @@ public class UsuariosService {
             entity.setId(UUID.randomUUID());
         }
         entity.setCorreo(dto.getCorreo());
-        entity.setContrasenia(dto.getContrasenia());
+        entity.setContrasenia(encrypth.EncryptPassword(dto.getContrasenia()));
         entity.setRol(obtenerRol(dto.getId_rol()));
         return entity;
     }
@@ -53,7 +57,6 @@ public class UsuariosService {
         UsuariosDTO json = new UsuariosDTO();
         json.setId(entity.getId());
         json.setCorreo(entity.getCorreo());
-        json.setContrasenia(entity.getContrasenia());
         json.setId_rol(entity.getRol().getIdRol());
         json.setRol_nombre(entity.getRol().getNombreRol());
         return json;

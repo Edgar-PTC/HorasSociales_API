@@ -113,11 +113,6 @@ public class AdministradoresService {
         return admins.map(this::ConvertirADTO);
     }
 
-    public AdministradoresDTO LogInAdmins(String correo){
-        AdministradoresEntity entity = repo.LogInAdmins(correo, true);
-        return ConvertirADTO(entity);
-    }
-
     public AdministradoresDTO getByAdmin(UUID id){
         if (id == null){
             throw new ExceptionCamposFiltradosIncompletos("No se pudo realizar la busqueda porque faltan campos");

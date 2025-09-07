@@ -10,7 +10,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/apiRoles")
-@CrossOrigin
 public class RolesController {
 
     @Autowired

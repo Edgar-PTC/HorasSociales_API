@@ -12,7 +12,6 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/apiCloudinary")
-@CrossOrigin
 public class CloudinaryController {
 
     @Autowired

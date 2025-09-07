@@ -15,7 +15,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiTablero")
-@CrossOrigin
 public class TableroController {
 
     @Autowired
