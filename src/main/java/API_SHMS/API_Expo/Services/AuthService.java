@@ -32,9 +32,9 @@ public class AuthService {
             String nombreTipoUsuario = admin.getUsuario().getRol().getNombreRol();
             System.out.println("Usuario encontrado ID: " + admin.getId() +
                     ", email: " + admin.getUsuario().getCorreo() +
-                    ", rol: " + nombreTipoUsuario);
-            String HashBD = admin.getUsuario().getContrasenia();
-            return objHash.VerifyPassword(HashBD, password);
+                    ", rol: " + nombreTipoUsuario +
+                    ", idUsuario: " + admin.getUsuario().getId());
+            return objHash.VerifyPassword(admin.getUsuario().getContrasenia(), password);
         }
         return false;
     }

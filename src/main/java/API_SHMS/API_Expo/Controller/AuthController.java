@@ -34,7 +34,7 @@ public class AuthController {
     @PostMapping("/LoginAdmin")
     private ResponseEntity<String> LogIn(@Valid @RequestBody UsuariosDTO data, HttpServletResponse response){
         //1. Verificar que los datos no esten vacios
-        if (data.getCorreo() == null || data.getCorreo().isBlank() || data.getCorreo().isEmpty() || data.getContrasenia() == null || data.getContrasenia().isBlank() || data.getContrasenia().isEmpty()){
+        if (data.getCorreo() == null || data.getCorreo().isBlank() || data.getContrasenia() == null || data.getContrasenia().isBlank()){
             return ResponseEntity.status(401).body("Error: Credenciales imcompletas");
         }
         //2. Enviar los datos al metodo login en service

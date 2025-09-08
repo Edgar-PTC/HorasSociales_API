@@ -113,7 +113,7 @@ public class UsuariosService {
         try{
             UsuariosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionUsuarioNoEncontrado("No se encontro el usuario con el ID proporcionado"));
             entity.setCorreo(json.getCorreo());
-            entity.setContrasenia(json.getContrasenia());
+            entity.setContrasenia(encrypth.EncryptPassword(json.getContrasenia()));
             entity.setRol(obtenerRol(json.getId_rol()));
 
             UsuariosEntity UsuarioUpdate = repo.save(entity);
