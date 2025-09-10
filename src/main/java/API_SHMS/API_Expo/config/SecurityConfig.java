@@ -28,8 +28,11 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())  // Nuevo estilo lambda
                 .authorizeHttpRequests(auth -> auth  // Cambia authorizeRequests por authorizeHttpRequests
+                        .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.POST,
-                                "/apiAuth/LoginAdmin")
+                                "/apiAuth/LoginAdmin",
+                                "/apiCloudinary/uploadImageToFolder",
+                                "/apiEstudiantes/registerEstudiante")
                         .permitAll()
                         .requestMatchers("/api/test/admin-only").hasRole("Administrador")
                         .requestMatchers("/api/test/cliente-only").hasRole("Cliente")

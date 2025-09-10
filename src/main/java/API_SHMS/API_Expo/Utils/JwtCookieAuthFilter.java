@@ -121,7 +121,6 @@ public class JwtCookieAuthFilter extends OncePerRequestFilter {
 
         // Endpoints públicos
         return (path.equals("/apiAuth/LoginAdmin") && "POST".equals(method)) ||
-                (path.equals("/apiUsuarios/putUsuarios/{id}") && "PUT".equals(method))||
                 (path.equals("/apiEstudiantes/registerEstudiante") && "POST".equals(method)) ||
                 (path.equals("/apiCloudinary/uploadImageToFolder") && "POST".equals(method));
     }
