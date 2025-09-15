@@ -185,6 +185,30 @@ public class AdministradoresController {
         }
     }
 
+    @PatchMapping("/DeshabilitarAdmin/{id}")
+    public ResponseEntity<?> actualizarVigencia(@PathVariable UUID id){
+        try{
+            Boolean respuesta = service.DeshabilitarAdministrador(id);
+            if (!respuesta){
+                return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(
+                        "status", "failed",
+                        "message", "El usuario no pudo ser deshabilitado"
+                ));
+            }
+            return ResponseEntity.ok(Map.of(
+                    "status", "success",
+                    "message", "El administrador se deshabilito con exito"
+            ));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
+                    "status", "error",
+                    "message", "Error no controlado al intentar modificar un Administrador",
+                    "detail", e.toString(),
+                    "stackTrace", Arrays.toString(e.getStackTrace())
+            ));
+        }
+    }
+
     @DeleteMapping("/deleteAdmin/{id}")
     public ResponseEntity<?> eliminarAdministrador(@PathVariable UUID id, HttpServletRequest request){
         try{

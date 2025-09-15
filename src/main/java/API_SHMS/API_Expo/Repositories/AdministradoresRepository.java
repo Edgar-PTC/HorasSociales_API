@@ -3,9 +3,11 @@ package API_SHMS.API_Expo.Repositories;
 import API_SHMS.API_Expo.Entities.AdministradoresEntity;
 import API_SHMS.API_Expo.Entities.UsuariosEntity;
 import API_SHMS.API_Expo.Models.DTO.AdministradoresDTO;
+import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -33,4 +35,9 @@ public interface AdministradoresRepository extends JpaRepository<Administradores
 
     @Query("SELECT a FROM AdministradoresEntity a WHERE a.usuario.correo = :Correo AND a.usuario.rol.idRol = 1 AND a.estado_admin = :estado")
     Optional<AdministradoresEntity> LogInAdmins(@Param("Correo") String Correo, @Param("estado") Boolean estado);
+
+    @Modifying
+    @Transactional
+    @Query("UPDATE AdministradoresEntity a SET a.estado_admin = false WHERE a.id = :idAdmin")
+    int DeshabilitarAdmin(@Param("idAdmin") UUID idAdmin);
 }
