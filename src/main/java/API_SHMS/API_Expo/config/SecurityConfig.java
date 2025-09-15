@@ -31,11 +31,12 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.POST,
                                 "/apiAuth/LoginAdmin",
-                                "/apiCloudinary/uploadImageToFolder",
                                 "/apiEstudiantes/registerEstudiante")
                         .permitAll()
-                        .requestMatchers("/api/test/admin-only").hasRole("Administrador")
-                        .requestMatchers("/api/test/cliente-only").hasRole("Cliente")
+                        .requestMatchers(HttpMethod.GET,
+                                "/apiGeneralidades/getLogo",
+                                "/apiGeneralidades/getLimiteHoras")
+                        .permitAll()
                         .anyRequest().authenticated())
                 .sessionManagement(sess -> sess
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
