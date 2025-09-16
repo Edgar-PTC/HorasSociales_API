@@ -30,10 +30,6 @@ public class AuthService {
         if (list.isPresent()){
             AdministradoresEntity admin = list.get();
             String nombreTipoUsuario = admin.getUsuario().getRol().getNombreRol();
-            System.out.println("Usuario encontrado ID: " + admin.getId() +
-                    ", email: " + admin.getUsuario().getCorreo() +
-                    ", rol: " + nombreTipoUsuario +
-                    ", idUsuario: " + admin.getUsuario().getId());
             return objHash.VerifyPassword(admin.getUsuario().getContrasenia(), password);
         }
         return false;

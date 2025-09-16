@@ -36,6 +36,7 @@ public class AuthController {
         }
         //2. Enviar los datos al metodo login en service
         if (service.LogInAdmin(data.getCorreo(), data.getContrasenia())){
+            addTokenCookie(response, data.getCorreo());
             return ResponseEntity.ok("Inicio de sesion exitoso");
         }
         return ResponseEntity.status(401).body("Credenciales incorrectas");

@@ -1,6 +1,5 @@
 package API_SHMS.API_Expo.Controller;
 
-import API_SHMS.API_Expo.Models.DTO.EspecialidadDTO;
 import API_SHMS.API_Expo.Services.GeneralidadesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,10 +17,16 @@ public class GeneralidadesController {
     private GeneralidadesService service;
 
     @GetMapping("/getLimiteHoras")
-    public String ObtenerLimiteHoras(){ return service.ObtenerLimitHours(); }
+    public ResponseEntity<Map<String, Object>> obtenerLimiteHoras() {
+        String limite = service.ObtenerLimitHours();
+        return ResponseEntity.ok(Map.of("limiteHoras", limite));
+    }
 
-    @GetMapping("/getLimiteHoras")
-    public String ObtenerLogo(){ return service.ObtenerLogo(); }
+    @GetMapping("/getLogo")
+    public ResponseEntity<Map<String, Object>> obtenerLogo() {
+        String logo = service.ObtenerLogo();
+        return ResponseEntity.ok(Map.of("LogoRical", logo));
+    }
 
     @PatchMapping("/ActualizarValor/{id}/{valor}")
     public ResponseEntity<?> ActualizarValores(@PathVariable Integer id, @PathVariable String valor){
