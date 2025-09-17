@@ -17,7 +17,6 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/apiServiciosVigentes")
-@CrossOrigin
 public class ServicioVigenteController {
 
     @Autowired
