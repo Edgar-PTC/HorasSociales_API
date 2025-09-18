@@ -68,28 +68,9 @@ public class UsuariosService {
         return usuarios.map(this::convertirUsuariosADTO);
     }
 
-    public List<UsuariosDTO> LogInEstudiantes(String correo){
-        List<UsuariosEntity> entity = repo.LogInEstudiantes(correo);
-        return entity.stream()
-                .map(this::convertirUsuariosADTO)
-                .collect(Collectors.toList());
-    }
-
-    public List<UsuariosDTO> LogInCoordis(String correo){
-        List<UsuariosEntity> entity = repo.LogInCoordinadores(correo);
-        return entity.stream()
-                .map(this::convertirUsuariosADTO)
-                .collect(Collectors.toList());
-    }
-
     public UsuariosDTO buscarUsuariobyId(UUID id) {
         UsuariosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionUsuarioNoEncontrado("No se encontro el usuario con el ID proporcionado"));
         return convertirUsuariosADTO(entity);
-    }
-
-    public UsuariosDTO buscarElUsuario(String correo, String contra){
-        UsuariosEntity respuesta = repo.BuscarUsuario(correo, contra);
-        return convertirUsuariosADTO(respuesta);
     }
 
     public UsuariosDTO crearUsuario(@Valid UsuariosDTO json) {

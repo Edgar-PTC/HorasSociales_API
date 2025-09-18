@@ -9,7 +9,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
-import java.security.Key;
 import java.util.Base64;
 import java.util.Date;
 
@@ -24,26 +23,6 @@ public class JWTUtils {
     @Value("${security.jwt.expiration}")
     private long expiracionMs;                  // Tiempo de expiración
 
-    //Decodifica el secreto Base64 y crea una clave HMAC-SHA segura
-    private SecretKey getSigningKey() {
-        try {
-            // Decodificar la clave Base64
-            byte[] decodedKey = Base64.getDecoder().decode(jwtSecreto);
-
-            // Asegurar longitud mínima para HS256 (256 bits = 32 bytes) en caso de no lo llena con 0 para alcanzar el minimo
-            if (decodedKey.length < 32) {
-                byte[] newKey = new byte[32];
-                System.arraycopy(decodedKey, 0, newKey, 0, Math.min(decodedKey.length, 32));
-                decodedKey = newKey;
-            }
-
-            // Regresa la clave modificada
-            return Keys.hmacShaKeyFor(decodedKey);
-        } catch (Exception e) {
-            throw new RuntimeException("Error decoding secret key", e);
-        }
-    }
-
     private final Logger log = LoggerFactory.getLogger(JWTUtils.class);
 
     /**
@@ -53,6 +32,9 @@ public class JWTUtils {
      * @return
      */
     public String create(String id, String correo, String rol){
+        //Decodifica el secreto Base64 y crea una clave HMAC-SHA segura
+        SecretKey signingKey = Keys.hmacShaKeyFor(Decoders.BASE64.decode(jwtSecreto));
+
         //Obtiene la fecha catual y calcula la fecha de expiración
         Date now = new Date();
         Date expiration = new Date(now.getTime() + expiracionMs);
@@ -66,7 +48,7 @@ public class JWTUtils {
                 .claim("rol", rol)
                 .setIssuer(issuer)                                      // Emisor del token
                 .setExpiration(expiracionMs >= 0 ? expiration : null)   // Expiración (si es >= 0)
-                .signWith(getSigningKey(), SignatureAlgorithm.HS256)    // Firma con algoritmo HS256
+                .signWith(signingKey, SignatureAlgorithm.HS256)         // Firma con algoritmo HS256
                 .compact();                                             // Convierte a String compacto
     }
 
@@ -87,7 +69,7 @@ public class JWTUtils {
     }
 
     /**
-     * Obtine el ID del JWT
+     * Obtiene el ID del JWT
      * @param jwt
      * @return
      */
@@ -137,6 +119,5 @@ public class JWTUtils {
                 .build()
                 .parseClaimsJws(jwt)
                 .getBody();
-
     }
 }

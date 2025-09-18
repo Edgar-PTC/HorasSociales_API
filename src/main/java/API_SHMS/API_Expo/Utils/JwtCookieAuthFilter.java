@@ -64,8 +64,6 @@ public class JwtCookieAuthFilter extends OncePerRequestFilter {
 
             // EXTRAER EL ROL REAL del token
             String rol = jwtUtils.extractRol(token);
-            //Cliente
-            //ROLE_Cliente
 
             // CREAR AUTHORITIES BASADO EN EL ROL REAL
             Collection<? extends GrantedAuthority> authorities =
@@ -120,9 +118,21 @@ public class JwtCookieAuthFilter extends OncePerRequestFilter {
         String method = request.getMethod();
 
         // Endpoints públicos
-        return (path.equals("/apiAuth/LoginAdmin") && "POST".equals(method)) ||
-                (path.equals("/apiEstudiantes/registerEstudiante") && "POST".equals(method)) ||
+        return (path.equals("/**") && "OPTIONS".equals(method)) ||
+                //ENDPOINTS DE AUTHCONTROLLER
+                (path.equals("/apiAuth/LoginAdmin") && "POST".equals(method)) ||
+                (path.equals("/apiAuth/LoginCoordi") && "POST".equals(method)) ||
+                (path.equals("/apiAuth/LoginEstudiante") && "POST".equals(method)) ||
+                (path.equals("/apiAuth/RegisterEstudiante") && "POST".equals(method)) ||
+                //ENDPOINTS DE GENERALIDADES
                 (path.equals("/apiGeneralidades/getLogo") && "GET".equals(method)) ||
-                (path.equals("/apiGeneralidades/getLimiteHoras") && "GET".equals(method));
+                (path.equals("/apiGeneralidades/getLimiteHoras") && "GET".equals(method)) ||
+                //ENDPOINTS DE ESPECIALIDADES
+                (path.equals("/apiEspecialidades/getEspecialidades") && "GET".equals(method)) ||
+                (path.equals("/apiEspecialidades/cargarEspecialidades") && "GET".equals(method)) ||
+                (path.equals("/apiEspecialidades/getbyIDEspecialidades/{id}") && "GET".equals(method)) ||
+                //ENDPOINTS DE ROLES
+                (path.equals("/apiRoles/getAll") && "GET".equals(method)) ||
+                (path.equals("/apiRoles/getById/{id}") && "GET".equals(method));
     }
 }

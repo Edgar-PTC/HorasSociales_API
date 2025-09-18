@@ -1,11 +1,15 @@
 package API_SHMS.API_Expo.Controller;
 
-import API_SHMS.API_Expo.Entities.AdministradoresEntity;
 import API_SHMS.API_Expo.Entities.UsuariosEntity;
+import API_SHMS.API_Expo.Models.DTO.EstudiantesDTO;
+import API_SHMS.API_Expo.Models.DTO.HorasSocialesDTO;
 import API_SHMS.API_Expo.Models.DTO.UsuariosDTO;
 import API_SHMS.API_Expo.Services.AuthService;
+import API_SHMS.API_Expo.Services.EstudiantesService;
+import API_SHMS.API_Expo.Services.HorasSocialesService;
+import API_SHMS.API_Expo.Services.UsuariosService;
 import API_SHMS.API_Expo.Utils.JWTUtils;
-import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,18 +32,67 @@ public class AuthController {
     @Autowired
     private JWTUtils jwtUtils;
 
+    @Autowired
+    private UsuariosService serviceU;
+
+    @Autowired
+    private EstudiantesService serviceE;
+
+    @Autowired
+    private HorasSocialesService serviceH;
+
     @PostMapping("/LoginAdmin")
-    private ResponseEntity<String> LogIn(@Valid @RequestBody UsuariosDTO data, HttpServletResponse response){
+    private ResponseEntity<?> LogInAdmin(@Valid @RequestBody UsuariosDTO data, HttpServletResponse response){
         //1. Verificar que los datos no esten vacios
         if (data.getCorreo() == null || data.getCorreo().isBlank() || data.getContrasenia() == null || data.getContrasenia().isBlank()){
-            return ResponseEntity.status(401).body("Error: Credenciales imcompletas");
+            return ResponseEntity.status(401).body(Map.of("result", "Credenciales imcompletas"));
         }
         //2. Enviar los datos al metodo login en service
         if (service.LogInAdmin(data.getCorreo(), data.getContrasenia())){
             addTokenCookie(response, data.getCorreo());
-            return ResponseEntity.ok("Inicio de sesion exitoso");
+            UUID Id = service.GetIdAdminCoordi(data.getCorreo());
+            return ResponseEntity.ok(Map.of(
+                    "result", "Inicio de sesion exitoso",
+                    "id", Id
+            ));
         }
-        return ResponseEntity.status(401).body("Credenciales incorrectas");
+        return ResponseEntity.status(401).body(Map.of("result", "Credenciales incorrectas"));
+    }
+
+    @PostMapping("/LoginCoordi")
+    private ResponseEntity<?> LogInCoordi(@Valid @RequestBody UsuariosDTO data, HttpServletResponse response){
+        //1. Verificar que los datos no esten vacios
+        if (data.getCorreo() == null || data.getCorreo().isBlank() || data.getContrasenia() == null || data.getContrasenia().isBlank()){
+            return ResponseEntity.status(401).body(Map.of("result", "Credenciales imcompletas"));
+        }
+        //2. Enviar los datos al metodo login en service
+        if (service.LogInCoordi(data.getCorreo(), data.getContrasenia())){
+            addTokenCookie(response, data.getCorreo());
+            UUID Id = service.GetIdAdminCoordi(data.getCorreo());
+            return ResponseEntity.ok(Map.of(
+                    "result", "Inicio de sesion exitoso",
+                    "id", Id
+            ));
+        }
+        return ResponseEntity.status(401).body(Map.of("result", "Credenciales incorrectas"));
+    }
+
+    @PostMapping("/LoginEstudiante")
+    private ResponseEntity<?> LogInEstudiante(@Valid @RequestBody UsuariosDTO data, HttpServletResponse response){
+        //1. Verificar que los datos no esten vacios
+        if (data.getCorreo() == null || data.getCorreo().isBlank() || data.getContrasenia() == null || data.getContrasenia().isBlank()){
+            return ResponseEntity.status(401).body(Map.of("result", "Credenciales imcompletas"));
+        }
+        //2. Enviar los datos al metodo login en service
+        if (service.LogInAdmin(data.getCorreo(), data.getContrasenia())){
+            addTokenCookie(response, data.getCorreo());
+            Integer codigo = service.GetCodigoEstudiante(data.getCorreo());
+            return ResponseEntity.ok(Map.of(
+                    "result", "Inicio de sesion exitoso",
+                    "id", codigo
+            ));
+        }
+        return ResponseEntity.status(401).body(Map.of("result", "Credenciales incorrectas"));
     }
 
     /**
@@ -47,25 +100,34 @@ public class AuthController {
      * @param response
      * @param
      */
-    private void addTokenCookie(HttpServletResponse response, String correo) {
+    private String addTokenCookie(HttpServletResponse response, String correo) {
         // Obtener el usuario completo de la base de datos
-        Optional<AdministradoresEntity> userOpt = service.getByAdmin(correo);
+        Optional<UsuariosEntity> userOpt = service.getByUsuario(correo);
 
         if (userOpt.isPresent()) {
-            AdministradoresEntity user = userOpt.get();
+            UsuariosEntity user = userOpt.get();
             String token = jwtUtils.create(
                     String.valueOf(user.getId()),
-                    user.getUsuario().getCorreo(),
-                    user.getUsuario().getRol().getNombreRol() // ← Usar el nombre real del tipo
+                    user.getCorreo(),
+                    user.getRol().getNombreRol() // ← Usar el nombre real del tipo
             );
 
-            Cookie cookie = new Cookie("authToken", token);
-            cookie.setHttpOnly(true);
-            cookie.setSecure(true);
-            cookie.setPath("/");
-            cookie.setMaxAge(86400);
-            response.addCookie(cookie);
+            String cookieValue = String.format(
+                    "authToken=%s; " +
+                            "Path=/; " +
+                            "HttpOnly; " +
+                            "Secure=false; " +     // ← false para HTTP local
+                            "SameSite=Lax; " +
+                            "MaxAge=86400; ",
+                    token
+            );
+
+            response.addHeader("Set-Cookie", cookieValue);
+            response.addHeader("Access-Control-Expose-Headers", "Set-Cookie");
+
+            return token; // ← ¡RETORNAR el token!
         }
+        throw new RuntimeException("Usuario no encontrado");
     }
 
     @GetMapping("/me")
@@ -92,7 +154,7 @@ public class AuthController {
                 authorities = authentication.getAuthorities();
             }
 
-            Optional<AdministradoresEntity> userOpt = service.getByAdmin(username);
+            Optional<UsuariosEntity> userOpt = service.getByUsuario(username);
 
             if (userOpt.isEmpty()) {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND)
@@ -102,16 +164,14 @@ public class AuthController {
                         ));
             }
 
-            AdministradoresEntity user = userOpt.get();
+            UsuariosEntity user = userOpt.get();
 
             return ResponseEntity.ok(Map.of(
                     "authenticated", true,
                     "user", Map.of(
                             "id", user.getId(),
-                            "nombre", user.getNombre(),
-                            "apellido", user.getApellido(),
-                            "correo", user.getUsuario().getCorreo(),
-                            "rol", user.getUsuario().getRol().getNombreRol(),
+                            "correo", user.getCorreo(),
+                            "rol", user.getRol().getNombreRol(),
                             "authorities", authorities.stream()
                                     .map(GrantedAuthority::getAuthority)
                                     .collect(Collectors.toList())
@@ -119,12 +179,67 @@ public class AuthController {
             ));
 
         } catch (Exception e) {
-            //log.error("Error en /me endpoint: ", e);
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of(
                             "authenticated", false,
                             "message", "Error obteniendo datos de usuario"
                     ));
+        }
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<String> logout(HttpServletRequest request, HttpServletResponse response) {
+        // Crear cookie de expiración con SameSite=None
+        String cookieValue = "authToken=; Path=/; HttpOnly; Secure; SameSite=None; MaxAge=0;";
+
+        response.addHeader("Set-Cookie", cookieValue);
+        //response.addHeader("Access-Control-Allow-Credentials", "true"); <-- ESTO NO DEBEN AGREGARLO
+        response.addHeader("Access-Control-Expose-Headers", "Set-Cookie");
+
+        String origin = request.getHeader("Origin");
+        if (origin != null &&
+                (origin.contains("localhost") || origin.contains("herokuapp.com"))) {
+            response.setHeader("Access-Control-Allow-Origin", origin);
+        }
+        return ResponseEntity.ok()
+                .body("Logout exitoso");
+    }
+
+    @PostMapping("/RegisterEstudiante")
+    public ResponseEntity<?> RegistrarEatudiante(@Valid @RequestBody EstudiantesDTO json){
+        try{
+            UsuariosDTO jsonU = new UsuariosDTO();
+            jsonU.setCorreo(json.getCorreo_electronico());
+            jsonU.setContrasenia(json.getContrasenia());
+            jsonU.setId_rol(3);
+
+            UsuariosDTO dtoU = serviceU.crearUsuario(jsonU);
+            UUID idUsuario = dtoU.getId();
+
+            json.setUsuario(idUsuario);
+            EstudiantesDTO respuesta = serviceE.crearEstudiante(json);
+
+            HorasSocialesDTO horasSociales  = serviceH.crearHorasDeAlumno(json.getCodigo());
+
+            if (respuesta == null || horasSociales == null){
+                UsuariosDTO delete = serviceU.eliminarUsuario(idUsuario);
+                return ResponseEntity.badRequest().body(Map.of(
+                        "status", "Registro Fallido",
+                        "errorType", "VALIDATION_ERROR",
+                        "message", "Los datos del estudiante no pudieron ser insertados"
+                ));
+            }
+            return ResponseEntity.ok(Map.of(
+                    "status", "success",
+                    "data", respuesta
+            ));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
+                    "status", "error",
+                    "message", "Error no controlado al intentar Registrar un nuevo estudiante",
+                    "", e.toString(),
+                    "stackTrace", Arrays.toString(e.getStackTrace())
+            ));
         }
     }
 }

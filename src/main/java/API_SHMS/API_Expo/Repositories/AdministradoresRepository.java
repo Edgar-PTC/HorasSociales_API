@@ -33,8 +33,11 @@ public interface AdministradoresRepository extends JpaRepository<Administradores
     @Query("SELECT a FROM AdministradoresEntity a WHERE LOWER(a.nombre) LIKE LOWER(CONCAT('%', :nombre, '%'))")
     Page<AdministradoresEntity> findByNombre(@Param("nombre") String nombre, Pageable pagesble);
 
-    @Query("SELECT a FROM AdministradoresEntity a WHERE a.usuario.correo = :Correo AND a.usuario.rol.idRol = 1 AND a.estado_admin = :estado")
-    Optional<AdministradoresEntity> LogInAdmins(@Param("Correo") String Correo, @Param("estado") Boolean estado);
+    @Query("SELECT a FROM AdministradoresEntity a WHERE a.usuario.correo = :Correo AND a.usuario.rol.idRol = :Id_Rol AND a.estado_admin = :estado")
+    Optional<AdministradoresEntity> LogInAdmins(@Param("Correo") String Correo, @Param("Id_Rol") Integer Id_Rol, @Param("estado") Boolean estado);
+
+    @Query("SELECT a FROM AdministradoresEntity a WHERE a.usuario.correo = :Correo AND a.estado_admin = :estado")
+    AdministradoresEntity getIdCorreo(@Param("Correo") String Correo, @Param("estado") Boolean estado);
 
     @Modifying
     @Transactional

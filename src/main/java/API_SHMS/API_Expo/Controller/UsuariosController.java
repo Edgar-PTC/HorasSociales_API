@@ -47,15 +47,6 @@ public class UsuariosController {
         return service.buscarUsuariobyId(id);
     }
 
-    @GetMapping("/LogInCoordinadores/{correo}")
-    private List<UsuariosDTO> LoginCoordinadores(@PathVariable String correo) { return service.LogInCoordis(correo); }
-
-    @GetMapping("/LogInEstudiantes/{correo}")
-    private List<UsuariosDTO> LoginEstudiantes(@PathVariable String correo) { return service.LogInEstudiantes(correo); }
-
-    @GetMapping("/BuscarElUsuario/{correo}/{contra}")
-    private UsuariosDTO BuscarElUsuario(@PathVariable String correo, @PathVariable String contra){ return service.buscarElUsuario(correo, contra); }
-
     @PostMapping("/postUsuario")
     private ResponseEntity<?> agregarUsuario(@Valid @RequestBody UsuariosDTO json){
         try{
