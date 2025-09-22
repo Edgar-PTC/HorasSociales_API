@@ -24,7 +24,7 @@ public class UsuariosController {
     UsuariosService service;
 
     @GetMapping("/getUsuarios")
-    private ResponseEntity<Page<UsuariosDTO>> traerUsuarios(
+    public ResponseEntity<Page<UsuariosDTO>> traerUsuarios(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
     ){
@@ -43,12 +43,36 @@ public class UsuariosController {
     }
 
     @GetMapping("/getIdUsuarios/{id}")
-    private UsuariosDTO buscarUsuario(@PathVariable UUID id){
+    public UsuariosDTO buscarUsuario(@PathVariable UUID id){
         return service.buscarUsuariobyId(id);
     }
 
+    @GetMapping("/comprobarUsuario/{correo}")
+    public ResponseEntity<?> comprobarUsuario(@PathVariable String correo){
+        try{
+            boolean usuarioExiste = service.comprobarUsuario(correo);
+            if (!usuarioExiste){
+                return ResponseEntity.ok(Map.of(
+                        "status", "success",
+                        "message", "Usuario inexistente"
+                ));
+            }
+            return ResponseEntity.ok(Map.of(
+                    "status", "success",
+                    "message", "Usuario existente"
+            ));
+        }catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
+                    "status", "error",
+                    "message", "Error al intentar buscar un nuevo Usuario",
+                    "detail", e.toString(),
+                    "stackTrace", Arrays.toString(e.getStackTrace())
+            ));
+        }
+    }
+
     @PostMapping("/postUsuario")
-    private ResponseEntity<?> agregarUsuario(@Valid @RequestBody UsuariosDTO json){
+    public ResponseEntity<?> agregarUsuario(@Valid @RequestBody UsuariosDTO json){
         try{
             UsuariosDTO respuesta = service.crearUsuario(json);
             if (respuesta == null){

@@ -1,5 +1,6 @@
 package API_SHMS.API_Expo.Controller;
 
+import API_SHMS.API_Expo.Models.DTO.GeneralidadesDTO;
 import API_SHMS.API_Expo.Services.GeneralidadesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -7,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 
 @RestController
@@ -26,6 +28,11 @@ public class GeneralidadesController {
     public ResponseEntity<Map<String, Object>> obtenerLogo() {
         String logo = service.ObtenerLogo();
         return ResponseEntity.ok(Map.of("LogoRical", logo));
+    }
+
+    @GetMapping("/getAllGeneralidades")
+    public List<GeneralidadesDTO> obtenerTodasGeneralidades(){
+        return service.ObtenerTodos();
     }
 
     @PatchMapping("/ActualizarValor/{id}/{valor}")

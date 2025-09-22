@@ -47,8 +47,26 @@ public class EspecialidadController {
     }
 
     @GetMapping("/getbyIDEspecialidades/{id}")
-    public ResponseEntity<EspecialidadDTO> getById(@PathVariable Integer id) {
-        return ResponseEntity.ok(service.getById(id));
+    public ResponseEntity<?> getById(@PathVariable Integer id) {
+        try {
+            EspecialidadDTO respuesta = service.getById(id);
+            if (respuesta == null){
+                return ResponseEntity.badRequest().body(Map.of(
+                        "status", "failed"
+                ));
+            }
+            return ResponseEntity.ok(Map.of(
+                    "status", "success",
+                    "data", respuesta
+            ));
+        }catch (Exception e){
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
+                    "status", "error",
+                    "message", "Error al intentar encontrar una Especialidad",
+                    "detail", e.toString(),
+                    "stackTrace", Arrays.toString(e.getStackTrace())
+            ));
+        }
     }
 
     @PostMapping("/postEspecialidades")

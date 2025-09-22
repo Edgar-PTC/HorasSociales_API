@@ -45,6 +45,7 @@ public class SecurityConfig {
                         //ENDPOINTS DE GENERALIDADES
                         .requestMatchers(HttpMethod.GET,"/apiGeneralidades/getLogo").permitAll()
                         .requestMatchers(HttpMethod.GET,"/apiGeneralidades/getLimiteHoras").permitAll()
+                        .requestMatchers(HttpMethod.PATCH ,"/apiGeneralidades/getAllGeneralidades").permitAll()
                         .requestMatchers(HttpMethod.PATCH ,"/apiGeneralidades/ActualizarValor/{id}/{valor}").authenticated()
 
                         //ENDPOINTS DE ADMINISTRADORESCONTROLLER
@@ -179,6 +180,7 @@ public class SecurityConfig {
                         //ENDPOINTS DE USUARIOSCONTROLLER
                         .requestMatchers(HttpMethod.GET , "/apiUsuarios/getUsuarios").authenticated()
                         .requestMatchers(HttpMethod.GET , "/apiUsuarios/getIdUsuarios/{id}").authenticated()
+                        .requestMatchers(HttpMethod.GET , "/apiUsuarios/comprobarUsuario/{correo}").permitAll()
                         .requestMatchers(HttpMethod.POST , "/apiUsuarios/postUsuario").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.PUT , "/apiUsuarios/putUsuarios/{id}").authenticated()
                         .requestMatchers(HttpMethod.DELETE , "/apiUsuarios/deleteEstudiante/{id}").authenticated()

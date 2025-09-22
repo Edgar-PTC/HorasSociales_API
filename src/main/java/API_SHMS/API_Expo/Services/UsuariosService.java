@@ -4,10 +4,7 @@ import API_SHMS.API_Expo.Config.Argon2Password;
 import API_SHMS.API_Expo.Entities.RolesEntity;
 import API_SHMS.API_Expo.Entities.UsuariosEntity;
 import API_SHMS.API_Expo.Exceptions.Roles.ExceptionRolNoEncontrado;
-import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionActualizarUsuario;
-import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionAgregarUsuarios;
-import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionUsuarioNoEncontrado;
-import API_SHMS.API_Expo.Exceptions.Usuarios.ExceptionUsuariosCamposNoValidos;
+import API_SHMS.API_Expo.Exceptions.Usuarios.*;
 import API_SHMS.API_Expo.Models.DTO.UsuariosDTO;
 import API_SHMS.API_Expo.Repositories.RolesRepository;
 import API_SHMS.API_Expo.Repositories.UsuariosRepository;
@@ -19,9 +16,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -71,6 +67,19 @@ public class UsuariosService {
     public UsuariosDTO buscarUsuariobyId(UUID id) {
         UsuariosEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionUsuarioNoEncontrado("No se encontro el usuario con el ID proporcionado"));
         return convertirUsuariosADTO(entity);
+    }
+
+    public Boolean comprobarUsuario(String correo) {
+        try{
+            Optional<UsuariosEntity> respuesta = repo.BuscarUsuario(correo);
+            if (respuesta.isEmpty()){
+                return false;
+            }
+            return true;
+        } catch (Exception e) {
+            log.error("Hubieron problemas intentando buscar un usuario" + e.getMessage());
+            throw new ExceptionBuscandoUsuario("Hubieron problemas intentando buscar un usuario con el correo enviado");
+        }
     }
 
     public UsuariosDTO crearUsuario(@Valid UsuariosDTO json) {
