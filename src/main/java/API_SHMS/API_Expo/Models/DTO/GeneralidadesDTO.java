@@ -13,7 +13,6 @@ public class GeneralidadesDTO {
 
     private Integer id;
 
-    @NotNull(message = "El nombre del campo no puede quedar vacio")
     private String nombre;
 
     @NotNull(message = "El valor del campo no puede quedar vacio")

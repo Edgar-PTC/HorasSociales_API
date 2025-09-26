@@ -22,9 +22,6 @@ public class HorasSocialesEntity {
     @Column(name = "NUMERO_HORAS", nullable = false)
     private Integer horas;
 
-    @Column(name = "PORCENTAJE_HORAS", nullable = false, columnDefinition = "NUMBER(5,2)")
-    private BigDecimal porcentaje;
-
     @OneToOne
     @JoinColumn(name = "CODIGO_ESTUDIANTE", columnDefinition = "RAW(16)", nullable = false)
     private EstudiantesEntity estudiante;

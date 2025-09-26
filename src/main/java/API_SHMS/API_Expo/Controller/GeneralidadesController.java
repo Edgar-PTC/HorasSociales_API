@@ -2,6 +2,7 @@ package API_SHMS.API_Expo.Controller;
 
 import API_SHMS.API_Expo.Models.DTO.GeneralidadesDTO;
 import API_SHMS.API_Expo.Services.GeneralidadesService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -35,9 +36,11 @@ public class GeneralidadesController {
         return service.ObtenerTodos();
     }
 
-    @PatchMapping("/ActualizarValor/{id}/{valor}")
-    public ResponseEntity<?> ActualizarValores(@PathVariable Integer id, @PathVariable String valor){
+    @PatchMapping("/ActualizarValor")
+    public ResponseEntity<?> ActualizarValores(@Valid @RequestBody GeneralidadesDTO json){
         try{
+            Integer id = json.getId();
+            String valor = json.getValor();
             Boolean respuesta = service.ActualizarValores(id, valor);
             if (!respuesta){
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of(

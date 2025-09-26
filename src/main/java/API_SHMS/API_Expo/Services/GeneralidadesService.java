@@ -8,6 +8,7 @@ import API_SHMS.API_Expo.Exceptions.Generalidades.ExceptionGeneralidadesGetLogo;
 import API_SHMS.API_Expo.Exceptions.Generalidades.ExceptionGeneralidadesUpdateFallida;
 import API_SHMS.API_Expo.Models.DTO.GeneralidadesDTO;
 import API_SHMS.API_Expo.Repositories.GeneralidadesRepository;
+import jakarta.transaction.Transactional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -66,6 +67,7 @@ public class GeneralidadesService {
                 .collect(Collectors.toList());
     }
 
+    @Transactional
     public Boolean ActualizarValores(Integer id, String valor) {
         if (id == null){
             throw new ExceptionGeneralidadesCamposNoValidos("No se pudo realizar la actualizacion porque no se envio ningun id");
