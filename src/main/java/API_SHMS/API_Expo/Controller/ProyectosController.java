@@ -22,10 +22,11 @@ public class ProyectosController {
     @Autowired
     private ProyectosService service;
 
-    @GetMapping("/getProyectosActivos")
-    public ResponseEntity<Page<ProyectosDTO>> traerProyectosActivos(
+    @GetMapping("/getByNombre/{nombre}")
+    public ResponseEntity<Page<ProyectosDTO>> buscarProyectoPorNombre(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "5") int size
+            @RequestParam(defaultValue = "5") int size,
+            @PathVariable String nombre
     ){
         if (size <= 0 || size > 50){
             ResponseEntity.badRequest().body(Map.of(
@@ -34,8 +35,7 @@ public class ProyectosController {
             ));
             return ResponseEntity.ok(null);
         }
-        Page<ProyectosDTO> proyectos = service.getAllProyectosActivos(page, size);
-
+        Page<ProyectosDTO> proyectos = service.getByNombre(page, size, nombre);
         if (proyectos == null){
             ResponseEntity.badRequest().body(Map.of(
                     "status", "Error al obtener los proyectos"

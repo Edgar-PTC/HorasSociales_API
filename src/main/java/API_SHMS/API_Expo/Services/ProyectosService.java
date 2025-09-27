@@ -58,9 +58,9 @@ public class ProyectosService {
         return proyectos.map(this::ConvertirProyectosADTO);
     }
 
-    public Page<ProyectosDTO> getAllProyectosActivos(int page, int size) {
+    public Page<ProyectosDTO> getByNombre(int page, int size, String nombre) {
         Pageable pageable = PageRequest.of(page, size);
-        Page<ProyectosEntity> proyectos = repo.findAllActives(true, pageable);
+        Page<ProyectosEntity> proyectos = repo.findByNombre(nombre, pageable);
         return proyectos.map(this::ConvertirProyectosADTO);
     }
 

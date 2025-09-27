@@ -15,8 +15,8 @@ import java.util.UUID;
 public interface ProyectosRepository extends JpaRepository<ProyectosEntity, UUID> {
     Page<ProyectosEntity> findAll(Pageable pageable);
 
-    @Query("SELECT p FROM ProyectosEntity p WHERE p.vigencia = :vigencia")
-    Page<ProyectosEntity> findAllActives(@Param("vigencia") Boolean vigencia, Pageable pageable);
+    @Query("SELECT p FROM ProyectosEntity p WHERE LOWER(p.nombre) LIKE LOWER(CONCAT('%', :nombre, '%'))")
+    Page<ProyectosEntity> findByNombre(@Param("nombre") String nombre, Pageable pageable);
 
     @Query("SELECT p FROM ProyectosEntity p WHERE p.vigencia = :vigencia")
     List<ProyectosEntity> findAllActives(@Param("vigencia") Boolean vigencia);
