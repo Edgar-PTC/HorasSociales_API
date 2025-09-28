@@ -44,18 +44,21 @@ public class AuthController {
     @PostMapping("/LoginAdmin")
     private ResponseEntity<?> LogInAdmin(@Valid @RequestBody UsuariosDTO data, HttpServletResponse response){
         //1. Verificar que los datos no esten vacios
+        System.out.println("Intentando login para: " + data.getCorreo());
         if (data.getCorreo() == null || data.getCorreo().isBlank() || data.getContrasenia() == null || data.getContrasenia().isBlank()){
             return ResponseEntity.status(401).body(Map.of("result", "Credenciales imcompletas"));
         }
         //2. Enviar los datos al metodo login en service
         if (service.LogInAdmin(data.getCorreo(), data.getContrasenia())){
-            addTokenCookie(response, data.getCorreo());
+            System.out.println("Login exitoso, creando cookie...");
             UUID Id = service.GetIdAdminCoordi(data.getCorreo());
+            addTokenCookie(response, data.getCorreo());
             return ResponseEntity.ok(Map.of(
                     "result", "Inicio de sesion exitoso",
                     "id", Id
             ));
         }
+        System.out.println("Credenciales incorrectas");
         return ResponseEntity.status(401).body(Map.of("result", "Credenciales incorrectas"));
     }
 
