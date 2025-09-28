@@ -141,6 +141,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET ,"/apiProyectos/cargarProyectos").authenticated()
                         .requestMatchers(HttpMethod.POST ,"/apiProyectos/postProyectos").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.PUT ,"/apiProyectos/putProyectos/{id}").hasAuthority("ROLE_Administrador")
+                        .requestMatchers(HttpMethod.PATCH ,"/apiProyectos/DesactivarProyecto/{id}").hasAuthority("ROLE_Administrador")
+                        .requestMatchers(HttpMethod.PATCH ,"/apiProyectos/ActivarProyecto/{id}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.DELETE ,"/apiProyectos/deleteProyectos/{id}").hasAuthority("ROLE_Administrador")
 
                         //ENDPOINTS DE ROLESCONTROLLER

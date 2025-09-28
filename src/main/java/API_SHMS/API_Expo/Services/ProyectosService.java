@@ -1,10 +1,12 @@
 package API_SHMS.API_Expo.Services;
 
 import API_SHMS.API_Expo.Entities.ProyectosEntity;
+import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionDeshabilitarProyecto;
 import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionProyectoNoCreado;
 import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionProyectoNoEncontrado;
 import API_SHMS.API_Expo.Models.DTO.ProyectosDTO;
 import API_SHMS.API_Expo.Repositories.ProyectosRepository;
+import API_SHMS.API_Expo.Repositories.ServicioVigenteRepository;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,6 +25,9 @@ public class ProyectosService {
 
     @Autowired
     private ProyectosRepository repo;
+
+    @Autowired
+    private ServicioVigenteRepository repoServicios;
 
     private ProyectosDTO ConvertirProyectosADTO(ProyectosEntity entity){
         ProyectosDTO dto = new ProyectosDTO();
@@ -88,6 +93,45 @@ public class ProyectosService {
         } catch (Exception e){
             log.error("Error al registrar el nuevo proyecto: " + e.getMessage());
             throw new ExceptionProyectoNoCreado("Error al registrar el nuevo proyecto");
+        }
+    }
+
+    public Boolean DisabledProyectos(UUID id, Boolean vigencia) {
+        if (id == null){
+            throw new ExceptionProyectoNoEncontrado("No se pudo realizar la actualizacion porque no se envio ningun id valido");
+        }
+        try {
+            Boolean exist = repo.existsById(id);
+            if (!exist){
+                log.error("El id enviado no pertenece a ningun proyecto existente");
+                return false;
+            }
+            if (vigencia == true){
+                int deshabilitar = repo.DeshabilitarProyecto(id, vigencia);
+                if (deshabilitar == 0) {
+                    log.error("No se actualizo el registro");
+                    return false;
+                }else {
+                    return true;
+                }
+            }else {
+                int deshabilitar = repo.DeshabilitarProyecto(id, vigencia);
+                if (deshabilitar == 0) {
+                    log.error("No se actualizo el registro");
+                    return false;
+                }else {
+                    int deshabilitarServicios = repoServicios.DeshabilitarServicios(id);
+                    if (deshabilitarServicios == 0) {
+                        log.error("No se actualizo el registro");
+                        return false;
+                    }else {
+                        return true;
+                    }
+                }
+            }
+        } catch (Exception e) {
+            log.error("Hubieron problemas intentando actualizar" + e.getMessage());
+            throw new ExceptionDeshabilitarProyecto("Hubieron problemas intentando deshabilitar un proyecto existente");
         }
     }
 
