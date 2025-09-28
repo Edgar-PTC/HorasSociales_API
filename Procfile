@@ -1,1 +1,1 @@
-web: java $JAVA_OPTS -jar target/SHMS_API-0.0.1-SNAPSHOT.war
+web: java $JAVA_OPTS -jar target/API_Expo-0.0.1-SNAPSHOT.war
