@@ -58,4 +58,28 @@ public class CorsConfig {
         source.registerCorsConfiguration("/**", config);
         return new CorsFilter(source);
     }
+
+    // También crea el CorsConfigurationSource para SecurityConfig
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration configuration = new CorsConfiguration();
+        configuration.setAllowCredentials(true);
+        configuration.addAllowedOrigin("http://localhost:3000");
+        configuration.addAllowedOrigin("http://localhost:8080");
+        configuration.addAllowedOrigin("http://localhost:4200");
+        configuration.addAllowedOrigin("https://localhost");
+        configuration.addAllowedOrigin("http://localhost");
+        configuration.addAllowedOrigin("https://*.herokuapp.com");
+        configuration.addAllowedOrigin("https://learn-api-steel.vercel.app/");
+        configuration.addAllowedMethod("*");
+        configuration.addAllowedHeader("*");
+
+        configuration.addExposedHeader("Set-Cookie");
+        configuration.addExposedHeader("Cookie");
+        configuration.addExposedHeader("Authorization");
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", configuration);
+        return source;
+    }
 }
