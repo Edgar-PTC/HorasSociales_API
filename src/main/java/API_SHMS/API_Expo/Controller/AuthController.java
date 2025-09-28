@@ -129,7 +129,6 @@ public class AuthController {
             response.addHeader("Set-Cookie", cookieValue);
             response.addHeader("Access-Control-Expose-Headers", "Set-Cookie");
         }
-        throw new RuntimeException("Usuario no encontrado");
     }
 
     @GetMapping("/me")
