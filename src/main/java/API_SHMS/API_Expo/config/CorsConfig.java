@@ -23,7 +23,11 @@ public class CorsConfig {
         config.addAllowedOrigin("http://localhost:3000"); // React
         config.addAllowedOrigin("http://localhost:8080"); // Vue
         config.addAllowedOrigin("http://localhost:4200"); // Angular
+        config.addAllowedOrigin("http://127.0.0.1");        // ← AGREGAR
+        config.addAllowedOrigin("http://127.0.0.1:3000");   // ← AGREGAR
+        config.addAllowedOrigin("http://192.168.1.*");
         config.addAllowedOrigin("https://learn-api-steel.vercel.app/"); // Para permitir un origen sin importar la atenticacion
+        config.addAllowedOrigin("https://shmsapi-9871bf53b299.herokuapp.com");
 
         // Métodos permitidos
         config.addAllowedMethod("GET");
@@ -53,29 +57,5 @@ public class CorsConfig {
 
         source.registerCorsConfiguration("/**", config);
         return new CorsFilter(source);
-    }
-
-    // También crea el CorsConfigurationSource para SecurityConfig
-    @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowCredentials(true);
-        configuration.addAllowedOrigin("http://localhost:3000");
-        configuration.addAllowedOrigin("http://localhost:8080");
-        configuration.addAllowedOrigin("http://localhost:4200");
-        configuration.addAllowedOrigin("https://localhost");
-        configuration.addAllowedOrigin("http://localhost");
-        configuration.addAllowedOrigin("https://*.herokuapp.com");
-        configuration.addAllowedOrigin("https://learn-api-steel.vercel.app/");
-        configuration.addAllowedMethod("*");
-        configuration.addAllowedHeader("*");
-
-        configuration.addExposedHeader("Set-Cookie");
-        configuration.addExposedHeader("Cookie");
-        configuration.addExposedHeader("Authorization");
-
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", configuration);
-        return source;
     }
 }
