@@ -84,7 +84,7 @@ public class AuthController {
             return ResponseEntity.status(401).body(Map.of("result", "Credenciales imcompletas"));
         }
         //2. Enviar los datos al metodo login en service
-        if (service.LogInAdmin(data.getCorreo(), data.getContrasenia())){
+        if (service.LogInEstudiante(data.getCorreo(), data.getContrasenia())){
             addTokenCookie(response, data.getCorreo());
             Integer codigo = service.GetCodigoEstudiante(data.getCorreo());
             return ResponseEntity.ok(Map.of(
@@ -100,7 +100,7 @@ public class AuthController {
      * @param response
      * @param
      */
-    private String addTokenCookie(HttpServletResponse response, String correo) {
+    private void addTokenCookie(HttpServletResponse response, String correo) {
         // Obtener el usuario completo de la base de datos
         Optional<UsuariosEntity> userOpt = service.getByUsuario(correo);
 
@@ -116,16 +116,15 @@ public class AuthController {
                     "authToken=%s; " +
                             "Path=/; " +
                             "HttpOnly; " +
-                            "Secure=false; " +     // ← false para HTTP local
-                            "SameSite=Lax; " +
-                            "MaxAge=86400; ",
+                            "Secure; " +     // ← false para HTTP local
+                            "SameSite=None; " +
+                            "MaxAge=86400; " +
+                            "Domain=shmsapi-9871bf53b299.herokuapp.com",
                     token
             );
 
             response.addHeader("Set-Cookie", cookieValue);
             response.addHeader("Access-Control-Expose-Headers", "Set-Cookie");
-
-            return token; // ← ¡RETORNAR el token!
         }
         throw new RuntimeException("Usuario no encontrado");
     }
