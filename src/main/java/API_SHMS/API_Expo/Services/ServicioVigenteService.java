@@ -122,6 +122,9 @@ public class ServicioVigenteService {
         json.setNombre_estudiante(entity.getEstudiante().getNombre());
         json.setApellido_estudiante(entity.getEstudiante().getApellido());
         json.setEstado(entity.getEstado());
+        json.setEspecialidad(entity.getEstudiante().getEspecialidad().getNombre());
+        json.setFoto_perfil(entity.getEstudiante().getFoto());
+        json.setProyecto_icono(entity.getProyecto().getIcono());
         return json;
     }
 

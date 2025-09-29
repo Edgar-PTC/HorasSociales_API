@@ -16,12 +16,18 @@ public class ServicioVigenteDTO {
 
     private String proyecto_nombre;
 
+    private String proyecto_icono;
+
     @NotNull(message = "No puede hacer falta el codigo del estudiante")
     private Integer estudianteId;
 
     private String nombre_estudiante;
 
     private String apellido_estudiante;
+
+    private String foto_perfil;
+
+    private String especialidad;
 
     @NotNull(message = "No puede faltar el estado del servicio del estudiante")
     private Boolean estado;
