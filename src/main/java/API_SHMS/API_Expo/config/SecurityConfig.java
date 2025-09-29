@@ -58,6 +58,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST ,"/apiAdministradores/postAdmin").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
                         .requestMatchers(HttpMethod.PUT ,"/apiAdministradores/putAdministrador/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
                         .requestMatchers(HttpMethod.PATCH ,"/apiAdministradores/DeshabilitarAdmin/{id}").hasAuthority("ROLE_Administrador")
+                        .requestMatchers(HttpMethod.PATCH ,"/apiAdministradores/HabilitarAdmin/{id}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.DELETE ,"/apiAdministradores/deleteAdmin/{id}").hasAuthority("ROLE_Administrador")
 
                         //ENDPOINTS DE CALENDARIOCONTROLLER
@@ -157,6 +158,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET ,"/apiServiciosVigentes/getServicioByProyecto/{proyecto}").authenticated()
                         .requestMatchers(HttpMethod.GET ,"/apiServiciosVigentes/getServicioByNombre/{codigo}").authenticated()
                         .requestMatchers(HttpMethod.GET ,"/apiServiciosVigentes/getByIDServicios/{id}").authenticated()
+                        .requestMatchers(HttpMethod.GET ,"/apiServiciosVigentes/ContarServicios/{idProyecto}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
                         .requestMatchers(HttpMethod.POST ,"/apiServiciosVigentes/postServicios").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.PUT ,"/apiServiciosVigentes/putServicios/{id}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.DELETE ,"/apiServiciosVigentes/deleteServicios/{id}").hasAuthority("ROLE_Administrador")
