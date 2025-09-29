@@ -74,7 +74,7 @@ public class ServicioVigenteController {
     public ServicioVigenteDTO buscarServicio(@PathVariable UUID id) { return service.getById(id); }
 
     @GetMapping("/ContarServicios/{idProyecto}")
-    public ResponseEntity<?> countServicio(@RequestParam UUID idProyecto) {
+    public ResponseEntity<?> countServicio(@PathVariable UUID idProyecto) {
         try{
             long respuesta = service.ContarServicios(idProyecto);
             return ResponseEntity.ok(Map.of(
