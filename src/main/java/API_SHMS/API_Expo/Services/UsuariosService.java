@@ -1,6 +1,6 @@
 package API_SHMS.API_Expo.Services;
 
-import API_SHMS.API_Expo.Config.Argon2Password;
+import API_SHMS.API_Expo.config.Argon2Password;
 import API_SHMS.API_Expo.Entities.RolesEntity;
 import API_SHMS.API_Expo.Entities.UsuariosEntity;
 import API_SHMS.API_Expo.Exceptions.Roles.ExceptionRolNoEncontrado;

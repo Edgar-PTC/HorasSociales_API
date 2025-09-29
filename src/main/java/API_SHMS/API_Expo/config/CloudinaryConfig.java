@@ -1,7 +1,6 @@
-package API_SHMS.API_Expo.Config;
+package API_SHMS.API_Expo.config;
 
 import com.cloudinary.Cloudinary;
-import io.github.cdimascio.dotenv.Dotenv;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 

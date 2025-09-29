@@ -1,12 +1,9 @@
 package API_SHMS.API_Expo.Services;
 
-import API_SHMS.API_Expo.Config.Argon2Password;
+import API_SHMS.API_Expo.config.Argon2Password;
 import API_SHMS.API_Expo.Entities.AdministradoresEntity;
 import API_SHMS.API_Expo.Entities.EstudiantesEntity;
 import API_SHMS.API_Expo.Entities.UsuariosEntity;
-import API_SHMS.API_Expo.Exceptions.Administradores.ExceptionAdministradorNoEncontrado;
-import API_SHMS.API_Expo.Exceptions.Estudiantes.ExceptionCamposFiltradosIncompletos;
-import API_SHMS.API_Expo.Models.DTO.AdministradoresDTO;
 import API_SHMS.API_Expo.Repositories.AdministradoresRepository;
 import API_SHMS.API_Expo.Repositories.EstudiantesRepository;
 import API_SHMS.API_Expo.Repositories.UsuariosRepository;

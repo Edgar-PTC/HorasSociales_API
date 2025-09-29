@@ -1,4 +1,4 @@
-package API_SHMS.API_Expo.Config;
+package API_SHMS.API_Expo.config;
 
 import API_SHMS.API_Expo.Utils.JWTUtils;
 import API_SHMS.API_Expo.Utils.JwtCookieAuthFilter;

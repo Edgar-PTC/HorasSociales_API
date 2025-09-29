@@ -1,4 +1,4 @@
-package API_SHMS.API_Expo.Config;
+package API_SHMS.API_Expo.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -70,7 +70,8 @@ public class CorsConfig {
         configuration.addAllowedOrigin("https://localhost");
         configuration.addAllowedOrigin("http://localhost");
         configuration.addAllowedOrigin("https://*.herokuapp.com");
-        configuration.addAllowedOrigin("https://learn-api-steel.vercel.app/");
+        //Agregando el origin de vercel de nuestro proyecto
+        configuration.addAllowedOrigin("https://shms-web.vercel.app/");
         configuration.addAllowedMethod("*");
         configuration.addAllowedHeader("*");
 
