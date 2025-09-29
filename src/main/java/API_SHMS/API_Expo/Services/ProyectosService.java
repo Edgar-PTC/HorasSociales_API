@@ -121,12 +121,7 @@ public class ProyectosService {
                     return false;
                 }else {
                     int deshabilitarServicios = repoServicios.DeshabilitarServicios(id);
-                    if (deshabilitarServicios == 0) {
-                        log.error("No se actualizo el registro");
-                        return false;
-                    }else {
-                        return true;
-                    }
+                    return true;
                 }
             }
         } catch (Exception e) {
