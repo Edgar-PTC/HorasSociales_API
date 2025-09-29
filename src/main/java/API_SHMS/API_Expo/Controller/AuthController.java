@@ -207,7 +207,7 @@ public class AuthController {
     }
 
     @PostMapping("/RegisterEstudiante")
-    public ResponseEntity<?> RegistrarEatudiante(@Valid @RequestBody EstudiantesDTO json){
+    public ResponseEntity<?> RegistrarEstudiante(@RequestBody EstudiantesDTO json){
         try{
             UsuariosDTO jsonU = new UsuariosDTO();
             jsonU.setCorreo(json.getCorreo_electronico());
