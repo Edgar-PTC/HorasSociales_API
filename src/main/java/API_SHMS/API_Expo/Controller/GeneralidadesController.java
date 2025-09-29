@@ -31,6 +31,12 @@ public class GeneralidadesController {
         return ResponseEntity.ok(Map.of("LogoRical", logo));
     }
 
+    @GetMapping("/getIcono")
+    public ResponseEntity<Map<String, Object>> obtenerIcono() {
+        String logo = service.ObtenerIcono();
+        return ResponseEntity.ok(Map.of("IconoRical", logo));
+    }
+
     @GetMapping("/getAllGeneralidades")
     public List<GeneralidadesDTO> obtenerTodasGeneralidades(){
         return service.ObtenerTodos();

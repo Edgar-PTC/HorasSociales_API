@@ -60,6 +60,16 @@ public class GeneralidadesService {
         }
     }
 
+    public String ObtenerIcono(){
+        try{
+            Optional<GeneralidadesEntity> entity = repo.findById(3);
+            return entity.get().getValor();
+        } catch (Exception e) {
+            log.error("Hubieron problemas intentando obtener el valor", e.getMessage());
+            throw new ExceptionGeneralidadesGetLogo("Hubieron problemas intentando obtener el valor del Logo");
+        }
+    }
+
     public List<GeneralidadesDTO> ObtenerTodos() {
         List<GeneralidadesEntity> entity = repo.findAll();
         return entity.stream()

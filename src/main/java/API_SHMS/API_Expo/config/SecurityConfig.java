@@ -44,7 +44,8 @@ public class SecurityConfig {
                         //ENDPOINTS DE GENERALIDADES
                         .requestMatchers(HttpMethod.GET,"/apiGeneralidades/getLogo").permitAll()
                         .requestMatchers(HttpMethod.GET,"/apiGeneralidades/getLimiteHoras").permitAll()
-                        .requestMatchers(HttpMethod.GET,"/apiGeneralidades/getAllGeneralidades").permitAll()
+                        .requestMatchers(HttpMethod.GET,"/apiGeneralidades/getIcono").permitAll()
+                        .requestMatchers(HttpMethod.GET,"/apiGeneralidades/getAllGeneralidades").authenticated()
                         .requestMatchers(HttpMethod.PATCH ,"/apiGeneralidades/ActualizarValor").hasAuthority("ROLE_Administrador")
 
                         //ENDPOINTS DE ADMINISTRADORESCONTROLLER
