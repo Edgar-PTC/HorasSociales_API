@@ -26,7 +26,7 @@ public class CorsConfig {
         config.addAllowedOrigin("http://127.0.0.1");        // ← AGREGAR
         config.addAllowedOrigin("http://127.0.0.1:3000");   // ← AGREGAR
         config.addAllowedOrigin("http://192.168.1.*");
-        config.addAllowedOrigin("https://shms-web.vercel.app/"); // Para permitir un origen sin importar la atenticacion
+        config.addAllowedOrigin("https://shms-web.vercel.app"); // Para permitir un origen sin importar la atenticacion
         config.addAllowedOrigin("https://shmsapi-9871bf53b299.herokuapp.com");
 
         // Métodos permitidos
@@ -71,7 +71,7 @@ public class CorsConfig {
         configuration.addAllowedOrigin("http://localhost");
         configuration.addAllowedOrigin("https://*.herokuapp.com");
         //Agregando el origin de vercel de nuestro proyecto
-        configuration.addAllowedOrigin("https://shms-web.vercel.app/");
+        configuration.addAllowedOrigin("https://shms-web.vercel.app");
         configuration.addAllowedMethod("*");
         configuration.addAllowedHeader("*");
 
