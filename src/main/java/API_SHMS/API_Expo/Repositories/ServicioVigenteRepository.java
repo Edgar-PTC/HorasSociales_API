@@ -30,4 +30,9 @@ public interface ServicioVigenteRepository extends JpaRepository<ServicioVigente
     @Transactional
     @Query("UPDATE ServicioVigenteEntity s SET s.estado = false WHERE s.proyecto.id = :idProyecto")
     int DeshabilitarServicios(@Param("idProyecto") UUID idProyecto);
+
+    @Modifying
+    @Transactional
+    @Query("UPDATE ServicioVigenteEntity s SET s.estado = false WHERE s.estudiante.codigo = :idEstudiante")
+    int DeshabilitarServicios(@Param("idEstudiante") Integer idEstudiante);
 }

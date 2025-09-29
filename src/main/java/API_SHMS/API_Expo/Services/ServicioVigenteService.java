@@ -95,6 +95,8 @@ public class ServicioVigenteService {
             throw new ExceptionServiciosCamposNoValidos("Los campos enviados no son validos o estan vacios");
         }
         try{
+            Integer codigo = dto.getEstudianteId();
+            int deshabilitarServicios = repository.DeshabilitarServicios(codigo);
             ServicioVigenteEntity entity = toEntity(dto);
             ServicioVigenteEntity savedEntity = repository.save(entity);
             return toDto(savedEntity);
