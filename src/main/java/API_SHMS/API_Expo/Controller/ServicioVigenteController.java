@@ -73,6 +73,24 @@ public class ServicioVigenteController {
     @GetMapping("/getByIDServicios/{id}")
     public ServicioVigenteDTO buscarServicio(@PathVariable UUID id) { return service.getById(id); }
 
+    @GetMapping("/ContarServicios/{idProyecto}")
+    public ResponseEntity<?> countServicio(@RequestParam UUID idProyecto) {
+        try{
+            long respuesta = service.ContarServicios(idProyecto);
+            return ResponseEntity.ok(Map.of(
+                    "status", "success",
+                    "data", respuesta
+            ));
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(Map.of(
+                    "status", "error",
+                    "message", "Error al intentar contar los Servicios Vigentes",
+                    "detail", e.toString(),
+                    "stackTrace", Arrays.toString(e.getStackTrace())
+            ));
+        }
+    }
+
     @PostMapping("/postServicios")
     public ResponseEntity<?> createServicio(@Valid @RequestBody ServicioVigenteDTO dto) {
         try{

@@ -23,6 +23,9 @@ public interface ServicioVigenteRepository extends JpaRepository<ServicioVigente
     @Query("SELECT s FROM ServicioVigenteEntity s WHERE s.estado = true AND s.proyecto.id = :proyecto")
     Page<ServicioVigenteEntity> findByProyecto(@Param("estado") Boolean estado, @Param("proyecto") UUID proyecto, Pageable pageable);
 
+    @Query("SELECT COUNT(s) FROM ServicioVigenteEntity s WHERE s.proyecto.id = :idProyecto")
+    long contarServiciosProyecto(@Param("idProyecto") UUID idProyecto);
+
     @Modifying
     @Transactional
     @Query("UPDATE ServicioVigenteEntity s SET s.estado = false WHERE s.proyecto.id = :idProyecto")

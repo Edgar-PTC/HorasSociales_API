@@ -166,7 +166,30 @@ public class AdministradoresService {
                 log.error("El id enviado no pertenece a ningun administrador existented");
                 return false;
             }
-            int deshabilitar = repo.DeshabilitarAdmin(id);
+            int deshabilitar = repo.DeshabilitarAdmin(id, false);
+            if (deshabilitar == 0) {
+                log.error("No se actualizo el registro");
+                return false;
+            }else {
+                return true;
+            }
+        } catch (Exception e) {
+            log.error("Hubieron problemas intentando actualizar" + e.getMessage());
+            throw new ExceptionAdministradoresUpdateFallida("Hubieron problemas intentando deshabilitar un administrador existente");
+        }
+    }
+
+    public Boolean HabilitarAdministrador(UUID id) {
+        if (id == null){
+            throw new ExceptionAdministradoresCamposNoValidos("No se pudo realizar la actualizacion porque no se envio ningun id");
+        }
+        try {
+            Boolean exist = repo.existsById(id);
+            if (!exist){
+                log.error("El id enviado no pertenece a ningun administrador existented");
+                return false;
+            }
+            int deshabilitar = repo.DeshabilitarAdmin(id, true);
             if (deshabilitar == 0) {
                 log.error("No se actualizo el registro");
                 return false;

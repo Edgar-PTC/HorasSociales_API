@@ -75,6 +75,21 @@ public class ServicioVigenteService {
         return respuesta.map(this::toDto);
     }
 
+    public long ContarServicios(UUID id){
+        if(id == null){
+            throw new ExceptionServiciosCamposNoValidos("Los campos enviados no son validos o estan vacios");
+        }
+        try{
+            if (buscarProyecto(id) == null){
+                throw new ExceptionProyectoNoEncontrado("No se encontro el proyecto con el id proporcionado");
+            }
+            return repository.contarServiciosProyecto(id);
+        } catch (Exception e) {
+            log.error("Hubo un error intentando contar los servicios vigentes" + e.getMessage());
+            throw new ExceptionServiciosInsertar("Hubieron problemas al intentar contar cuantos servicios vigentes del proyecto hay");
+        }
+    }
+
     public ServicioVigenteDTO create(ServicioVigenteDTO dto) {
         if(dto == null || dto.getEstado() == null || dto.getEstudianteId() == null || dto.getProyectoId() == null || !dto.getEstado()){
             throw new ExceptionServiciosCamposNoValidos("Los campos enviados no son validos o estan vacios");
