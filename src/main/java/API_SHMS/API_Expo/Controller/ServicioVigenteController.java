@@ -41,7 +41,7 @@ public class ServicioVigenteController {
         return ResponseEntity.ok(respuesta);
     }
 
-    @GetMapping("/getServicioByProyecto/{proyecto}")
+    @GetMapping("/getServicioByProyecto/{idProyecto}")
     public ResponseEntity<Page<ServicioVigenteDTO>> EncontrarPorProyectos(
             @PathVariable UUID idProyecto,
             @RequestParam(defaultValue = "0") int page,
