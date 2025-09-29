@@ -121,8 +121,7 @@ public class AuthController {
                             "HttpOnly; " +
                             "Secure; " +     // ← false para HTTP local
                             "SameSite=None; " +
-                            "MaxAge=86400; " +
-                            "Domain=shmsapi-9871bf53b299.herokuapp.com",
+                            "MaxAge=86400; ",
                     token
             );
 
