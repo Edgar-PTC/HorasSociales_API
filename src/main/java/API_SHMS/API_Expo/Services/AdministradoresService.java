@@ -207,7 +207,7 @@ public class AdministradoresService {
             throw new ExceptionAdministradoresCamposNoValidos("No se pudo realizar la actualizacion porque no se envio ningun id");
         }
         try {
-            if (proyectoRepo.existsById(idProyecto)){
+            if (!proyectoRepo.existsById(idProyecto)){
                 throw new ExceptionProyectoNoEncontrado("No se encontro el proyecto con el id proporcionado");
             }
             Boolean exist = repo.existsById(id);
