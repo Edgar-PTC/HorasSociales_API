@@ -64,6 +64,26 @@ public class TableroController {
         return ResponseEntity.ok(respuesta);
     }
 
+    @GetMapping("/getByCoordi/{nombre}")
+    public ResponseEntity<Page<TableroDTO>> getAllByCoordinador(
+            @PathVariable String nombre,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size
+    ){
+        if (size <= 0  || size > 50){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "La paginacion no puede ser mayor de 50 ni menor que 1"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<TableroDTO> respuesta = tableroService.getAllByCoordi(nombre, page, size);
+        if (respuesta == null){
+            throw new ExceptionErrorAlObtenerEventos("No se pudieron obtener los eventos");
+        }
+        return ResponseEntity.ok(respuesta);
+    }
+
     @PostMapping("/postPublicacion")
     public ResponseEntity<?> crearPublicacion(@RequestBody TableroDTO dto) {
         try{

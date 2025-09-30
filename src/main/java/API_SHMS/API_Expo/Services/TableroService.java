@@ -1,13 +1,16 @@
 package API_SHMS.API_Expo.Services;
 
+import API_SHMS.API_Expo.Entities.AdministradoresEntity;
 import API_SHMS.API_Expo.Entities.ProyectosEntity;
 import API_SHMS.API_Expo.Entities.TableroEntity;
+import API_SHMS.API_Expo.Exceptions.Administradores.ExceptionAdministradorNoEncontrado;
 import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionProyectoNoEncontrado;
 import API_SHMS.API_Expo.Exceptions.Tablero.ExceptionTableroCamposNoValidos;
 import API_SHMS.API_Expo.Exceptions.Tablero.ExceptionTableroNoActualizado;
 import API_SHMS.API_Expo.Exceptions.Tablero.ExceptionTableroNoCreado;
 import API_SHMS.API_Expo.Exceptions.Tablero.ExceptionTableroNoEncontrado;
 import API_SHMS.API_Expo.Models.DTO.TableroDTO;
+import API_SHMS.API_Expo.Repositories.AdministradoresRepository;
 import API_SHMS.API_Expo.Repositories.ProyectosRepository;
 import API_SHMS.API_Expo.Repositories.TableroRepository;
 import jakarta.validation.Valid;
@@ -30,12 +33,23 @@ public class TableroService {
     @Autowired
     private ProyectosRepository proyectorepo;
 
+    @Autowired
+    private AdministradoresRepository coordiRepo;
+
     private Boolean comprobarProyecto(UUID idproyecto){
         return proyectorepo.existsById(idproyecto);
     }
 
+    private Boolean comprobarCoordi(UUID idCoordi){
+        return coordiRepo.existsById(idCoordi);
+    }
+
     private ProyectosEntity buscarProyecto(UUID idProyecto){
         return proyectorepo.findById(idProyecto).orElseThrow(() -> new ExceptionProyectoNoEncontrado("No se encontro ningun proyecto con el id enviado"));
+    }
+
+    private AdministradoresEntity buscarCoordinador(UUID idCoordi){
+        return coordiRepo.findById(idCoordi).orElseThrow(() -> new ExceptionAdministradorNoEncontrado("No se encontro ningun coordinador con el id enviado"));
     }
 
     private TableroDTO ConvertirADTO(TableroEntity entity){
@@ -43,9 +57,11 @@ public class TableroService {
         dto.setIdPublicacion(entity.getIdPublicacion());
         dto.setFechaHoraPublicacion(entity.getFechaHoraPublicacion());
         dto.setCuerpoPublicacion(entity.getCuerpoPublicacion());
-        dto.setIdCoordinador(entity.getIdCoordinador());
+        dto.setIdCoordinador(entity.getCoordinador().getId());
+        dto.setNombreProyecto(entity.getCoordinador().getNombre());
         dto.setIdProyecto(entity.getProyecto().getId());
         dto.setNombreProyecto(entity.getProyecto().getNombre());
+        dto.setIcono_proyecto(entity.getProyecto().getIcono());
         return dto;
     }
 
@@ -58,7 +74,7 @@ public class TableroService {
         }
         entity.setFechaHoraPublicacion(json.getFechaHoraPublicacion());
         entity.setCuerpoPublicacion(json.getCuerpoPublicacion());
-        entity.setIdCoordinador(json.getIdCoordinador());
+        entity.setCoordinador(buscarCoordinador(json.getIdCoordinador()));
         entity.setProyecto(buscarProyecto(json.getIdProyecto()));
         return entity;
     }
@@ -107,11 +123,14 @@ public class TableroService {
         if (!comprobarProyecto(dto.getIdProyecto())){
             throw new ExceptionProyectoNoEncontrado("No se encontro ningun proyecto con el id enviado");
         }
+        if (!comprobarCoordi(dto.getIdCoordinador())){
+            throw new ExceptionAdministradorNoEncontrado("No se encontro ningun coordinador con el id enviado");
+        }
         try {
             TableroEntity entity = tableroRepository.findById(id).orElseThrow(() -> new ExceptionTableroNoEncontrado("No se encontro el tablero con el id proporcionado"));
             entity.setFechaHoraPublicacion(dto.getFechaHoraPublicacion());
             entity.setCuerpoPublicacion(dto.getCuerpoPublicacion());
-            entity.setIdCoordinador(dto.getIdCoordinador());
+            entity.setCoordinador(buscarCoordinador(dto.getIdCoordinador()));
             entity.setProyecto(buscarProyecto(dto.getIdProyecto()));
 
             TableroEntity tablero = tableroRepository.save(entity);
@@ -126,5 +145,11 @@ public class TableroService {
         TableroEntity entity = tableroRepository.findById(id).orElseThrow(() -> new ExceptionTableroNoEncontrado("No se encontro el tablero con el id proporcionado"));
         tableroRepository.deleteById(id);
         return ConvertirADTO(entity);
+    }
+
+    public Page<TableroDTO> getAllByCoordi(String nombre, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<TableroEntity> tablero = tableroRepository.findByCoordi(nombre, pageable);
+        return tablero.map(this::ConvertirADTO);
     }
 }

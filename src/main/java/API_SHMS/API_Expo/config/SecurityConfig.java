@@ -178,6 +178,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET , "/apiTablero/getAllPublicaciones").authenticated()
                         .requestMatchers(HttpMethod.GET , "/apiTablero/getByID/{id}").authenticated()
                         .requestMatchers(HttpMethod.GET , "/apiTablero/getByProyecto/{idProyecto}").authenticated()
+                        .requestMatchers(HttpMethod.GET , "/apiTablero/getByCoordi/{nombre}").authenticated()
                         .requestMatchers(HttpMethod.POST , "/apiTablero/postPublicacion").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
                         .requestMatchers(HttpMethod.PUT , "/apiTablero/putPublicacion/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
                         .requestMatchers(HttpMethod.DELETE , "/apiTablero/deletePublicacion/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")

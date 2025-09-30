@@ -24,7 +24,7 @@ public class TableroEntity {
     private String cuerpoPublicacion;
 
     @Column(name = "ID_COORDINADOR", columnDefinition = "RAW(16)", nullable = false)
-    private UUID idCoordinador;
+    private AdministradoresEntity Coordinador;
 
     @ManyToOne
     @JoinColumn(name = "ID_PROYECTO", columnDefinition = "RAW(16)", nullable = false)
