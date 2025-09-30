@@ -43,4 +43,9 @@ public interface AdministradoresRepository extends JpaRepository<Administradores
     @Transactional
     @Query("UPDATE AdministradoresEntity a SET a.estado_admin = :estado WHERE a.id = :idAdmin")
     int DeshabilitarAdmin(@Param("idAdmin") UUID idAdmin, @Param("estado") Boolean estado);
+
+    @Modifying
+    @Transactional
+    @Query("UPDATE AdministradoresEntity a SET a.proyecto_asignado.id = :idProyecto WHERE a.id = :idAdmin")
+    int ModificarProyecto(@Param("idAdmin") UUID idAdmin, @Param("idProyecto") UUID idProyecto);
 }

@@ -59,6 +59,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT ,"/apiAdministradores/putAdministrador/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
                         .requestMatchers(HttpMethod.PATCH ,"/apiAdministradores/DeshabilitarAdmin/{id}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.PATCH ,"/apiAdministradores/HabilitarAdmin/{id}").hasAuthority("ROLE_Administrador")
+                        .requestMatchers(HttpMethod.PATCH ,"/apiAdministradores/ModificarProyectoAdmin/{id}/{idProyecto}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.DELETE ,"/apiAdministradores/deleteAdmin/{id}").hasAuthority("ROLE_Administrador")
 
                         //ENDPOINTS DE CALENDARIOCONTROLLER
