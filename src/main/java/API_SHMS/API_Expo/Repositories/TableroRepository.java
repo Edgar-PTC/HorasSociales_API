@@ -18,6 +18,6 @@ public interface TableroRepository extends JpaRepository<TableroEntity, UUID> {
     @Query("SELECT t FROM TableroEntity t WHERE t.Proyecto.id = :idProyecto")
     Page<TableroEntity> findAllByProyecto(@Param("idProyecto") UUID idProyecto, Pageable pageable);
 
-    @Query("SELECT t FROM TableroEntity t WHERE LOWER(t.Coordinador.nombre) LIKE LOWER(CONCAT('%', :nombrecoordi, '%')")
+    @Query("SELECT t FROM TableroEntity t WHERE LOWER(t.Coordinador.nombre) LIKE LOWER(CONCAT('%', :nombrecoordi, '%'))")
     Page<TableroEntity> findByCoordi(@Param("nombrecoordi") String nombrecoordi, Pageable pageable);
 }
