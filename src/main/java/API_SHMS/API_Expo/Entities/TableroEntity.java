@@ -23,7 +23,8 @@ public class TableroEntity {
     @Column(name = "CUERPO_PUBLICACION", nullable = false, length = 200)
     private String cuerpoPublicacion;
 
-    @Column(name = "ID_COORDINADOR", columnDefinition = "RAW(16)", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "ID_COORDINADOR", columnDefinition = "RAW(16)", nullable = false)
     private AdministradoresEntity Coordinador;
 
     @ManyToOne
