@@ -17,8 +17,8 @@ public interface EstudiantesRepository extends JpaRepository<EstudiantesEntity, 
     Page<EstudiantesEntity> findAll(Pageable pageable);
 
     @Query("SELECT e FROM EstudiantesEntity e " +
-            "WHERE e.especialidad.id = :idEspecialidad")
-    Page<EstudiantesEntity> findByEspecialidad(@Param("idEspecialidad") Integer idEspecialidad, Pageable pageable);
+            "WHERE e.especialidad.id = :idEspecialidad AND e.estado = :Estado")
+    Page<EstudiantesEntity> findByEspecialidad(@Param("idEspecialidad") Integer idEspecialidad, @Param("Estado") Boolean Estado, Pageable pageable);
 
     @Query("SELECT e FROM EstudiantesEntity e WHERE LOWER(e.nombre) LIKE LOWER(CONCAT('%', :nombre, '%'))")
     Page<EstudiantesEntity> findByNombre(@Param("nombre") String nombre, Pageable pageable);

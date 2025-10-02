@@ -45,7 +45,7 @@ public class AuthService {
         return false;
     }
 
-    public boolean LogInCoordi(String correo, String password){
+    public boolean LogInEncargado(String correo, String password){
         //Crear objeto de tipo Argon2
         Argon2Password objHash = new Argon2Password();
 
@@ -85,7 +85,7 @@ public class AuthService {
         return false;
     }
 
-    public UUID GetIdAdminCoordi(String correo){
+    public UUID GetIdAdminEncargado(String correo){
         AdministradoresEntity list = repoA.getIdCorreo(correo, true);
         return list.getId();
     }

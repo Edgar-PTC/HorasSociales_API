@@ -51,7 +51,7 @@ public class AuthController {
         //2. Enviar los datos al metodo login en service
         if (service.LogInAdmin(data.getCorreo(), data.getContrasenia())){
             System.out.println("Login exitoso, creando cookie...");
-            UUID Id = service.GetIdAdminCoordi(data.getCorreo());
+            UUID Id = service.GetIdAdminEncargado(data.getCorreo());
             addTokenCookie(response, data.getCorreo());
             return ResponseEntity.ok(Map.of(
                     "result", "Inicio de sesion exitoso",
@@ -62,16 +62,16 @@ public class AuthController {
         return ResponseEntity.status(401).body(Map.of("result", "Credenciales incorrectas"));
     }
 
-    @PostMapping("/LoginCoordi")
-    private ResponseEntity<?> LogInCoordi(@Valid @RequestBody UsuariosDTO data, HttpServletResponse response){
+    @PostMapping("/LoginEncargado")
+    private ResponseEntity<?> LogInEncargado(@Valid @RequestBody UsuariosDTO data, HttpServletResponse response){
         //1. Verificar que los datos no esten vacios
         if (data.getCorreo() == null || data.getCorreo().isBlank() || data.getContrasenia() == null || data.getContrasenia().isBlank()){
             return ResponseEntity.status(401).body(Map.of("result", "Credenciales imcompletas"));
         }
         //2. Enviar los datos al metodo login en service
-        if (service.LogInCoordi(data.getCorreo(), data.getContrasenia())){
+        if (service.LogInEncargado(data.getCorreo(), data.getContrasenia())){
             addTokenCookie(response, data.getCorreo());
-            UUID Id = service.GetIdAdminCoordi(data.getCorreo());
+            UUID Id = service.GetIdAdminEncargado(data.getCorreo());
             return ResponseEntity.ok(Map.of(
                     "result", "Inicio de sesion exitoso",
                     "id", Id

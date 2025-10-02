@@ -87,7 +87,7 @@ public class EstudiantesService {
             throw new ExceptionCamposFiltradosIncompletos("No se puso realizar la filtracion debido a que faltaron datos");
         }
         Pageable pageable = PageRequest.of(page, size);
-        Page<EstudiantesEntity> respuesta = repo.findByEspecialidad(Especialidad, pageable);
+        Page<EstudiantesEntity> respuesta = repo.findByEspecialidad(Especialidad, false, pageable);
         return respuesta.map(this::ConvertirEstudiantesADTO);
     }
 

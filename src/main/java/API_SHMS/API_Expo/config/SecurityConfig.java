@@ -70,15 +70,6 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PUT ,"/apiCalendario/putCalendario/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
                         .requestMatchers(HttpMethod.DELETE ,"/apiCalendario/deleteCalendario/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
 
-                        //ENDPOINTS DE CHATCONTROLLER
-                        .requestMatchers(HttpMethod.GET ,"/api/chats").authenticated()
-                        .requestMatchers(HttpMethod.GET ,"/api/chats/{id}").authenticated()
-                        .requestMatchers(HttpMethod.GET ,"/api/chats/usuario/{usuarioId}").authenticated()
-                        .requestMatchers(HttpMethod.GET ,"/api/chats/usuarios/{usuario1}/{usuario2}").authenticated()
-                        .requestMatchers(HttpMethod.POST ,"/api/chats").authenticated()
-                        .requestMatchers(HttpMethod.PUT ,"/api/chats/{id}").authenticated()
-                        .requestMatchers(HttpMethod.DELETE ,"/api/chats/{id}").authenticated()
-
                         //ENDPOINTS DE CLOUDINARYCONTROLLER
                         .requestMatchers(HttpMethod.POST ,"/apiCloudinary/uploadImage").authenticated()
                         .requestMatchers(HttpMethod.POST ,"/apiCloudinary/uploadImageToFolder").authenticated()
@@ -112,15 +103,6 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET ,"/apiHoras/getByCodigo/{codigo}").authenticated()
                         .requestMatchers(HttpMethod.PUT ,"/apiHoras/putHoras/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
                         .requestMatchers(HttpMethod.DELETE ,"/apiHoras/deleteHoras/{id}").hasAuthority("ROLE_Administrador")
-
-                        //ENDPOINTS DE MENSAJECONTROLLER
-                        .requestMatchers(HttpMethod.GET ,"/api/mensajes").authenticated()
-                        .requestMatchers(HttpMethod.GET ,"/api/mensajes/{id}").authenticated()
-                        .requestMatchers(HttpMethod.GET ,"/api/mensajes/chat/{chatId}").authenticated()
-                        .requestMatchers(HttpMethod.GET ,"/api/mensajes/usuario/{usuarioId}").authenticated()
-                        .requestMatchers(HttpMethod.POST ,"/api/mensajes").authenticated()
-                        .requestMatchers(HttpMethod.PUT ,"/api/mensajes/{id}").authenticated()
-                        .requestMatchers(HttpMethod.DELETE ,"/api/mensajes/{id}").authenticated()
 
                         //ENDPOINTS DE MOVIMIENTOSCONTROLLER
                         .requestMatchers(HttpMethod.GET ,"/apiMovimientos/getAllPage").hasAuthority("ROLE_Administrador")
