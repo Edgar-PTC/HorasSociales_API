@@ -1,8 +1,6 @@
 package API_SHMS.API_Expo.Repositories;
 
 import API_SHMS.API_Expo.Entities.AdministradoresEntity;
-import API_SHMS.API_Expo.Entities.UsuariosEntity;
-import API_SHMS.API_Expo.Models.DTO.AdministradoresDTO;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
