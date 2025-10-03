@@ -23,6 +23,7 @@ public class ProyectosEntity {
     @Column(name = "CONCEPTO_PROYECTO")
     private String concepto;
 
+    @ManyToOne
     @JoinColumn(name = "CATEGORIA_PROYECTO")
     private CategoriaProyectoEntity categoria;
 
