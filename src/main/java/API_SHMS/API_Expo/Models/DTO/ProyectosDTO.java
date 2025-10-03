@@ -36,4 +36,10 @@ public class ProyectosDTO {
     private String icono;
 
     private String img_muestra;
+
+    @NotNull(message = "No puedes dejar el id de la categoria vacio")
+    private Integer id_categoria;
+
+    private String nombre_categoria;
+
 }

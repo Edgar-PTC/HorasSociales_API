@@ -37,6 +37,8 @@ public class HorasSocialesService {
         HorasSocialesDTO dto = new HorasSocialesDTO();
         dto.setId(entity.getId());
         dto.setHoras(entity.getHoras());
+        dto.setPorcentaje(entity.getPorcentaje());
+        dto.setHoras_finales(entity.getHoras_finales());
         dto.setCodigoEstudiante(entity.getEstudiante().getCodigo());
         return dto;
     }
@@ -57,6 +59,7 @@ public class HorasSocialesService {
             HorasSocialesEntity entity = new HorasSocialesEntity();
             entity.setId(UUID.randomUUID());
             entity.setHoras(0);
+            entity.setPorcentaje(0.00);
             entity.setEstudiante(buscarEstudiante(codigo));
 
             HorasSocialesEntity respuesta = repo.save(entity);
@@ -77,6 +80,7 @@ public class HorasSocialesService {
             }
             HorasSocialesEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionRegistroDeHorasNoEncontrado("No se encontro el registro de horas sociales con el id enviado"));
             entity.setHoras(json.getHoras());
+            entity.setPorcentaje(json.getPorcentaje());
             entity.setEstudiante(buscarEstudiante(json.getCodigoEstudiante()));
 
             HorasSocialesEntity respuesta = repo.save(entity);

@@ -65,8 +65,8 @@ public class AdministradoresController {
         return ResponseEntity.ok(respuesta);
     }
 
-    @GetMapping("/getCoordinadores")
-    public ResponseEntity<Page<AdministradoresDTO>> getAllCoordinadores(
+    @GetMapping("/getEncargado")
+    public ResponseEntity<Page<AdministradoresDTO>> getAllEncargado(
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "5") int size
     ){
@@ -77,7 +77,7 @@ public class AdministradoresController {
             ));
             return ResponseEntity.ok(null);
         }
-        Page<AdministradoresDTO> respuesta = service.traerCoordinadores(page, size);
+        Page<AdministradoresDTO> respuesta = service.traerEncargado(page, size);
         if (respuesta == null){
             ResponseEntity.badRequest().body(Map.of(
                     "status", "error al obtener los administradores"

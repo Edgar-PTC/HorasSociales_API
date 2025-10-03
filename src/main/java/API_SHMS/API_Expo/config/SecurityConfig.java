@@ -35,7 +35,7 @@ public class SecurityConfig {
                         //ENDPOINTS DE AUTHENTICATION
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll() // ← Permite preflight requests
                         .requestMatchers(HttpMethod.POST,"/apiAuth/LoginAdmin").permitAll()
-                        .requestMatchers(HttpMethod.POST,"/apiAuth/LoginCoordi").permitAll()
+                        .requestMatchers(HttpMethod.POST,"/apiAuth/LoginEncargado").permitAll()
                         .requestMatchers(HttpMethod.POST,"/apiAuth/LoginEstudiante").permitAll()
                         .requestMatchers(HttpMethod.POST,"/apiAuth/RegisterEstudiante").permitAll()
                         .requestMatchers(HttpMethod.POST, "/apiAuth/logout").authenticated()
@@ -51,12 +51,12 @@ public class SecurityConfig {
                         //ENDPOINTS DE ADMINISTRADORESCONTROLLER
                         .requestMatchers(HttpMethod.GET ,"/apiAdministradores/getAllAdministradores").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET ,"/apiAdministradores/getAllActives").hasAuthority("ROLE_Administrador")
-                        .requestMatchers(HttpMethod.GET ,"/apiAdministradores/getCoordinadores").hasAuthority("ROLE_Administrador")
+                        .requestMatchers(HttpMethod.GET ,"/apiAdministradores/getEncargado").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET ,"/apiAdministradores/getByNombre/{nombre}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET ,"/apiAdministradores/getByProyecto/{id}").hasAuthority("ROLE_Administrador")
-                        .requestMatchers(HttpMethod.GET ,"/apiAdministradores/getById/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
-                        .requestMatchers(HttpMethod.POST ,"/apiAdministradores/postAdmin").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
-                        .requestMatchers(HttpMethod.PUT ,"/apiAdministradores/putAdministrador/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.GET ,"/apiAdministradores/getById/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
+                        .requestMatchers(HttpMethod.POST ,"/apiAdministradores/postAdmin").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
+                        .requestMatchers(HttpMethod.PUT ,"/apiAdministradores/putAdministrador/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
                         .requestMatchers(HttpMethod.PATCH ,"/apiAdministradores/DeshabilitarAdmin/{id}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.PATCH ,"/apiAdministradores/HabilitarAdmin/{id}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.PATCH ,"/apiAdministradores/ModificarProyectoAdmin/{id}/{idProyecto}").hasAuthority("ROLE_Administrador")
@@ -66,9 +66,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET ,"/apiCalendario/getAllCalendario").authenticated()
                         .requestMatchers(HttpMethod.GET ,"/apiCalendario/getById/{id}").authenticated()
                         .requestMatchers(HttpMethod.GET ,"/apiCalendario/getByEstudiante/{codigo}").authenticated()
-                        .requestMatchers(HttpMethod.POST ,"/apiCalendario/postCalendario").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
-                        .requestMatchers(HttpMethod.PUT ,"/apiCalendario/putCalendario/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
-                        .requestMatchers(HttpMethod.DELETE ,"/apiCalendario/deleteCalendario/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.POST ,"/apiCalendario/postCalendario").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
+                        .requestMatchers(HttpMethod.PUT ,"/apiCalendario/putCalendario/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
+                        .requestMatchers(HttpMethod.DELETE ,"/apiCalendario/deleteCalendario/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
 
                         //ENDPOINTS DE CLOUDINARYCONTROLLER
                         .requestMatchers(HttpMethod.POST ,"/apiCloudinary/uploadImage").authenticated()
@@ -85,8 +85,8 @@ public class SecurityConfig {
                         //ENDPOINTS DE ESTUDIANTESCONTROLLER
                         .requestMatchers(HttpMethod.GET ,"/apiEstudiantes/getEstudiantes").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET ,"/apiEstudiantes/getIDEstudiantes/{codigo}").authenticated()
-                        .requestMatchers(HttpMethod.GET ,"/apiEstudiantes/getByEspecialidadEstudiantes/{especialidad}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
-                        .requestMatchers(HttpMethod.GET ,"/apiEstudiantes/getByNombreEstudiantes/{nombre}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.GET ,"/apiEstudiantes/getByEspecialidadEstudiantes/{especialidad}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
+                        .requestMatchers(HttpMethod.GET ,"/apiEstudiantes/getByNombreEstudiantes/{nombre}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
                         .requestMatchers(HttpMethod.PUT ,"/apiEstudiantes/putEstudiantes/{codigo}").authenticated()
                         .requestMatchers(HttpMethod.DELETE ,"/apiEstudiantes/deleteEstudiante/{codigo}").hasAuthority("ROLE_Administrador")
 
@@ -95,13 +95,13 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET ,"/apiEventos/getAllEventosByProyecto/{id}").authenticated()
                         .requestMatchers(HttpMethod.GET ,"/apiEventos/getRecients").authenticated()
                         .requestMatchers(HttpMethod.GET ,"/apiEventos/getbyIdEventos/{id}").authenticated()
-                        .requestMatchers(HttpMethod.POST ,"/apiEventos/postEvento").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
-                        .requestMatchers(HttpMethod.PUT ,"/apiEventos/putEventos/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
-                        .requestMatchers(HttpMethod.DELETE ,"/apiEventos/deleteEventos/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.POST ,"/apiEventos/postEvento").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
+                        .requestMatchers(HttpMethod.PUT ,"/apiEventos/putEventos/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
+                        .requestMatchers(HttpMethod.DELETE ,"/apiEventos/deleteEventos/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
 
                         //ENDPOINTS DE HORASSOCIALESCONTROLLER
                         .requestMatchers(HttpMethod.GET ,"/apiHoras/getByCodigo/{codigo}").authenticated()
-                        .requestMatchers(HttpMethod.PUT ,"/apiHoras/putHoras/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.PUT ,"/apiHoras/putHoras/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
                         .requestMatchers(HttpMethod.DELETE ,"/apiHoras/deleteHoras/{id}").hasAuthority("ROLE_Administrador")
 
                         //ENDPOINTS DE MOVIMIENTOSCONTROLLER
@@ -114,14 +114,14 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET ,"/apiProrrogas/getAllPendientes").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET ,"/apiProrrogas/getByProyecto/{idProyecto}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET ,"/apiProrrogas/getById/{id}").hasAuthority("ROLE_Administrador")
-                        .requestMatchers(HttpMethod.POST ,"/apiProrrogas/postProrroga").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.POST ,"/apiProrrogas/postProrroga").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
                         .requestMatchers(HttpMethod.PUT ,"/apiProrrogas/putProrroga/{id}").hasAuthority("ROLE_Administrador")
-                        .requestMatchers(HttpMethod.DELETE ,"/apiProrrogas/deleteProrroga/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.DELETE ,"/apiProrrogas/deleteProrroga/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
 
                         //ENDPOINTS DE PROYECTOSCONTROLLER
                         .requestMatchers(HttpMethod.GET ,"/apiProyectos/getProyectosActivos").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET ,"/apiProyectos/getAllProyectos").hasAuthority("ROLE_Administrador")
-                        .requestMatchers(HttpMethod.GET ,"/apiProyectos/getIDProyectos/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.GET ,"/apiProyectos/getIDProyectos/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
                         .requestMatchers(HttpMethod.GET ,"/apiProyectos/cargarProyectos").authenticated()
                         .requestMatchers(HttpMethod.POST ,"/apiProyectos/postProyectos").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.PUT ,"/apiProyectos/putProyectos/{id}").hasAuthority("ROLE_Administrador")
@@ -141,7 +141,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET ,"/apiServiciosVigentes/getServicioByProyecto/{proyecto}").authenticated()
                         .requestMatchers(HttpMethod.GET ,"/apiServiciosVigentes/getServicioByNombre/{codigo}").authenticated()
                         .requestMatchers(HttpMethod.GET ,"/apiServiciosVigentes/getByIDServicios/{id}").authenticated()
-                        .requestMatchers(HttpMethod.GET ,"/apiServiciosVigentes/ContarServicios/{idProyecto}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.GET ,"/apiServiciosVigentes/ContarServicios/{idProyecto}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
                         .requestMatchers(HttpMethod.POST ,"/apiServiciosVigentes/postServicios").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.PUT ,"/apiServiciosVigentes/putServicios/{id}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.DELETE ,"/apiServiciosVigentes/deleteServicios/{id}").hasAuthority("ROLE_Administrador")
@@ -152,7 +152,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET , "/apiSolicitudes/getSolicitudesPendient").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET , "/apiSolicitudes/getbyIdSolicitudes/{id}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET , "/apiSolicitudes/getbyEstudiante/{codigo}").hasAuthority("ROLE_Administrador")
-                        .requestMatchers(HttpMethod.POST , "/apiSolicitudes/postSolicitud").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.POST , "/apiSolicitudes/postSolicitud").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
                         .requestMatchers(HttpMethod.PUT , "/apiSolicitudes/putSolicitud/{id}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.DELETE , "/apiSolicitudes/deleteSolicitud/{id}").hasAuthority("ROLE_Administrador")
 
@@ -161,9 +161,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET , "/apiTablero/getByID/{id}").authenticated()
                         .requestMatchers(HttpMethod.GET , "/apiTablero/getByProyecto/{idProyecto}").authenticated()
                         .requestMatchers(HttpMethod.GET , "/apiTablero/getByCoordi/{nombre}").authenticated()
-                        .requestMatchers(HttpMethod.POST , "/apiTablero/postPublicacion").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
-                        .requestMatchers(HttpMethod.PUT , "/apiTablero/putPublicacion/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
-                        .requestMatchers(HttpMethod.DELETE , "/apiTablero/deletePublicacion/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Coordinador")
+                        .requestMatchers(HttpMethod.POST , "/apiTablero/postPublicacion").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
+                        .requestMatchers(HttpMethod.PUT , "/apiTablero/putPublicacion/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
+                        .requestMatchers(HttpMethod.DELETE , "/apiTablero/deletePublicacion/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
 
                         //ENDPOINTS DE USUARIOSCONTROLLER
                         .requestMatchers(HttpMethod.GET , "/apiUsuarios/getUsuarios").authenticated()

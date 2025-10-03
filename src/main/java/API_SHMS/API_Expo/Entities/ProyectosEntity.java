@@ -1,9 +1,6 @@
 package API_SHMS.API_Expo.Entities;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -25,6 +22,9 @@ public class ProyectosEntity {
 
     @Column(name = "CONCEPTO_PROYECTO")
     private String concepto;
+
+    @JoinColumn(name = "CATEGORIA_PROYECTO")
+    private CategoriaProyectoEntity categoria;
 
     @Column(name = "VIGENCIA_PROYECTO")
     private Boolean vigencia;

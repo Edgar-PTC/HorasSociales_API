@@ -89,7 +89,7 @@ public class AdministradoresService {
         return admins.map(this::ConvertirADTO);
     }
 
-    public Page<AdministradoresDTO> traerCoordinadores(int page, int size){
+    public Page<AdministradoresDTO> traerEncargado(int page, int size){
         Pageable pageable = PageRequest.of(page, size);
         Page<AdministradoresEntity> coordis = repo.findByRol(2, true, pageable);
         return coordis.map(this::ConvertirADTO);
