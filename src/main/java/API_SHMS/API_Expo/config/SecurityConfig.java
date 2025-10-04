@@ -62,6 +62,14 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.PATCH ,"/apiAdministradores/ModificarProyectoAdmin/{id}/{idProyecto}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.DELETE ,"/apiAdministradores/deleteAdmin/{id}").hasAuthority("ROLE_Administrador")
 
+                        //ENDPOINTS DE AREAPROYECTOCONTROLLER
+                        .requestMatchers(HttpMethod.GET ,"/apiAreasProyectos/getAreasProyectos").permitAll()
+                        .requestMatchers(HttpMethod.GET ,"/apiAreasProyectos/cargarAreasProyectos").permitAll()
+                        .requestMatchers(HttpMethod.GET ,"/apiAreasProyectos/getbyIDAreasProyectos/{id}").permitAll()
+                        .requestMatchers(HttpMethod.POST ,"/apiAreasProyectos/postAreasProyectos").hasAuthority("ROLE_Administrador")
+                        .requestMatchers(HttpMethod.PUT ,"/apiAreasProyectos/putAreasProyectos/{id}").hasAuthority("ROLE_Administrador")
+                        .requestMatchers(HttpMethod.DELETE ,"/apiAreasProyectos/deleteAreasProyectos/{id}").hasAuthority("ROLE_Administrador")
+
                         //ENDPOINTS DE CALENDARIOCONTROLLER
                         .requestMatchers(HttpMethod.GET ,"/apiCalendario/getAllCalendario").authenticated()
                         .requestMatchers(HttpMethod.GET ,"/apiCalendario/getById/{id}").authenticated()
