@@ -10,7 +10,7 @@ import lombok.ToString;
 
 @Getter @Setter @ToString
 @EqualsAndHashCode
-public class CategoriaProyectoDTO {
+public class AreaProyectoDTO {
 
     @Positive @Getter @Setter
     private Integer id;

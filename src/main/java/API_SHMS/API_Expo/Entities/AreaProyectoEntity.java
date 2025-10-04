@@ -7,18 +7,15 @@ import lombok.Setter;
 import lombok.ToString;
 
 @Entity
-@Table(name = "TBCATEGORIAS_PROYECTOS")
+@Table(name = "TBAREAS_PROYECTOS")
 @Getter @Setter @ToString @EqualsAndHashCode
-public class CategoriaProyectoEntity {
+public class AreaProyectoEntity {
     @Id
-    @Column(name = "ID_CATEGORIA")
+    @Column(name = "ID_AREA")
     @GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "sq_Categorias")
     @SequenceGenerator(name = "sq_Categorias", sequenceName = "sq_Categorias", allocationSize = 1)
     private Integer id;
 
-    @Column(name = "NOMBRE_CATEGORIA", nullable = false, length = 100)
+    @Column(name = "NOMBRE_AREA", nullable = false, length = 100)
     private String nombre;
-
-    @Column(name = "CONCEPTO_CATEGORIA", nullable = false, length = 200)
-    private String concepto;
 }

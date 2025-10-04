@@ -1,14 +1,14 @@
 package API_SHMS.API_Expo.Services;
 
-import API_SHMS.API_Expo.Entities.CategoriaProyectoEntity;
+import API_SHMS.API_Expo.Entities.AreaProyectoEntity;
 import API_SHMS.API_Expo.Entities.ProyectosEntity;
-import API_SHMS.API_Expo.Exceptions.CategoriaProyectos.ExceptionCategoriaNoEncontrada;
+import API_SHMS.API_Expo.Exceptions.AreasProyectos.ExceptionAreaNoEncontrada;
 import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionDeshabilitarProyecto;
 import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionProyectoNoCreado;
 import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionProyectoNoEncontrado;
 import API_SHMS.API_Expo.Exceptions.Proyectos.ExceptionProyectosServiciosVigentesUpdate;
 import API_SHMS.API_Expo.Models.DTO.ProyectosDTO;
-import API_SHMS.API_Expo.Repositories.CategoriaProyectoRepository;
+import API_SHMS.API_Expo.Repositories.AreaProyectoRepository;
 import API_SHMS.API_Expo.Repositories.ProyectosRepository;
 import API_SHMS.API_Expo.Repositories.ServicioVigenteRepository;
 import jakarta.validation.Valid;
@@ -34,18 +34,18 @@ public class ProyectosService {
     private ServicioVigenteRepository repoServicios;
 
     @Autowired
-    private CategoriaProyectoRepository categoriarepo;
+    private AreaProyectoRepository categoriarepo;
 
-    CategoriaProyectoEntity buscarCategoria(Integer id){
-        return categoriarepo.findById(id).orElseThrow(() -> new ExceptionCategoriaNoEncontrada("No se encontro ninguna categoria con el id enviado"));
+    AreaProyectoEntity buscarCategoria(Integer id){
+        return categoriarepo.findById(id).orElseThrow(() -> new ExceptionAreaNoEncontrada("No se encontro ninguna categoria con el id enviado"));
     }
 
     private ProyectosDTO ConvertirProyectosADTO(ProyectosEntity entity){
         ProyectosDTO dto = new ProyectosDTO();
         dto.setId(entity.getId());
         dto.setNombre(entity.getNombre());
-        dto.setId_categoria(entity.getCategoria().getId());
-        dto.setNombre_categoria(entity.getCategoria().getNombre());
+        dto.setId_area(entity.getCategoria().getId());
+        dto.setNombre_area(entity.getCategoria().getNombre());
         dto.setConcepto(entity.getConcepto());
         dto.setVigencia(entity.getVigencia());
         dto.setCupos(entity.getCupos());
@@ -62,7 +62,7 @@ public class ProyectosService {
             entity.setId(UUID.randomUUID());
         }
         entity.setNombre(dto.getNombre());
-        entity.setCategoria(buscarCategoria(dto.getId_categoria()));
+        entity.setCategoria(buscarCategoria(dto.getId_area()));
         entity.setConcepto(dto.getConcepto());
         entity.setVigencia(dto.getVigencia());
         entity.setCupos(dto.getCupos());
@@ -155,7 +155,7 @@ public class ProyectosService {
         }
         ProyectosEntity entityData = repo.findById(id).orElseThrow(() -> new ExceptionProyectoNoEncontrado("Proyecto no encontrado"));
         entityData.setNombre(json.getNombre());
-        entityData.setCategoria(buscarCategoria(json.getId_categoria()));
+        entityData.setCategoria(buscarCategoria(json.getId_area()));
         entityData.setConcepto(json.getConcepto());
         entityData.setVigencia(json.getVigencia());
         entityData.setCupos(json.getCupos());
