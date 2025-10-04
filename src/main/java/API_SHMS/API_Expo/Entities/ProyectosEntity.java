@@ -24,8 +24,8 @@ public class ProyectosEntity {
     private String concepto;
 
     @ManyToOne
-    @JoinColumn(name = "CATEGORIA_PROYECTO", referencedColumnName = "ID_CATEGORIA", columnDefinition = "NUMBER", nullable = false)
-    private AreaProyectoEntity categoria;
+    @JoinColumn(name = "AREA_PROYECTO", referencedColumnName = "ID_AREA", columnDefinition = "NUMBER", nullable = false)
+    private AreaProyectoEntity area;
 
     @Column(name = "VIGENCIA_PROYECTO")
     private Boolean vigencia;

@@ -36,7 +36,7 @@ public class ProyectosService {
     @Autowired
     private AreaProyectoRepository categoriarepo;
 
-    AreaProyectoEntity buscarCategoria(Integer id){
+    AreaProyectoEntity buscarArea(Integer id){
         return categoriarepo.findById(id).orElseThrow(() -> new ExceptionAreaNoEncontrada("No se encontro ninguna categoria con el id enviado"));
     }
 
@@ -44,8 +44,8 @@ public class ProyectosService {
         ProyectosDTO dto = new ProyectosDTO();
         dto.setId(entity.getId());
         dto.setNombre(entity.getNombre());
-        dto.setId_area(entity.getCategoria().getId());
-        dto.setNombre_area(entity.getCategoria().getNombre());
+        dto.setId_area(entity.getArea().getId());
+        dto.setNombre_area(entity.getArea().getNombre());
         dto.setConcepto(entity.getConcepto());
         dto.setVigencia(entity.getVigencia());
         dto.setCupos(entity.getCupos());
@@ -62,7 +62,7 @@ public class ProyectosService {
             entity.setId(UUID.randomUUID());
         }
         entity.setNombre(dto.getNombre());
-        entity.setCategoria(buscarCategoria(dto.getId_area()));
+        entity.setArea(buscarArea(dto.getId_area()));
         entity.setConcepto(dto.getConcepto());
         entity.setVigencia(dto.getVigencia());
         entity.setCupos(dto.getCupos());
@@ -155,7 +155,7 @@ public class ProyectosService {
         }
         ProyectosEntity entityData = repo.findById(id).orElseThrow(() -> new ExceptionProyectoNoEncontrado("Proyecto no encontrado"));
         entityData.setNombre(json.getNombre());
-        entityData.setCategoria(buscarCategoria(json.getId_area()));
+        entityData.setArea(buscarArea(json.getId_area()));
         entityData.setConcepto(json.getConcepto());
         entityData.setVigencia(json.getVigencia());
         entityData.setCupos(json.getCupos());
