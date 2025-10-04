@@ -83,7 +83,7 @@ public class ServicioVigenteService {
             if (buscarProyecto(id) == null){
                 throw new ExceptionProyectoNoEncontrado("No se encontro el proyecto con el id proporcionado");
             }
-            return repository.contarServiciosProyecto(id);
+            return repository.contarServiciosProyecto(id, true);
         } catch (Exception e) {
             log.error("Hubo un error intentando contar los servicios vigentes" + e.getMessage());
             throw new ExceptionServiciosInsertar("Hubieron problemas al intentar contar cuantos servicios vigentes del proyecto hay");
