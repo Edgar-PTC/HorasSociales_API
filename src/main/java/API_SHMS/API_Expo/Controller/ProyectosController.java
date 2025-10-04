@@ -44,6 +44,28 @@ public class ProyectosController {
         return ResponseEntity.ok(proyectos);
     }
 
+    @GetMapping("/getByArea/{area}")
+    public ResponseEntity<Page<ProyectosDTO>> buscarProyectoPorArea(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size,
+            @PathVariable Integer area
+    ){
+        if (size <= 0 || size > 50){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "El tamaño de la pagina debe estar entre 0 y 50"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<ProyectosDTO> proyectos = service.getByArea(page, size, area);
+        if (proyectos == null){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "Error al obtener los proyectos"
+            ));
+        }
+        return ResponseEntity.ok(proyectos);
+    }
+
     @GetMapping("/getAllProyectos")
     public ResponseEntity<Page<ProyectosDTO>> traerProyectosCompletos(
             @RequestParam(defaultValue = "0") int page,

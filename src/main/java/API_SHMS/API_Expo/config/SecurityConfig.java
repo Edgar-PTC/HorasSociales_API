@@ -127,8 +127,9 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE ,"/apiProrrogas/deleteProrroga/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
 
                         //ENDPOINTS DE PROYECTOSCONTROLLER
-                        .requestMatchers(HttpMethod.GET ,"/apiProyectos/getProyectosActivos").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET ,"/apiProyectos/getAllProyectos").hasAuthority("ROLE_Administrador")
+                        .requestMatchers(HttpMethod.GET ,"/apiProyectos/getByNombre/{nombre}").hasAuthority("ROLE_Administrador")
+                        .requestMatchers(HttpMethod.GET ,"/apiProyectos/getByArea/{area}").hasAuthority("ROLE_Administrador")
                         .requestMatchers(HttpMethod.GET ,"/apiProyectos/getIDProyectos/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
                         .requestMatchers(HttpMethod.GET ,"/apiProyectos/cargarProyectos").authenticated()
                         .requestMatchers(HttpMethod.POST ,"/apiProyectos/postProyectos").hasAuthority("ROLE_Administrador")

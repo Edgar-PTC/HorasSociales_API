@@ -83,6 +83,12 @@ public class ProyectosService {
         return proyectos.map(this::ConvertirProyectosADTO);
     }
 
+    public Page<ProyectosDTO> getByArea(int page, int size, Integer Area) {
+        Pageable pageable = PageRequest.of(page, size);
+        Page<ProyectosEntity> proyectos = repo.findByArea(Area, pageable);
+        return proyectos.map(this::ConvertirProyectosADTO);
+    }
+
     public List<ProyectosDTO> traerProyectos(){
         List<ProyectosEntity> proyectos = repo.findAllActives(true);
         return proyectos.stream()
