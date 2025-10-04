@@ -148,7 +148,7 @@ public class ProyectosService {
         if (json == null){
             throw new IllegalArgumentException("El proyecto a actualizar no puede estar vacio");
         }
-        Long servicios = repoServicios.contarServiciosProyecto(id);
+        Long servicios = repoServicios.contarServiciosProyecto(id, true);
         Integer IntegerServicios = servicios.intValue();
         if(IntegerServicios >= json.getCupos()){
             throw new ExceptionProyectosServiciosVigentesUpdate("No se puede actualizar el proyecto, porque el hay servicios vigentes que superan el nuevo limite de cupos que se quiere superar");
