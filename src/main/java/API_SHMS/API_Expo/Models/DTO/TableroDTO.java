@@ -18,7 +18,7 @@ public class TableroDTO {
 
     @NotNull(message = "No puede quedar en blanco la fecha en la que se creo la publicacion")
     @PastOrPresent(message = "La fecha de creacion debe ser de hoy o de un momento en el pasado")
-    @JsonFormat(pattern = "yyyy-MM-dd")
+    @JsonFormat(pattern = "yyyy-MM-dd HH:mm:ss")
     private Date fechaHoraPublicacion;
 
     @NotBlank(message = "No puede quedarse en blanco el cuerpo de la publicacion")
