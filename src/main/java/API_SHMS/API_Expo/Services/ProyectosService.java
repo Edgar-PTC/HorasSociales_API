@@ -154,11 +154,11 @@ public class ProyectosService {
         if (json == null){
             throw new IllegalArgumentException("El proyecto a actualizar no puede estar vacio");
         }
-        Long servicios = repoServicios.contarServiciosProyecto(id, true);
-        Integer IntegerServicios = servicios.intValue();
-        if(IntegerServicios >= json.getCupos()){
-            throw new ExceptionProyectosServiciosVigentesUpdate("No se puede actualizar el proyecto, porque el hay servicios vigentes que superan el nuevo limite de cupos que se quiere superar");
-        }
+//        Long servicios = repoServicios.contarServiciosProyecto(id, true);
+//        Integer IntegerServicios = servicios.intValue();
+//        if(IntegerServicios >= json.getCupos()){
+//            throw new ExceptionProyectosServiciosVigentesUpdate("No se puede actualizar el proyecto, porque el hay servicios vigentes que superan el nuevo limite de cupos que se quiere superar");
+//        }
         ProyectosEntity entityData = repo.findById(id).orElseThrow(() -> new ExceptionProyectoNoEncontrado("Proyecto no encontrado"));
         entityData.setNombre(json.getNombre());
         entityData.setArea(buscarArea(json.getId_area()));
