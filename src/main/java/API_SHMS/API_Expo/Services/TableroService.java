@@ -58,7 +58,7 @@ public class TableroService {
         dto.setFechaHoraPublicacion(entity.getFechaHoraPublicacion());
         dto.setCuerpoPublicacion(entity.getCuerpoPublicacion());
         dto.setIdCoordinador(entity.getCoordinador().getId());
-        dto.setNombreProyecto(entity.getCoordinador().getNombre());
+        dto.setNombreCoordinador(entity.getCoordinador().getNombre() + " " + entity.getCoordinador().getApellido());
         dto.setIdProyecto(entity.getProyecto().getId());
         dto.setNombreProyecto(entity.getProyecto().getNombre());
         dto.setIcono_proyecto(entity.getProyecto().getIcono());
