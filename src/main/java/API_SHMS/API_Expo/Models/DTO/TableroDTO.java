@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.PastOrPresent;
+import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -21,6 +22,7 @@ public class TableroDTO {
     private Date fechaHoraPublicacion;
 
     @NotBlank(message = "No puede quedarse en blanco el cuerpo de la publicacion")
+    @Size(max = 1000, message = "El cuerpo del comunicado no puede superar los 1000 caracte")
     private String cuerpoPublicacion;
 
     @NotNull(message = "No puede faltar el id del coordinador")
