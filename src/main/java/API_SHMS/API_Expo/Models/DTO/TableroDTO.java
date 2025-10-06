@@ -30,10 +30,11 @@ public class TableroDTO {
 
     private String nombreCoordinador;
 
+    private String icono_coordinador;
+
     @NotNull(message = "No puede faltar el id del proyecto")
     private UUID idProyecto;
 
     private String nombreProyecto;
 
-    private String icono_proyecto;
 }

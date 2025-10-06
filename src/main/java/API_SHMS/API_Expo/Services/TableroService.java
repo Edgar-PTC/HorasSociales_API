@@ -59,9 +59,9 @@ public class TableroService {
         dto.setCuerpoPublicacion(entity.getCuerpoPublicacion());
         dto.setIdCoordinador(entity.getCoordinador().getId());
         dto.setNombreCoordinador(entity.getCoordinador().getNombre() + " " + entity.getCoordinador().getApellido());
+        dto.setIcono_coordinador(entity.getCoordinador().getFoto_perfil());
         dto.setIdProyecto(entity.getProyecto().getId());
         dto.setNombreProyecto(entity.getProyecto().getNombre());
-        dto.setIcono_proyecto(entity.getProyecto().getIcono());
         return dto;
     }
 
