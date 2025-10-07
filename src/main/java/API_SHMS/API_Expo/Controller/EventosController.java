@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -38,6 +39,38 @@ public class EventosController {
             throw new ExceptionErrorAlObtenerEventos("No se pudieron obtener los eventos");
         }
         return ResponseEntity.ok(respuesta);
+    }
+
+    @GetMapping("/getEventosByMonth/{month}")
+    private ResponseEntity<Page<EventosDTO>> obtenerEventosByMonth(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "5") int size
+    ){
+        if (size <= 0  || size > 50){
+            ResponseEntity.badRequest().body(Map.of(
+                    "status", "cancel",
+                    "message", "La paginacion no puede ser mayor de 50 ni menor que 1"
+            ));
+            return ResponseEntity.ok(null);
+        }
+        Page<EventosDTO> respuesta = service.traerEventos(page, size);
+        if (respuesta == null){
+            throw new ExceptionErrorAlObtenerEventos("No se pudieron obtener los eventos");
+        }
+        return ResponseEntity.ok(respuesta);
+    }
+
+    // Endpoint para obtener eventos por mes y año
+    @GetMapping("/EventosByMonth/{year}/{month}")
+    public ResponseEntity<List<EventosDTO>> getEventosPorMes(
+            @PathVariable int year,
+            @PathVariable int month) {
+        try {
+            List<EventosDTO> eventos = service.findEventosByMonth(month, year);
+            return ResponseEntity.ok(eventos);
+        } catch (Exception e) {
+            return ResponseEntity.internalServerError().build();
+        }
     }
 
     @GetMapping("/getAllEventosByProyecto/{id}")

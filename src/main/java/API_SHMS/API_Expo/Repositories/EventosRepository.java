@@ -9,6 +9,7 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
 
 @Repository
@@ -20,4 +21,7 @@ public interface EventosRepository extends JpaRepository<EventosEntity, UUID> {
 
     @Query("SELECT e FROM EventosEntity e WHERE e.fecha_hora_actividad >= :Fecha ORDER BY e.fecha_hora_actividad ASC")
     Page<EventosEntity> findRecientes(@Param("Fecha")LocalDateTime Fecha, Pageable pageable);
+
+    @Query("SELECT e FROM EventosEntity e WHERE YEAR(e.fecha_hora_actividad) = :year AND MONTH(e.fecha_hora_actividad) = :month")
+    List<EventosEntity> findEventosByMonthAndYear(@Param("month") int month, @Param("year") int year);
 }

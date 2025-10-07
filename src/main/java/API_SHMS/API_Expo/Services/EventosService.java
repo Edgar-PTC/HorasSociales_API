@@ -17,7 +17,9 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Slf4j
 @Service
@@ -83,6 +85,13 @@ public class EventosService {
         return eventos.map(this::convertirEventosADTO);
     }
 
+    public List<EventosDTO> findEventosByMonth(int month, int year) {
+        List<EventosEntity> eventos = repo.findEventosByMonthAndYear(month, year);
+        return eventos.stream()
+                .map(this::convertirEventosADTO)
+                .collect(Collectors.toList());
+    }
+
     public Page<EventosDTO> vistaPrevia(int page, int size){
         Pageable pageable = PageRequest.of(page, size);
         LocalDateTime fecha = LocalDateTime.now();
@@ -146,4 +155,6 @@ public class EventosService {
         repo.deleteById(id);
         return convertirEventosADTO(entity);
     }
+
+
 }
