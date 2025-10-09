@@ -18,8 +18,4 @@ public class AreaProyectoDTO {
     @NotBlank(message = "El nombre de la categoria de proyectos no puede quedar en blanco")
     @Size(max = 100, message = "El limite de caracteres del nombre es de 100")
     private String nombre;
-
-    @NotBlank(message = "El concepto de la categoria no puede quedar en blanco")
-    @Size(max = 200, message = "El limite de caracteres del concepto es de 200")
-    private String concepto;
 }

@@ -52,10 +52,9 @@ public class AuthController {
         if (service.LogInAdmin(data.getCorreo(), data.getContrasenia())){
             System.out.println("Login exitoso, creando cookie...");
             UUID Id = service.GetIdAdminEncargado(data.getCorreo());
-            addTokenCookie(response, data.getCorreo());
+            addTokenCookie(response, data.getCorreo(), Id);
             return ResponseEntity.ok(Map.of(
-                    "result", "Inicio de sesion exitoso",
-                    "id", Id
+                    "result", "Inicio de sesion exitoso"
             ));
         }
         System.out.println("Credenciales incorrectas");
@@ -70,11 +69,10 @@ public class AuthController {
         }
         //2. Enviar los datos al metodo login en service
         if (service.LogInEncargado(data.getCorreo(), data.getContrasenia())){
-            addTokenCookie(response, data.getCorreo());
             UUID Id = service.GetIdAdminEncargado(data.getCorreo());
+            addTokenCookie(response, data.getCorreo(), Id);
             return ResponseEntity.ok(Map.of(
-                    "result", "Inicio de sesion exitoso",
-                    "id", Id
+                    "result", "Inicio de sesion exitoso"
             ));
         }
         return ResponseEntity.status(401).body(Map.of("result", "Credenciales incorrectas"));
@@ -88,11 +86,10 @@ public class AuthController {
         }
         //2. Enviar los datos al metodo login en service
         if (service.LogInEstudiante(data.getCorreo(), data.getContrasenia())){
-            addTokenCookie(response, data.getCorreo());
             Integer codigo = service.GetCodigoEstudiante(data.getCorreo());
+            addTokenCookie(response, data.getCorreo(), codigo);
             return ResponseEntity.ok(Map.of(
-                    "result", "Inicio de sesion exitoso",
-                    "id", codigo
+                    "result", "Inicio de sesion exitoso"
             ));
         }
         return ResponseEntity.status(401).body(Map.of("result", "Credenciales incorrectas"));
@@ -103,14 +100,40 @@ public class AuthController {
      * @param response
      * @param
      */
-    private void addTokenCookie(HttpServletResponse response, String correo) {
+    private void addTokenCookie(HttpServletResponse response, String correo, UUID id) {
         // Obtener el usuario completo de la base de datos
         Optional<UsuariosEntity> userOpt = service.getByUsuario(correo);
 
         if (userOpt.isPresent()) {
             UsuariosEntity user = userOpt.get();
             String token = jwtUtils.create(
-                    String.valueOf(user.getId()),
+                    String.valueOf(id),
+                    user.getCorreo(),
+                    user.getRol().getNombreRol() // ← Usar el nombre real del tipo
+            );
+
+            String cookieValue = String.format(
+                    "authToken=%s; " +
+                            "Path=/; " +
+                            "HttpOnly; " +
+                            "Secure; " +     // ← false para HTTP local
+                            "SameSite=None; " +
+                            "MaxAge=86400; ",
+                    token
+            );
+
+            response.addHeader("Set-Cookie", cookieValue);
+            response.addHeader("Access-Control-Expose-Headers", "Set-Cookie");
+        }
+    }
+    private void addTokenCookie(HttpServletResponse response, String correo, Integer codigo) {
+        // Obtener el usuario completo de la base de datos
+        Optional<UsuariosEntity> userOpt = service.getByUsuario(correo);
+
+        if (userOpt.isPresent()) {
+            UsuariosEntity user = userOpt.get();
+            String token = jwtUtils.create(
+                    String.valueOf(codigo),
                     user.getCorreo(),
                     user.getRol().getNombreRol() // ← Usar el nombre real del tipo
             );
