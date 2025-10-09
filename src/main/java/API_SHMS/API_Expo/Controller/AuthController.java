@@ -50,9 +50,8 @@ public class AuthController {
         }
         //2. Enviar los datos al metodo login en service
         if (service.LogInAdmin(data.getCorreo(), data.getContrasenia())){
-            System.out.println("Login exitoso, creando cookie...");
-            UUID Id = service.GetIdAdminEncargado(data.getCorreo());
-            addTokenCookie(response, data.getCorreo(), Id);
+            UUID ID = service.GetIdAdminEncargado(data.getCorreo());
+            addTokenCookie(response, data.getCorreo(), ID);
             return ResponseEntity.ok(Map.of(
                     "result", "Inicio de sesion exitoso"
             ));
@@ -69,8 +68,8 @@ public class AuthController {
         }
         //2. Enviar los datos al metodo login en service
         if (service.LogInEncargado(data.getCorreo(), data.getContrasenia())){
-            UUID Id = service.GetIdAdminEncargado(data.getCorreo());
-            addTokenCookie(response, data.getCorreo(), Id);
+            UUID ID = service.GetIdAdminEncargado(data.getCorreo());
+            addTokenCookie(response, data.getCorreo(), ID);
             return ResponseEntity.ok(Map.of(
                     "result", "Inicio de sesion exitoso"
             ));
@@ -86,8 +85,8 @@ public class AuthController {
         }
         //2. Enviar los datos al metodo login en service
         if (service.LogInEstudiante(data.getCorreo(), data.getContrasenia())){
-            Integer codigo = service.GetCodigoEstudiante(data.getCorreo());
-            addTokenCookie(response, data.getCorreo(), codigo);
+            Integer Codigo = service.GetCodigoEstudiante(data.getCorreo());
+            addTokenCookie(response, data.getCorreo(), Codigo);
             return ResponseEntity.ok(Map.of(
                     "result", "Inicio de sesion exitoso"
             ));
@@ -126,14 +125,15 @@ public class AuthController {
             response.addHeader("Access-Control-Expose-Headers", "Set-Cookie");
         }
     }
-    private void addTokenCookie(HttpServletResponse response, String correo, Integer codigo) {
+
+    private void addTokenCookie(HttpServletResponse response, String correo, Integer id) {
         // Obtener el usuario completo de la base de datos
         Optional<UsuariosEntity> userOpt = service.getByUsuario(correo);
 
         if (userOpt.isPresent()) {
             UsuariosEntity user = userOpt.get();
             String token = jwtUtils.create(
-                    String.valueOf(codigo),
+                    String.valueOf(id),
                     user.getCorreo(),
                     user.getRol().getNombreRol() // ← Usar el nombre real del tipo
             );
@@ -153,8 +153,8 @@ public class AuthController {
         }
     }
 
-    @GetMapping("/me")
-    public ResponseEntity<?> getCurrentUser(Authentication authentication) {
+    @GetMapping("/admin")
+    public ResponseEntity<?> getCurrentAdminEncargado(Authentication authentication) {
         try {
             if (authentication == null || !authentication.isAuthenticated()) {
                 return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
@@ -188,11 +188,70 @@ public class AuthController {
             }
 
             UsuariosEntity user = userOpt.get();
+            UUID ID = service.GetIdAdminEncargado(username);
 
             return ResponseEntity.ok(Map.of(
                     "authenticated", true,
                     "user", Map.of(
-                            "id", user.getId(),
+                            "id", ID,
+                            "correo", user.getCorreo(),
+                            "rol", user.getRol().getNombreRol(),
+                            "authorities", authorities.stream()
+                                    .map(GrantedAuthority::getAuthority)
+                                    .collect(Collectors.toList())
+                    )
+            ));
+
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of(
+                            "authenticated", false,
+                            "message", "Error obteniendo datos de usuario"
+                    ));
+        }
+    }
+
+    @GetMapping("/student")
+    public ResponseEntity<?> getCurrentEstudiantes(Authentication authentication) {
+        try {
+            if (authentication == null || !authentication.isAuthenticated()) {
+                return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                        .body(Map.of(
+                                "authenticated", false,
+                                "message", "No autenticado"
+                        ));
+            }
+
+            // Manejar diferentes tipos de Principal
+            String username;
+            Collection<? extends GrantedAuthority> authorities;
+
+            if (authentication.getPrincipal() instanceof UserDetails) {
+                UserDetails userDetails = (UserDetails) authentication.getPrincipal();
+                username = userDetails.getUsername();
+                authorities = userDetails.getAuthorities();
+            } else {
+                username = authentication.getName();
+                authorities = authentication.getAuthorities();
+            }
+
+            Optional<UsuariosEntity> userOpt = service.getByUsuario(username);
+
+            if (userOpt.isEmpty()) {
+                return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                        .body(Map.of(
+                                "authenticated", false,
+                                "message", "Usuario no encontrado"
+                        ));
+            }
+
+            UsuariosEntity user = userOpt.get();
+            Integer codigo = service.GetCodigoEstudiante(username);
+
+            return ResponseEntity.ok(Map.of(
+                    "authenticated", true,
+                    "user", Map.of(
+                            "id", codigo,
                             "correo", user.getCorreo(),
                             "rol", user.getRol().getNombreRol(),
                             "authorities", authorities.stream()

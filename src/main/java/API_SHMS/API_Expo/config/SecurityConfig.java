@@ -39,7 +39,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST,"/apiAuth/LoginEstudiante").permitAll()
                         .requestMatchers(HttpMethod.POST,"/apiAuth/RegisterEstudiante").permitAll()
                         .requestMatchers(HttpMethod.POST, "/apiAuth/logout").authenticated()
-                        .requestMatchers("/apiAuth/me").authenticated()
+                        .requestMatchers("/apiAuth/admin").authenticated()
+                        .requestMatchers("/apiAuth/student").authenticated()
 
                         //ENDPOINTS DE GENERALIDADES
                         .requestMatchers(HttpMethod.GET,"/apiGeneralidades/getLogo").permitAll()
