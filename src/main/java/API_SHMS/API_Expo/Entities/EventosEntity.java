@@ -39,7 +39,7 @@ public class EventosEntity {
     @Column(name = "LUGAR_ACTIVIDAD")
     private String lugar;
 
-    @Column(name = "ESTADO_PROYECTO")
+    @Column(name = "ESTADO_EVENTO")
     private Boolean estado;
 
     @Column(name = "HORAS_GANADAS")
