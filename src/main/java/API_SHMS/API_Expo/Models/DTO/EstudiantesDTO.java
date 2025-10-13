@@ -1,5 +1,6 @@
 package API_SHMS.API_Expo.Models.DTO;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
@@ -36,7 +37,6 @@ public class EstudiantesDTO {
    @NotBlank(message = "No puede faltar la foto de perfil del estudiante")
    private String foto;
 
-   @NotNull(message = "El id del usuario no puede quedar en blanco")
    private UUID usuario;
 
    @Setter @Getter @NotNull(message = "El estado del Estudiante no puede quedar en blanco")
