@@ -23,6 +23,6 @@ public interface EstudiantesRepository extends JpaRepository<EstudiantesEntity, 
     @Query("SELECT e FROM EstudiantesEntity e WHERE LOWER(e.nombre) LIKE LOWER(CONCAT('%', :nombre, '%'))")
     Page<EstudiantesEntity> findByNombre(@Param("nombre") String nombre, Pageable pageable);
 
-    @Query("SELECT u FROM UsuariosEntity u WHERE u.correo = :Correo AND u.rol.idRol = 3")
+    @Query("SELECT e FROM EstudiantesEntity e WHERE e.usuario.correo = :Correo AND e.usuario.rol.idRol = 3")
     Optional<EstudiantesEntity> LogInEstudiantes(@Param("Correo") String Correo);
 }
