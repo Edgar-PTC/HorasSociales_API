@@ -81,6 +81,7 @@ public class HorasSocialesService {
             HorasSocialesEntity entity = repo.findById(id).orElseThrow(() -> new ExceptionRegistroDeHorasNoEncontrado("No se encontro el registro de horas sociales con el id enviado"));
             entity.setHoras(json.getHoras());
             entity.setPorcentaje(json.getPorcentaje());
+            entity.setHoras_finales(json.getHoras_finales());
             entity.setEstudiante(buscarEstudiante(json.getCodigoEstudiante()));
 
             HorasSocialesEntity respuesta = repo.save(entity);
