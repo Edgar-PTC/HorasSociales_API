@@ -288,27 +288,53 @@ public class AuthController {
     }
 
     @PostMapping("/RegisterEstudiante")
-    public ResponseEntity<?> RegistrarEstudiante(@RequestBody EstudiantesDTO json){
+    public ResponseEntity<?> RegistrarEstudiante(@Valid @RequestBody EstudiantesDTO json){
         try{
+            if (serviceU.existeUsuarioPorCorreo(json.getCorreo_electronico())) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "status", "Registro Fallido",
+                        "message", "El correo electrónico ya está registrado"
+                ));
+            }
+
             UsuariosDTO jsonU = new UsuariosDTO();
             jsonU.setCorreo(json.getCorreo_electronico());
             jsonU.setContrasenia(json.getContrasenia());
             jsonU.setId_rol(3);
-
             UsuariosDTO dtoU = serviceU.crearUsuario(jsonU);
+
+            // Validar que el usuario se creó correctamente
+            if (dtoU == null || dtoU.getId() == null) {
+                return ResponseEntity.badRequest().body(Map.of(
+                        "status", "Registro Fallido",
+                        "message", "No se pudo crear el usuario"
+                ));
+            }
+
             UUID idUsuario = dtoU.getId();
 
             json.setUsuario(idUsuario);
+            json.setEstado(true);
+
             EstudiantesDTO respuesta = serviceE.crearEstudiante(json);
+
+            if (respuesta == null || respuesta.getCodigo() == null) {
+                serviceU.eliminarUsuario(idUsuario); // Rollback
+                return ResponseEntity.badRequest().body(Map.of(
+                        "status", "Registro Fallido",
+                        "message", "No se pudo crear el estudiante"
+                ));
+            }
 
             HorasSocialesDTO horasSociales  = serviceH.crearHorasDeAlumno(json.getCodigo());
 
-            if (respuesta == null || horasSociales == null){
-                UsuariosDTO delete = serviceU.eliminarUsuario(idUsuario);
+            if (horasSociales == null) {
+                // Rollback completo
+                serviceE.eliminarEstudiante(respuesta.getCodigo());
+                serviceU.eliminarUsuario(idUsuario);
                 return ResponseEntity.badRequest().body(Map.of(
-                        "status", "Registro Fallido",
-                        "errorType", "VALIDATION_ERROR",
-                        "message", "Los datos del estudiante no pudieron ser insertados"
+                        "status", "error",
+                        "message", "No se pudo crear el registro de horas sociales"
                 ));
             }
             return ResponseEntity.ok(Map.of(

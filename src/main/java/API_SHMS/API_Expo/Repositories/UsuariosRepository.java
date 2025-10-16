@@ -18,4 +18,6 @@ public interface UsuariosRepository extends JpaRepository<UsuariosEntity, UUID> 
 
     @Query("SELECT u FROM UsuariosEntity u WHERE u.correo = :Correo")
     Optional<UsuariosEntity> BuscarUsuario(@Param("Correo") String Correo);
+
+    boolean existsByCorreo(String correo);
 }

@@ -119,4 +119,13 @@ public class UsuariosService {
         repo.deleteById(id);
         return convertirUsuariosADTO(entity);
     }
+
+    public boolean existeUsuarioPorCorreo(String correoElectronico) {
+        try {
+            return repo.existsByCorreo(correoElectronico);
+        } catch (Exception e) {
+            log.error("El usuario ya existe" + e.getMessage());
+            return false;
+        }
+    }
 }
