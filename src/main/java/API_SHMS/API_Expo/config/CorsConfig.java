@@ -24,6 +24,7 @@ public class CorsConfig {
         configuration.addAllowedOrigin("https://shmsapi-9871bf53b299.herokuapp.com");
         //Agregando el origin de vercel de nuestro proyecto
         configuration.addAllowedOrigin("https://shms-web.vercel.app");
+        configuration.addAllowedOrigin("https://horas-sociales-movil.vercel.app");
 
         // Métodos permitidos
         configuration.addAllowedMethod("GET");
