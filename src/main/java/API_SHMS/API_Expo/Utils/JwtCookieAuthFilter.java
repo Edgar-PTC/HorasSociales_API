@@ -128,6 +128,8 @@ public class JwtCookieAuthFilter extends OncePerRequestFilter {
                 (path.equals("/apiGeneralidades/getLogo") && "GET".equals(method)) ||
                 (path.equals("/apiGeneralidades/getLimiteHoras") && "GET".equals(method)) ||
                 (path.equals("/apiGeneralidades/getIcono") && "GET".equals(method)) ||
+                //ENDPOINTS DE CLOUDINARY
+                (path.equals("/apiCloudinary/uploadImage") && "POST".equals(method)) ||
                 //ENDPOINTS DE ESPECIALIDADES
                 (path.equals("/apiEspecialidades/getEspecialidades") && "GET".equals(method)) ||
                 (path.equals("/apiEspecialidades/cargarEspecialidades") && "GET".equals(method)) ||
