@@ -80,7 +80,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.DELETE ,"/apiCalendario/deleteCalendario/{id}").hasAnyAuthority("ROLE_Administrador", "ROLE_Encargado")
 
                         //ENDPOINTS DE CLOUDINARYCONTROLLER
-                        .requestMatchers(HttpMethod.POST ,"/apiCloudinary/uploadImage").authenticated()
+                        .requestMatchers(HttpMethod.POST ,"/apiCloudinary/uploadImage").permitAll()
                         .requestMatchers(HttpMethod.POST ,"/apiCloudinary/uploadImageToFolder").authenticated()
 
                         //ENDPOINTS DE ESPECIALIDADESCONTROLLER
